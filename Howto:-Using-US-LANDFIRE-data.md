@@ -112,7 +112,7 @@ All is ready for exporting to an FDS case.
 
 Double click on the `Export to NIST FDS > Export terrain` tool on the `Processing Toolbox` panel.
 
-![QGIS tool](QGIS2FDS-tool.png)
+![QGIS tool](images/QGIS2FDS-tool.png)
 
 Then fill in the required informations in the QGIS2FDS main panel:
 
