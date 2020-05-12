@@ -40,16 +40,33 @@ Then close the `Data source manager` dialog.
 
 A [digital elevation model](https://en.wikipedia.org/wiki/Digital_elevation_model) is a 3D representation of a terrain's surface, created from a terrain's elevation data.
 
-Open the `Browser > WCS > Landfire CONUS Topographic` and drag-and-drop the `US_DEM2016` data to the `Layers` panel of your project. An US map appears in the project `map canvas`.
+Open the `Browser > WCS > Landfire CONUS Topographic` list and drag-and-drop the `US_DEM2016` data to the `Layers` panel of your project. An US map appears in the project `map canvas`.
+
+Now, let's set it up.
 
 Right-click on its name to open its properties: `US_DEM2016 > Properties`.
 
-In the `Source` panel set the right [CRS (Coordinate reference system)](https://en.wikipedia.org/wiki/Spatial_reference_system) to `NAD83/Conus Albers - EPSG:5070`, as stated in
+In the `US_DEM2016 > Properties > Source` panel set the right [CRS (Coordinate reference system)](https://en.wikipedia.org/wiki/Spatial_reference_system) for the `US_DEM2016` layer: `NAD83/Conus Albers - EPSG:5070`.
 
+All LANDFIRE data sources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region are projected with this same CRS `NAD83/Conus Albers - EPSG:5070` coordinate reference system (See: [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1)).
 
-
+In the `US_DEM2016 > Properties > Simbology` panel choose `Render type > Hillshade` to improve its appearance.
 
 ### Landuse layer
+
+To predict the potential behavior and effects of wildland fire, a surface fire behavior and fire effects model is needed. Such model describes the fuelbed inputs such as load, bulk density, fuel particle size, heat content, and moisture of extinction. Different kinds of fuel models are used in fire science (See: [Joe H. Scott Robert E. Burgan, Standard Fire Behavior Fuel Models](https://www.fs.fed.us/rm/pubs/rmrs_gtr153.pdf)).
+
+In this example, we are going to add a [13 Anderson Fire Behavior Fuel Model (FBFM13)](https://www.landfire.gov/fbfm13.php) landuse layer, that can be used as input to Rothermel's surface fire behavior and spread model.
+
+Open the `Browser > WCS > Landfire CONUS LF 2.0.0` list and drag-and-drop the `US_200FBFM13` data to the `Layers` panel of your project. An US map appears in the project `map canvas`.
+
+As already done for the DEM layer, set its CRS to `NAD83/Conus Albers - EPSG:5070`.
+
+Then let's change its appearance to the same style as LANDFIRE maps. In the `US_200FBFM13 > Properties > Simbology` panel choose `Style > Load Style` and load the `Landfire FBFM13.qml` style. The file is available in the `QGIS2FDS > Styles` directory of the QGIS2FDS plugin, or at [this link](https://github.com/firetools/qgis2fds/tree/master/styles) of its GitHub repository..
+
+If you want to see both the elevation and the landuse layers, set `Blending mode > Multiply` in the same `Simbology` panel.
+
+
 
 
 
