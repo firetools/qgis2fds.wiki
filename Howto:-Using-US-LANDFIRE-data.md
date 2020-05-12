@@ -16,7 +16,11 @@ First, launch QGIS.
 
 ![QGIS start](images/QGIS-start.png)
 
-Open the `Layer > Data Source Manager` menu and choose the `WCS` panel. Click on the `New` button to create a new connection. Enter the following information in the panel (see: [LANDFIRE data access page](https://landfire.gov/data_access.php)):
+Open the `Layer > Data Source Manager` menu and choose the `WCS` panel. Click on the `New` button to create a new connection.
+
+![QGIS create new WCS connection](images/QGIS-create-new-WCS.png)
+
+Enter the following information in this panel (see: [LANDFIRE data access page](https://landfire.gov/data_access.php)):
 
 > Name: `Landfire CONUS LF 2.0.0`
 >
@@ -24,25 +28,17 @@ Open the `Layer > Data Source Manager` menu and choose the `WCS` panel. Click on
 
 Then click `OK`.
 
-![QGIS create new WCS connection](images/QGIS-create-new-WCS.png)
-
-Repeat the same procedure for the following WMS connection:
+Repeat the same procedure for this new WMS connection as well:
 
 > Name: `Landfire CONUS Topographic`
 >
 > URL: `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_other/MapServer/WCSServer`
 
-If you need data from Alaska or Hawaii create the relevant WCS connections in the same way.
-
-Then close the `Data source manager` dialog.
+Then close the `Data Source Manager`.
 
 ## Open a new project
 
-Now, open a new empty project, then set its [CRS (Coordinate reference system)](https://en.wikipedia.org/wiki/Spatial_reference_system) to `WGS84 - EPSG:4326` for simplicity.
-
-Click on the `Project > Properties` menu, and select the `CRS` panel.
-
-The [WGS84 CRS](https://en.wikipedia.org/wiki/World_Geodetic_System) offers latitude-longitude coordinates and is very popular on the web.
+After opening a new empty project, set its [CRS (Coordinate reference system)](https://en.wikipedia.org/wiki/Spatial_reference_system) to `WGS84 - EPSG:4326` for simplicity. The [WGS84 CRS](https://en.wikipedia.org/wiki/World_Geodetic_System) offers latitude-longitude coordinates and is very popular on the web. Click on the `Project > Properties` menu, and select the `CRS` panel.
 
 ![QGIS project choose CRS](images/QGIS-project-choose-CRS.png)
 
