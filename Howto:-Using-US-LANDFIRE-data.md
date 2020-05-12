@@ -8,6 +8,11 @@ This wiki page describes how to set up your QGIS installation to import terrain 
 
 After installing the [QGIS application](https://www.qgis.org/) on your computer (FIXME link to howto), add the [QGIS2FDS](https://github.com/firetools/qgis2fds) plugin (FIXME link to howto).
 
+But if you are complitely new to geographic information systems (GIS), I suggest the following interesting reads, before starting:
+* [A gentle introduction to GIS](https://docs.qgis.org/3.10/en/docs/gentle_gis_introduction/index.html);
+
+* [QGIS User Guide](https://docs.qgis.org/3.10/en/docs/user_manual/index.html).
+
 ## Link datasources from LANDFIRE
 
 Then link the LANDFIRE datasources to QGIS as follows.
