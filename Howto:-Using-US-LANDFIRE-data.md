@@ -14,7 +14,7 @@ Then link the LANDFIRE datasources to QGIS as follows.
 
 First, launch QGIS.
 
-![QGIS start](https://raw.githubusercontent.com/wiki/firetools/qgis2fds/images/QGIS%20start.png)
+![QGIS start](images/QGIS-start.png)
 
 Open the `Layer > Data Source Manager` menu and choose the `WCS` panel. Click on the `New` button to create a new connection. Enter the following information in the panel, as explained in [https://landfire.gov/data_access.php](https://landfire.gov/data_access.php):
 
@@ -44,7 +44,7 @@ Click on the `Project > Properties` menu, and select the `CRS` panel.
 
 The [WGS84 CRS](https://en.wikipedia.org/wiki/World_Geodetic_System) offers latitude-longitude coordinates and is very popular on the web.
 
-![QGIS project choose CRS](FIXME)
+![QGIS project choose CRS](images/QGIS-project-choose-CRS.png)
 
 ## Add datasources to your project
 
@@ -60,9 +60,7 @@ A [digital elevation model](https://en.wikipedia.org/wiki/Digital_elevation_mode
 
 Open the `Browser > WCS > Landfire CONUS Topographic` list and drag-and-drop the `US_DEM2016` data to the `Layers` panel of your project. An US map appears in the project `map canvas`.
 
-![QGIS dem layer](FIXME)
-
-![QGIS dem layer select CRS](FIXME)
+![QGIS dem layer](images/QGIS-dem-layer.png)
 
 Now, let's set it up.
 
@@ -72,11 +70,13 @@ In the `US_DEM2016 > Properties > Source` panel set the right [CRS (Coordinate r
 
 All LANDFIRE data sources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region are projected with this same CRS `NAD83/Conus Albers - EPSG:5070` coordinate reference system (See: [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1)).
 
-![QGIS dem layer properties source](FIXME)
+![QGIS dem layer properties source](images/QGIS-dem-layer-properties-source.png)
+
+![QGIS dem layer select CRS](images/QGIS-dem-layer-select-CRS.png)
 
 In the `US_DEM2016 > Properties > Simbology` panel choose `Render type > Hillshade` to improve its appearance.
 
-![QGIS dem layer properties symbology](FIXME)
+![QGIS dem layer properties symbology](images/QGIS-dem-layer-properties-symbology.png)
 
 If the US map in the `map canvas` of your project disappeared, just zoom in one of your layers using the `View > Zoom to Layer` menu.
 
@@ -94,11 +94,11 @@ Then let's change its appearance to the same style as LANDFIRE maps. In the `US_
 
 If you want to see both the elevation and the landuse layers, set `Blending mode > Multiply` in the same `US_200FBFM13 > Properties > Simbology` panel.
 
-![QGIS landuse layer properties symbology](FIXME)
+![QGIS landuse layer properties symbology](images/QGIS-landuse-layer-properties-symbology.png)
 
 By zooming in and panning to the right location, here is a view of landuse and elevation of the Golden Gate area in San Francisco, California.
 
-![QGIS Golden Gate landuse](FIXME)
+![QGIS Golden Gate landuse](images/QGIS-Golden-Gate-landuse.png)
 
 ### OpenStreetMap layer
 
@@ -110,17 +110,17 @@ If you want to add other basemaps (eg. Google Maps, ...), install the [QuickMapS
 
 Play with the `OpenStreetMap > Properties > Simbology` panel to obtain such a nice view of the Golden Gate area in San Francisco, California.
 
-![QGIS Golden Gate OSM](FIXME)
+![QGIS Golden Gate OSM](images/QGIS-Golden-Gate-OSM.png)
 
 ## Export the terrain to an FDS case
 
 All is ready for exporting to an FDS case.
 
-Double click on the `Export to NIST FDS > Export terrain` tool on the `Processing Toolbox` panel.
+Double click on the `Export to NIST FDS > Export terrain` tool on the `Processing Toolbox` panel. Then fill in the required data in the QGIS2FDS main panel:
 
-![QGIS Golden Gate OSM](FIXME)
+![QGIS main panel](QGIS2FDS-main-panel.png)
 
-Then fill the required data in the QGIS2FDS main panel:
+Here is some guidance:
 
 * `FDS Case identificator (CHID)`: the name of the FDS case and of the terrain. This string is used as FDS case filename and as `HEAD` and `GEOM` namelist identificators.
 
