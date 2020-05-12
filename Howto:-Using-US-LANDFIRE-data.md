@@ -100,7 +100,7 @@ Open the `Browser > XYZ Tiles` list and drag-and-drop the `OpenStreetMap` dataso
 
 If you want to add other basemaps (eg. Google Maps, ...), install the [QuickMapServices QGIS plugin](https://nextgis.com/blog/quickmapservices/) and follow its instructions.
 
-Play with the `OpenStreetMap > Properties > Simbology` panel to obtain such a nice view of the Golden Gate area in San Francisco, California.
+Play with the `OpenStreetMap > Properties > Simbology` panel to obtain such a nice view of the Golden Gate area.
 
 ![QGIS Golden Gate OSM](images/QGIS-Golden-Gate-OSM.png)
 
