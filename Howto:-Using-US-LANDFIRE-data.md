@@ -1,8 +1,8 @@
 # Howto: Using US LANDFIRE data
 
-This wiki page describes how to set up your QGIS installation to import terrain data from the US LANDFIRE program, and export it to a [NIST FDS](https://pages.nist.gov/fds-smv/) case file for wildfire numerical simulation.
+This wiki page describes how to set up your QGIS installation to import terrain data from the US [LANDFIRE](https://landfire.gov/) program, and export it to a [NIST FDS](https://pages.nist.gov/fds-smv/) case file for wildfire numerical simulation.
 
-[LANDFIRE](https://landfire.gov/), Landscape Fire and Resource Management Planning Tools, is a shared program between the wildland fire management programs of the US Department of Agriculture Forest Service and US Department of the Interior, providing landscape scale geo-spatial products to support cross-boundary planning, management, and operations in the US.
+[LANDFIRE](https://landfire.gov/) (Landscape Fire and Resource Management Planning Tools) is a shared program between the wildland fire management programs of the US Department of Agriculture Forest Service and US Department of the Interior, providing landscape scale geo-spatial products to support cross-boundary planning, management, and operations in the US.
 
 ## Install the tools
 
@@ -14,6 +14,8 @@ Then link the LANDFIRE datasources to QGIS as follows.
 
 First, launch QGIS.
 
+![QGIS start](https://raw.githubusercontent.com/wiki/firetools/qgis2fds/images/QGIS%20start.png)
+
 Open the `Layer > Data Source Manager` menu and choose the `WCS` panel. Click on the `New` button to create a new connection. Enter the following information in the panel, as explained in [https://landfire.gov/data_access.php](https://landfire.gov/data_access.php):
 
 > Name: `Landfire CONUS LF 2.0.0`
@@ -22,7 +24,7 @@ Open the `Layer > Data Source Manager` menu and choose the `WCS` panel. Click on
 
 Then click `OK`.
 
-![QGIS create new WCS connection](https://raw.githubusercontent.com/wiki/firetools/qgis2fds/images/QGIS%20create%20new%20WCS.png)
+![QGIS create new WCS connection](images/QGIS-create-new-WCS.png)
 
 Repeat the same procedure for the following WMS connection:
 
