@@ -22,7 +22,7 @@ Open the `Layer > Data Source Manager` menu and choose the `WCS` panel. Click on
 
 Then click `OK`.
 
-![QGIS create new WCS connection](FIXME)
+![QGIS create new WCS connection](https://raw.githubusercontent.com/wiki/firetools/qgis2fds/images/QGIS%20create%20new%20WCS.png)
 
 Repeat the same procedure for the following WMS connection:
 
