@@ -22,7 +22,7 @@ Open the `Layer > Data Source Manager` and choose the `WCS` panel. Click on `New
 
 Then click `OK`.
 
-![QGIS create new WCS connection](test)
+![QGIS create new WCS connection](FIXME)
 
 Repeat the same procedure for the following WMS connection:
 
@@ -42,6 +42,8 @@ A [digital elevation model](https://en.wikipedia.org/wiki/Digital_elevation_mode
 
 Open the `Browser > WCS > Landfire CONUS Topographic` list and drag-and-drop the `US_DEM2016` data to the `Layers` panel of your project. An US map appears in the project `map canvas`.
 
+![QGIS dem layer](FIXME)
+
 Now, let's set it up.
 
 Right-click on its name to open its properties: `US_DEM2016 > Properties`.
@@ -50,7 +52,15 @@ In the `US_DEM2016 > Properties > Source` panel set the right [CRS (Coordinate r
 
 All LANDFIRE data sources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region are projected with this same CRS `NAD83/Conus Albers - EPSG:5070` coordinate reference system (See: [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1)).
 
+![QGIS dem layer properties source](FIXME)
+
+![QGIS dem layer select CRS](FIXME)
+
 In the `US_DEM2016 > Properties > Simbology` panel choose `Render type > Hillshade` to improve its appearance.
+
+![QGIS dem layer properties symbology](FIXME)
+
+If the US map in the `map canvas` of your project disappeared, just zoom in one of your layers using the `View > Zoom to Layer` menu.
 
 ### Landuse layer
 
@@ -58,17 +68,19 @@ To predict the potential behavior and effects of wildland fire, a surface fire b
 
 In this example, we are going to add a [13 Anderson Fire Behavior Fuel Model (FBFM13)](https://www.landfire.gov/fbfm13.php) landuse layer, that can be used as input to Rothermel's surface fire behavior and spread model.
 
-Open the `Browser > WCS > Landfire CONUS LF 2.0.0` list and drag-and-drop the `US_200FBFM13` data to the `Layers` panel of your project. An US map appears in the project `map canvas`.
+Open the `Browser > WCS > Landfire CONUS LF 2.0.0` list and drag-and-drop the `US_200FBFM13` data to the `Layers` panel of your project.
 
 As already done for the DEM layer, set its CRS to `NAD83/Conus Albers - EPSG:5070`.
 
-Then let's change its appearance to the same style as LANDFIRE maps. In the `US_200FBFM13 > Properties > Simbology` panel choose `Style > Load Style` and load the `Landfire FBFM13.qml` style. The file is available in the `QGIS2FDS > Styles` directory of the QGIS2FDS plugin, or at [this link](https://github.com/firetools/qgis2fds/tree/master/styles) of its GitHub repository..
+Then let's change its appearance to the same style as LANDFIRE maps. In the `US_200FBFM13 > Properties > Simbology` panel choose `Style > Load Style` and load the `Landfire FBFM13.qml` style. The file is available in the `QGIS2FDS > Styles` directory of the QGIS2FDS plugin, or at [this link](https://github.com/firetools/qgis2fds/tree/master/styles) of its GitHub repository. This style applies the right color to each of the 13 Anderson fuel models. 
 
-If you want to see both the elevation and the landuse layers, set `Blending mode > Multiply` in the same `Simbology` panel.
+If you want to see both the elevation and the landuse layers, set `Blending mode > Multiply` in the same `US_200FBFM13 > Properties > Simbology` panel.
 
+![QGIS landuse layer properties symbology](FIXME)
 
+By zooming in and panning to the right place, here is a view of landuse and elevation of the Golden Gate area in San Francisco, California.
 
-
+![QGIS Golden Gate](FIXME)
 
 ## Add the OpenStreetMap basemap layer to your project
 
