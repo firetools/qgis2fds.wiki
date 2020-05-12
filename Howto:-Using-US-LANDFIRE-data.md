@@ -62,13 +62,9 @@ Now, let's set it up.
 
 Right-click on its name to open its properties: `US_DEM2016 > Properties`.
 
-In the `US_DEM2016 > Properties > Source` panel set the right [CRS (Coordinate reference system)](https://en.wikipedia.org/wiki/Spatial_reference_system) for the `US_DEM2016` layer: `NAD83/Conus Albers - EPSG:5070`.
-
-All LANDFIRE data sources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region are projected with this same CRS `NAD83/Conus Albers - EPSG:5070` coordinate reference system (See: [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1)).
+In the `US_DEM2016 > Properties > Source` panel set the right [CRS (Coordinate reference system)](https://en.wikipedia.org/wiki/Spatial_reference_system) for the `US_DEM2016` layer: `NAD83/Conus Albers - EPSG:5070`. All LANDFIRE data sources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region are projected with this same CRS `NAD83/Conus Albers - EPSG:5070` coordinate reference system (See: [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1)).
 
 ![QGIS dem layer properties source](images/QGIS-dem-layer-properties-source.png)
-
-![QGIS dem layer select CRS](images/QGIS-dem-layer-select-CRS.png)
 
 In the `US_DEM2016 > Properties > Simbology` panel choose `Render type > Hillshade` to improve its appearance.
 
