@@ -16,7 +16,7 @@ First, launch QGIS.
 
 ![QGIS start](images/QGIS-start.png)
 
-Open the `Layer > Data Source Manager` menu and choose the `WCS` panel. Click on the `New` button to create a new connection. Enter the following information in the panel, as explained in [https://landfire.gov/data_access.php](https://landfire.gov/data_access.php):
+Open the `Layer > Data Source Manager` menu and choose the `WCS` panel. Click on the `New` button to create a new connection. Enter the following information in the panel (see: [LANDFIRE data access page](https://landfire.gov/data_access.php)):
 
 > Name: `Landfire CONUS LF 2.0.0`
 >
