@@ -108,9 +108,15 @@ Play with the `OpenStreetMap > Properties > Simbology` panel to obtain such a ni
 
 All is ready for exporting to an FDS case.
 
-Double click on the `Export to NIST FDS > Export terrain` tool on the `Processing Toolbox` panel. Then fill in the required data in the QGIS2FDS main panel:
+### Fill-in the details
 
-![QGIS main panel](QGIS2FDS-main-panel.png)
+Double click on the `Export to NIST FDS > Export terrain` tool on the `Processing Toolbox` panel.
+
+![QGIS tool](QGIS2FDS-tool.png)
+
+Then fill in the required informations in the QGIS2FDS main panel:
+
+![QGIS main panel](images/QGIS2FDS-main-panel.png)
 
 Here is some guidance:
 
@@ -130,13 +136,54 @@ Here is some guidance:
 
 * `Fire Origin`: specify the geographic location of fire ignition. In not set, the domain origin is used. At the location of the fire ignition QGIS2FDS applies a squared `VENT` patch on the terrain in the FDS case file.
 
+In this example, I choose the Slacker Hill top as domain origin, an the  Hawk Hill top as fire origin.
 
+![QGIS origins](QGIS-Golden-Gate-hills.png)
 
+### Running the QGIS2FDS plugin
 
+After clicking on the `Run` button, the QGISFDS plugin starts crunching numbers.
 
+![QGIS running](images/QGIS2FDS-running-panel.png)
 
+Here is a short description of the phases of the export process:
 
+* firstly, QGIS2FDS creates a grid of points over the `DEM Layer`, using the same orientation and its pixel density;
 
+* for each of these points, the plugin samples the elevation values from the `DEM Layer` and the landuse from the `Landuse Layer`;
 
+* then it reprojects the grid of points to the locally optimized [UTM coordinate reference system](https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system), FIXME specify advantages
+
+* the points are used as centers of quad faces that entirely fill the terrain extent; the quad faces are split into triangles and the landuse value is assigned as their FDS boundary condition.
+
+### Results
+
+At the end of the process, a working FDS case file is written to disk. It contains all it needs to run properly in FDS without modification.
+
+![QGIS FDS files](images/QGIS2FDS-FDS-file.png)
+
+But, of course, that FDS file needs specific customization from the user, that can be completed in [BlenderFDS](http://www.blenderfds.org), the free and open source user interface for FDS.
+
+![BlenderFDS Golden Gate](images/BlenderFDS-Golden-Gate.png)
+
+In QGIS a temporary layer is created, showing the sampling grid used for exporting the terrain. That layer is not saved with the QGIS file, if not requested by the use (FIXME how).
+
+![QGIS sampling grid](images/QGIS2FDS-sampling-grid.png)
+
+The case directory contains the FDS case file and the textured image of the terrain that can be visualized by Smokeview (FIXME explain how it is created).
+
+![QGIS exported files](images/QGIS2FDS-exported-files.png)
+
+### Running FDS
+
+After running the FDS solver on the unmodified created case, a Smokeview only setup is performed.
+
+![QGIS running FDS](images/QGIS2FDS-running-FDS.png)
+
+Here is the case as visualized in Smokeview, without and with the automatically created texture applied. The texture can show aerial images of the terrain for better visualization. (FIXME how to set this up)
+
+![QGIS smokeview bc](images/QGIS-smokeview-bc.png)
+
+![QGIS smokeview texture](images/QGIS-smokeview-texture.png)
 
 
