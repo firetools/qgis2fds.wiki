@@ -34,7 +34,7 @@ If you need data from Alaska or Hawaii create the relevant WCS connections in th
 
 Then close the `Data source manager` dialog.
 
-## Add data layers to your project
+## Add datasources to your project
 
 ### DEM Layer (Digital elevation model)
 
@@ -82,11 +82,19 @@ By zooming in and panning to the right place, here is a view of landuse and elev
 
 ![QGIS Golden Gate](FIXME)
 
-## Add the OpenStreetMap basemap layer to your project
+## OpenStreetMap layer
 
+To facilitate the navigation on the map canvas, you can add an [OpenStreetMap](https://www.openstreetmap.org/) basemap layer to your project.
 
+Open the `Browser > XYZ Tiles` list and drag-and-drop the `OpenStreetMap` datasource to the `Layers` panel of your project.
 
-If you want to use other basemaps, install the [QuickMapServices QGIS plugin](https://nextgis.com/blog/quickmapservices/).
+Play with the `OpenStreetMap > Properties > Simbology` panel to obtain such a nice view of the Golden Gate area in San Francisco, California.
+
+![QGIS Golden Gate OSM](FIXME)
+
+If you want to use other basemaps (eg. Google Maps, ...), install the [QuickMapServices QGIS plugin](https://nextgis.com/blog/quickmapservices/) and follow its instructions.
+
+## Export to NIST FDS
 
 
 
