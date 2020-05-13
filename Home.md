@@ -1,1 +1,1 @@
-Welcome to the qgis2fds wiki!
+Welcome to the QGIS2FDS wiki!
