@@ -8,7 +8,7 @@ You can download the `golden_gate.gqs` example file created ib this Howto from [
 
 After installing the [QGIS application](https://www.qgis.org/) on your computer, add the [QGIS2FDS](https://github.com/firetools/qgis2fds) plugin. [Here](Installing-QGIS2FDS) is how to do that.
 
-If you are complitely new to geographic information systems (GIS), I suggest the following interesting reads, before starting:
+If you are completely new to geographic information systems (GIS), I suggest the following interesting reads, before starting:
 
 * [A gentle introduction to GIS](https://docs.qgis.org/3.10/en/docs/gentle_gis_introduction/index.html);
 
@@ -44,7 +44,7 @@ The detail regarding these and other LANDFIRE WCS servers are available at the [
 
 ## Open a new project
 
-After opening a new empty project, set its [CRS (Coordinate reference system)](https://en.wikipedia.org/wiki/Spatial_reference_system) to `WGS84 - EPSG:4326` for simplicity. Click on the `Project > Properties` menu, and select the `CRS` panel.
+After opening a new empty project, set its [CRS (Coordinate Reference System)](https://en.wikipedia.org/wiki/Spatial_reference_system) to `WGS84 - EPSG:4326` for simplicity. Click on the `Project > Properties` menu, and select the `CRS` panel.
 
 > A coordinate reference system (CRS) is a coordinate-based local, regional or global system used to locate geographical entities. Such a system defines a specific map projection, as well as transformations between different spatial reference systems.
 > The [WGS84 CRS](https://en.wikipedia.org/wiki/World_Geodetic_System) offers latitude-longitude coordinates and is very popular on the web.
