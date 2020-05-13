@@ -1,5 +1,3 @@
-# Howto: Using US LANDFIRE data
-
 This wiki page describes how to set up your QGIS installation to import terrain data from the US [LANDFIRE](https://landfire.gov/) program, and export it to a [NIST FDS](https://pages.nist.gov/fds-smv/) case file for wildfire numerical simulation.
 
 You can download the `golden_gate.gqs` example file created ib this Howto from [here](https://github.com/firetools/qgis2fds/tree/master/verification/golden_gate). The file can be used to export to FDS any other terrain from the whole US.
