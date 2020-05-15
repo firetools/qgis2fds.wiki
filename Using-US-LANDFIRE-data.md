@@ -51,6 +51,10 @@ After opening a new empty project, set its [CRS (Coordinate Reference System)](h
 
 ![QGIS project choose CRS](images/QGIS-project-choose-CRS.png)
 
+Add a Source CRS to the **Datum Transformations** (click the green plus "+" symbol) for `NAD83/Conus Albers - EPSG:5070`.  Type `NAD83/Conus Albers - EPSG:5070` into the Filter field.  Select `NAD83/Conus Albers - EPSG:5070` and Apply and click OK.
+
+![QGIS add datum transformation](images/QGIS-CRS_Conus_Albers.png)
+
 ## Add datasources to your new project
 
 It is time to add some of the linked datasources to your new empty project:
