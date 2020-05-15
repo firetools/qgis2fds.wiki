@@ -12,7 +12,7 @@ If you do not have Git installed on your computer, you can simply download a zip
 
 Go to the GitHub home page of the repository and click on "Download ZIP".
 
-![](images/QGIS-qgis2fds_download_zip.png)
+![](images/QGIS-Download_ZIP_2.png)
 
 You will now have a file called `qgis2fds-master.zip` in your `~/Downloads/` directory.
 
