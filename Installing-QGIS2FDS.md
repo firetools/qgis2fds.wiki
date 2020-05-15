@@ -1,3 +1,5 @@
+## Centrally Managed Plugin
+
 ## Installing QGIS2FDS on macOS
 
 If you are Git savvy then you can clone the `firetools/qfds2fds` repository to your `QGIS` plugins folder (below we will show exactly where).  This would allow you to stay up to date with the latest `QGIS2FDS` development by simply updating your repository.
@@ -6,9 +8,13 @@ If you do not have Git installed on your computer, you can simply download a zip
 
 ### Step 1: Download the plugin
 
-Go to the GitHub home page of the repository and click on "Download ZIP".  Go to your Downloads folder and rename the zip file to `qgis2fds.zip`:
+Go to the GitHub home page of the repository and click on "Download ZIP".  You will now have a file called `qgis2fds-master.zip` in your `~/Downloads/` directory.
 
 ```
-$ cd ~/Downloads
-$ mv qgis2fds-master.zip qgis2fds.zip
+$ ls -ltr ~/Downloads/*.zip
+/Users/rmcdermo/Downloads/qgis2fds-master.zip
 ```
+
+### Step 2: Create a Python plugins folder for QGIS
+
+If it does not already exist, you many need to create a
