@@ -17,4 +17,11 @@ $ ls -ltr ~/Downloads/*.zip
 
 ### Step 2: Install the plugin
 
-Open QGIS and click on the Plugins tab at the top of the application.  Click "Manage and Install Plugins...".  On the left of the window, click "Install from ZIP".  Either type the path to the zip file in the "ZIP file:" field or browse to the directory where the zip file is located (click box with "..." on the right of the "ZIP file:" field) and select the "qgis2fds-master.zip" file.
+Open QGIS and click on the Plugins tab at the top of the application.  Click "Manage and Install Plugins...".  On the left of the window, click "Install from ZIP".  Either type the path to the zip file in the "ZIP file:" field or browse to the directory where the zip file is located (click box with "..." on the right of the "ZIP file:" field) and select the "qgis2fds-master.zip" file.  Click "Open".  You should see a window like the one below.
+
+Simply click "Install Plugin".
+
+### Step 3: Verify installation
+
+On the left side of the window, click "Installed".  You should see the `QGIS2FDS` plugin listed and checked, indicating it has been successfully installed.
+
