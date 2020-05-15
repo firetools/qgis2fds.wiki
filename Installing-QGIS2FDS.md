@@ -1,4 +1,6 @@
-## Centrally Managed Plugin
+## Centrally Managed Plugins
+
+To make installation extremely easy, we have applied to have QGIS2FDS added to the list of QGIS centrally managed plugins.  Once this is approved, you will not need to explicitly download the plugin.  Just go to the Plugins tab and "Manage and Install Plugins...".  Search for "qgis2fds" in the field at the top of the window and select it.  All set!
 
 ## Installing QGIS2FDS on macOS
 
