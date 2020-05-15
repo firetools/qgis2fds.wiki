@@ -15,6 +15,6 @@ $ ls -ltr ~/Downloads/*.zip
 /Users/rmcdermo/Downloads/qgis2fds-master.zip
 ```
 
-### Step 2: Create a Python plugins folder for QGIS
+### Step 2: Install the plugin
 
-If it does not already exist, you many need to create a
+Open QGIS and click on the Plugins tab at the top of the application.
