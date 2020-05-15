@@ -10,7 +10,9 @@ If you do not have Git installed on your computer, you can simply download a zip
 
 ### Step 1: Download the plugin
 
-Go to the GitHub home page of the repository and click on "Download ZIP".  You will now have a file called `qgis2fds-master.zip` in your `~/Downloads/` directory.
+Go to the GitHub home page of the repository and click on "Download ZIP".
+![](images/QGIS-qgis2fds_download_zip.png)
+You will now have a file called `qgis2fds-master.zip` in your `~/Downloads/` directory.
 
 ```
 $ ls -ltr ~/Downloads/*.zip
