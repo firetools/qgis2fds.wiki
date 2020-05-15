@@ -54,5 +54,5 @@ $ cd ~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins/
 $ git clone git@github.com:firetools/qgis2fds.git
 ```
 
-If QGIS is open, close it and reopen.  Got to the Plugins tab and "Manage and Install Plugins...".  Click "Intalled" on the left of the window.  You should see `QGIS2FDS` available.  Check the box.
+If QGIS is open, close it and reopen.  Go to the Plugins tab and "Manage and Install Plugins...".  Click "Intalled" on the left of the window.  You should see `QGIS2FDS` available.  Check the box.
 
