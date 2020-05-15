@@ -24,4 +24,5 @@ Simply click "Install Plugin".
 ### Step 3: Verify installation
 
 On the left side of the window, click "Installed".  You should see the `QGIS2FDS` plugin listed and checked, indicating it has been successfully installed.
+![](images/QGIS-verify_installation.png)
 
