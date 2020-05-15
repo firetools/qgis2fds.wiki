@@ -26,3 +26,8 @@ Simply click "Install Plugin".
 On the left side of the window, click "Installed".  You should see the `QGIS2FDS` plugin listed and checked, indicating it has been successfully installed.
 ![](images/QGIS-verify_installation.png)
 
+## Installing the plugin by cloning the repository
+
+If you want to work with a clone of the repository, you will need to know where to put it.  On macOS, application files are usually stored in a difficult to find location in the user's home directory:
+`~/Library/Application Support/`.
+
