@@ -4,7 +4,7 @@ To make installation extremely easy, we have applied to have QGIS2FDS added to t
 
 ## Installing QGIS2FDS
 
-The following notes were developed on macOS (Catalina) but have been verified with Windows 10 and Linux.  If you find anything unclear, please submit an Issue.
+The following notes were developed on macOS (Catalina) but have been verified with Windows 10 and Linux.  If you find anything unclear, please submit an [Issue](https://github.com/firetools/qgis2fds/issues).
 
 If you are Git savvy then you can clone the `firetools/qfds2fds` repository to your `QGIS` plugins folder (below we will show exactly where).  This would allow you to stay up to date with the latest `QGIS2FDS` development by simply updating your repository.
 
