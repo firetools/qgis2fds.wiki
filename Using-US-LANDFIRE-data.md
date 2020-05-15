@@ -149,7 +149,7 @@ Here is some guidance on each parameter:
 
 * `Fire Origin`: specify the geographic location of fire ignition. In not set, the domain origin is used. At the location of the fire ignition QGIS2FDS applies a squared `VENT` patch on the terrain in the FDS case file.
 
-In this example, I choose the Slacker Hill top as domain origin, an the Hawk Hill top as fire origin.
+In this example, I choose the Slacker Hill top as domain origin, and a close point south of it as fire origin.
 
 ![QGIS origins](images/QGIS-Golden-Gate-hills.png)
 
