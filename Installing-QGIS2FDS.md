@@ -10,7 +10,7 @@ If you do not have Git installed on your computer, you can simply download a zip
 
 ### Step 1: Download the plugin
 
-Go to the GitHub home page of the repository and click on "Download ZIP".
+Go to the GitHub home page of the [firetools/qgis2fds](https://github.com/firetools/qgis2fds) repository and click on "Download ZIP".
 
 ![](images/QGIS-Download_ZIP_2.png)
 
