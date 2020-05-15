@@ -17,4 +17,4 @@ $ ls -ltr ~/Downloads/*.zip
 
 ### Step 2: Install the plugin
 
-Open QGIS and click on the Plugins tab at the top of the application.
+Open QGIS and click on the Plugins tab at the top of the application.  Click "Manage and Install Plugins...".  On the left of the window, click "Install from ZIP".
