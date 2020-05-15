@@ -201,7 +201,7 @@ By opening the case in Smokeview, you can appreciate the result of your hard wor
 
 ![QGIS smokeview bc](images/QGIS-smokeview-bc.png)
 
-## Final though
+## Final thought
 
 The QGIS2FDS plugin is a small open source contribution to the protection of our beloved planet from wildfires, and from the climate emergency.
 
