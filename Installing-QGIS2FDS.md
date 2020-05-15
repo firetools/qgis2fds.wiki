@@ -32,6 +32,9 @@ Simply click "Install Plugin".
 On the left side of the window, click "Installed".  You should see the `QGIS2FDS` plugin listed and checked, indicating it has been successfully installed.
 ![](images/QGIS-verify_installation.png)
 
+Close the Plugins tab and click the Processing tab along the top of the QGIS application.  Select "Toolbox".  If the plugin has been installed correctly, you will see an "Export to NIST FDS" option in the window.
+![](images/QGIS-Processing_Toolbox.png)
+
 ## Installing the plugin by cloning the repository
 
 If you want to work with a clone of the repository, you will need to know where to put it.  On macOS, application files are usually stored in a difficult to find location in the user's home directory:
