@@ -31,9 +31,17 @@ On the left side of the window, click "Installed".  You should see the `QGIS2FDS
 If you want to work with a clone of the repository, you will need to know where to put it.  On macOS, application files are usually stored in a difficult to find location in the user's home directory:
 `~/Library/Application Support/`.  If this directory is [hidden in your Finder window](https://setapp.com/how-to/show-hidden-files-on-mac), hit `Shift+Command+Period` (Catalina).
 
-The QGIS Python plugins are stored in `~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins/`.  Note, if installing the first plugin yourself (e.g., via a clone like we are doing here) you may need to create the `plugin` directory.  If you do not see on, then either navigate to the python directory of QGIS and click "New Folder" or open a terminal and do
+The QGIS Python plugins are stored in `~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins/`.  Note, if installing the first plugin yourself (e.g., via a clone like we are doing here) you may need to create the `plugin` directory.  If you do not see one, then either navigate to the python directory of QGIS and click "New Folder" or open a terminal and do
 ```
 $ cd ~/Library/Application Support/QGIS/QGIS3/profiles/default/python/
 $ mkdir plugins
 ```
+
+Next, `cd` into your plugins directory and clone the `qgis2fds` repository (you need to have Git installed):
+```
+$ cd ~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins/
+$ git clone git@github.com:firetools/qgis2fds.git
+```
+
+If QGIS is open, close it and reopen.  Got to the Plugins tab and "Manage and Install Plugins...".  Click "Intalled" on the left of the window.  You should see `QGIS2FDS` available.  Check the box.
 
