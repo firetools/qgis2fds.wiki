@@ -1,6 +1,6 @@
 # Welcome to the QGIS2FDS Plugin wiki!
 
-The open user plugin to export terrains and landuse from the [QGIS](http://www.qgis.org) geographic information system to the [NIST Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/) for wildfire simulation and atmospheric dispersion of fire pollutants.
+The open source plugin to export terrains and landuse from the [QGIS](http://www.qgis.org) geographic information system to the [NIST Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/) for wildfire simulation and atmospheric dispersion of fire pollutants.
 
 To learn how to use this plugin, please read the [Using US LANDFIRE data](Using-US-LANDFIRE-data) wiki page.
 
