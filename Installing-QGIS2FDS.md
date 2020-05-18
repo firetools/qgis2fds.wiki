@@ -1,6 +1,6 @@
 ## From QGIS Python Plugins Repository
 
-To make installation extremely easy, QGIS2FDS has been added to the list of QGIS centrally managed plugins [here](http://plugins.qgis.org/plugins/qgis2fds/).  To install, open QGIS, go to the Plugins tab and "Manage and Install Plugins...".  Search for "qgis2fds" in the field at the top of the window and select it.  All set!
+To make installation extremely easy, QGIS2FDS has been added to the list of QGIS centrally managed plugins [here](http://plugins.qgis.org/plugins/qgis2fds/).  To install, open QGIS, go to the Plugins tab and "Manage and Install Plugins...".  Search for "qgis2fds" in the field at the top of the window and select it.  Click "Install Plugin".  All set!
 
 ## From QGIS2FDS GitHub Repository
 
