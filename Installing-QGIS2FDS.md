@@ -1,6 +1,6 @@
 ## Centrally Managed Plugins
 
-To make installation extremely easy, we have applied to have QGIS2FDS added to the list of QGIS centrally managed plugins.  Once this is approved, you will not need to explicitly download the plugin.  Just go to the Plugins tab and "Manage and Install Plugins...".  Search for "qgis2fds" in the field at the top of the window and select it.  All set!
+To make installation extremely easy, QGIS2FDS has been added to the list of QGIS centrally managed plugins [here](http://plugins.qgis.org/plugins/qgis2fds/).  To install, open QGIS, go to the Plugins tab and "Manage and Install Plugins...".  Search for "qgis2fds" in the field at the top of the window and select it.  All set!
 
 ## Installing QGIS2FDS
 
