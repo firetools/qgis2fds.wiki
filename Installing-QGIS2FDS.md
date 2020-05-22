@@ -1,20 +1,23 @@
-## From QGIS Python Plugins Repository
+## Install a stable version from the official QGIS plugins repository
 
-To make installation extremely easy, QGIS2FDS has been added to the list of QGIS centrally managed plugins [here](http://plugins.qgis.org/plugins/qgis2fds/).  To install, open QGIS, go to the Plugins tab and "Manage and Install Plugins...".  Search for "qgis2fds" in the field at the top of the window and select it.  Click "Install Plugin". All set!
+The *qgis2fds* plugin is one of the QGIS official centrally managed [plugins](http://plugins.qgis.org/plugins/qgis2fds/).
 
-If you do not find qgis2fds in the list, enable experimental plugins in the plugins settings.
+To begin using this plugin, you need to download, install, and activate it as described in the relevant [QGIS documentation](https://docs.qgis.org/3.10/en/docs/training_manual/qgis_plugins/fetching_plugins.html).
 
-## From QGIS2FDS GitHub Repository
+If you do not find qgis2fds in the list of available plugins, remember to enable experimental plugins in the plugins settings.
 
-The following notes were developed on macOS (Catalina) but have been verified with Windows 10 and Linux.  If you find anything unclear, please submit an [Issue](https://github.com/firetools/qgis2fds/issues).
+## Install a *static* development version from this GitHub repository
 
-If you are Git savvy then you can clone the `firetools/qfds2fds` repository to your `QGIS` plugins folder (below we will show exactly where).  This would allow you to stay up to date with the latest `QGIS2FDS` development by simply updating your repository.
+If you want to test brand new features, and you are Git savvy, then you can clone the `firetools/qfds2fds` repository to your QGIS plugins folder. Below we will show exactly where. This would allow you to stay up to date with the latest qgis2fds development by simply updating your repository.
 
 If you do not have Git installed on your computer, you can simply download a zip file and uncompress it into your plugins directory.  This is the method we will show in this tutorial.
 
+> The following notes were developed on MacOS (Catalina) but have been verified with Windows 10 and Linux.  If you find anything unclear, please submit an [Issue](https://github.com/firetools/qgis2fds/issues).
+
+
 ### Step 1: Download the plugin
 
-Go to the GitHub home page of the [firetools/qgis2fds](https://github.com/firetools/qgis2fds) repository and click on "Download ZIP".
+Go to the GitHub home page of the [firetools/qgis2fds](https://github.com/firetools/qgis2fds) repository and click on `Download ZIP`.
 
 ![](images/QGIS-Download_ZIP_2.png)
 
@@ -27,34 +30,38 @@ $ ls -ltr ~/Downloads/*.zip
 
 ### Step 2: Install the plugin
 
-Open QGIS and click on the Plugins tab at the top of the application.  Click "Manage and Install Plugins...".  On the left of the window, click "Install from ZIP".  Either type the path to the zip file in the "ZIP file:" field or browse to the directory where the zip file is located (click box with "..." on the right of the "ZIP file:" field) and select the "qgis2fds-master.zip" file.  Click "Open".  You should see a window like the one below.
+Open QGIS and click on the Plugins tab at the top of the application.  Click `Manage and Install Plugins...`.  On the left of the window, click `Install from ZIP`.  Either type the path to the zip file in the `ZIP file:` field or browse to the directory where the zip file is located (click box with `...` on the right of the `ZIP file:` field) and select the `qgis2fds-master.zip` file.  Click the `Open` button and you should see a window like the one below.
+
 ![](images/QGIS-install_plugin_zip.png)
-Simply click "Install Plugin".
+
+Simply click `Install Plugin`.
 
 ### Step 3: Verify installation
 
-On the left side of the window, click "Installed".  You should see the `QGIS2FDS` plugin listed and checked, indicating it has been successfully installed.
+On the left side of the window, click `Installed`.  You should see the qgis2fds plugin listed and checked, indicating it has been successfully installed.
+
 ![](images/QGIS-verify_installation.png)
 
-Close the Plugins tab and click the Processing tab along the top of the QGIS application.  Select "Toolbox".  If the plugin has been installed correctly, you will see an "Export to NIST FDS" option in the window.
+Close the Plugins tab and click the Processing tab along the top of the QGIS application.  Select `Toolbox`.  If the plugin has been installed correctly, you will see an `Export to NIST FDS` option in the window.
+
 ![](images/QGIS-Processing_Toolbox.png)
 
-## Installing the plugin by cloning the repository
+## Install a *live* development version from this GitHub repository
 
-If you want to work with a clone of the repository, you will need to know where to put it.  On macOS, application files are usually stored in a difficult to find location in the user's home directory:
-`~/Library/Application Support/`.  If the `~/Library/` directory is [hidden in your Finder window](https://setapp.com/how-to/show-hidden-files-on-mac), hit `Shift+Command+Period` (Catalina).
+If you want to stay on the edge and work with a clone of the repository, you will need to know where to put it.
 
-The QGIS Python plugins are stored in `~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins/`.  Note, if installing the first plugin yourself (e.g., via a clone like we are doing here) you may need to create the `plugins` directory.  If you do not see one, then either navigate to the python directory of QGIS and click "New Folder" or open a terminal and do
+In QGIS go to menu `Settings > User profiles > Open active profile folder`, and from there navigate to the `python > plugins` folder. This is the right location for the clone of the qgis2fds repository. Note that, if installing the first plugin yourself, you may need to create the `plugins` directory.
+
+For example, on MacOS you can open a terminal and create the `plugins` directory by typing:
 ```
 $ cd ~/Library/Application Support/QGIS/QGIS3/profiles/default/python/
 $ mkdir plugins
 ```
 
-Next, `cd` into your plugins directory and clone the `qgis2fds` repository (you need to have Git installed):
+Next, if Git is already installed, get into your plugins directory and clone the `qgis2fds` repository as follows:
 ```
 $ cd ~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins/
 $ git clone git@github.com:firetools/qgis2fds.git
 ```
 
-If QGIS is open, close it and reopen.  Go to the Plugins tab and "Manage and Install Plugins...".  Click "Intalled" on the left of the window.  You should see `QGIS2FDS` available.  Check the box.
-
+If QGIS is open, close it and reopen.  Then go to the Plugins tab and `Manage and Install Plugins...`.  Click the `Installed` tab on the left of the window.  You should see the qgis2fds plugin available to install.  Proceed with installation by checking the box.

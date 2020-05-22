@@ -14,7 +14,7 @@ If you are completely new to geographic information systems (GIS), I suggest the
 
 * [QGIS User Guide](https://docs.qgis.org/3.10/en/docs/user_manual/index.html).
 
-![QGIS start](images/QGIS-start.png)
+![](images/QGIS-start.png)
 
 ## Link datasources from LANDFIRE
 
@@ -22,7 +22,7 @@ First of all, let's link the LANDFIRE datasources to QGIS.
 
 Launch QGIS and open the `Layer > Data Source Manager` menu. Choose the `WCS` panel and click on the `New` button to create a new connection.
 
-![QGIS create new WCS connection](images/QGIS-create-new-WCS.png)
+![](images/QGIS-create-new-WCS.png)
 
 Enter the following information in this panel:
 
@@ -49,11 +49,11 @@ After opening a new empty project, set its [CRS (Coordinate Reference System)](h
 > A coordinate reference system (CRS) is a coordinate-based local, regional or global system used to locate geographical entities. Such a system defines a specific map projection, as well as transformations between different spatial reference systems.
 > The [WGS84 CRS](https://en.wikipedia.org/wiki/World_Geodetic_System) offers latitude-longitude coordinates and is very popular on the web.
 
-![QGIS project choose CRS](images/QGIS-project-choose-CRS.png)
+![](images/QGIS-project-choose-CRS.png)
 
-Add a Source CRS to the **Datum Transformations** (click the green plus "+" symbol) for `NAD83/Conus Albers - EPSG:5070`.  Type `NAD83/Conus Albers - EPSG:5070` into the Filter field.  Select `NAD83/Conus Albers - EPSG:5070` and Apply and click OK.
+Add a Source CRS to the `Datum Transformations` by clicking on the green **+** symbol for `NAD83/Conus Albers - EPSG:5070`.  Type `5070` into the Filter field,select `NAD83/Conus Albers - EPSG:5070`, and click OK.
 
-![QGIS add datum transformation](images/QGIS-CRS_Conus_Albers.png)
+![](images/QGIS-dem-layer-select-CRS.png)
 
 ## Add datasources to your new project
 
@@ -69,7 +69,7 @@ A [digital elevation model](https://en.wikipedia.org/wiki/Digital_elevation_mode
 
 Open the `Browser > WCS > Landfire CONUS Topographic` list and drag-and-drop the `US_DEM2016` data to the `Layers` panel of your project. An US map appears in the project `map canvas`.
 
-![QGIS dem layer](images/QGIS-dem-layer.png)
+![](images/QGIS-dem-layer.png)
 
 Now, let's setup this layer configuration.
 
@@ -79,11 +79,11 @@ In the `US_DEM2016 > Properties > Source` panel set the right coordinate referen
 
 > All LANDFIRE data sources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region are projected with this same coordinate reference system (See: [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1)).
 
-![QGIS dem layer properties source](images/QGIS-dem-layer-properties-source.png)
+![](images/QGIS-dem-layer-properties-source.png)
 
 In the `US_DEM2016 > Properties > Simbology` panel choose `Render type > Hillshade` to improve its appearance.
 
-![QGIS dem layer properties symbology](images/QGIS-dem-layer-properties-symbology.png)
+![](images/QGIS-dem-layer-properties-symbology.png)
 
 If the US map in the `map canvas` of your project disappeared, just zoom in one of your layers using the `View > Zoom to Layer` menu.
 
@@ -99,11 +99,11 @@ Let's change the appearance of the landuse layer to the same style as LANDFIRE m
 
 If you want to see both the elevation and the landuse layers, set `Blending mode > Multiply` in the same `US_200FBFM13 > Properties > Simbology` panel.
 
-![QGIS landuse layer properties symbology](images/QGIS-landuse-layer-properties-symbology.png)
+![](images/QGIS-landuse-layer-properties-symbology.png)
 
 By zooming in and panning to the right location, here is a view of landuse and elevation of the Golden Gate area in San Francisco, California.
 
-![QGIS Golden Gate landuse](images/QGIS-Golden-Gate-landuse.png)
+![](images/QGIS-Golden-Gate-landuse.png)
 
 ### Add the OpenStreetMap layer
 
@@ -115,7 +115,7 @@ If you want to add other basemaps (eg. Google Maps, ...), install the [QuickMapS
 
 Play with the `OpenStreetMap > Properties > Simbology` panel to obtain such a nice view of the Golden Gate area.
 
-![QGIS Golden Gate OSM](images/QGIS-Golden-Gate-OSM.png)
+![](images/QGIS-Golden-Gate-OSM.png)
 
 ## Export the terrain to an FDS case
 
@@ -125,11 +125,11 @@ All is ready for exporting the selected terrain to an FDS case.
 
 Double click on the `Export to NIST FDS > Export terrain` tool on the `Processing Toolbox` panel.
 
-![QGIS tool](images/QGIS-tool.png)
+![](images/QGIS-tool.png)
 
 Then fill in the required informations in the qgis2fds main panel:
 
-![QGIS main panel](images/QGIS-main-panel.png)
+![](images/QGIS-main-panel.png)
 
 Here is some guidance on each parameter:
 
@@ -155,13 +155,13 @@ Here is some guidance on each parameter:
 
 In this example, I choose the Slacker Hill top as domain origin, and a close point south of it as fire origin.
 
-![QGIS origins](images/QGIS-Golden-Gate-hills.png)
+![](images/QGIS-Golden-Gate-hills.png)
 
 ### Running the qgis2fds plugin
 
 After clicking on the `Run` button, the QGISFDS plugin starts crunching numbers.
 
-![QGIS running](images/QGIS-running-panel.png)
+![](images/QGIS-running-panel.png)
 
 ### Exporting process
 
@@ -179,34 +179,34 @@ Here is a short description of the phases of the export process:
 
 At the end of the process, a working FDS case file is written to disk.
 
-![GEdit](images/QGIS-FDS-file.png)
+![](images/QGIS-FDS-file.png)
 
 The file contains all it needs to run smoothly in FDS without modification. But, of course, it needs specific customization. This can be accomplished in [BlenderFDS](http://www.blenderfds.org), the free and open source user interface for FDS.
 
-![BlenderFDS Golden Gate](images/BlenderFDS-Golden-Gate.png)
+![](images/BlenderFDS-Golden-Gate.png)
 
 A temporary layer of the sampled points is created in the QGIS project. This layer can be removed, if not needed.
 
-![QGIS sampling grid](images/QGIS-sampling-grid.png)
+![](images/QGIS-sampling-grid.png)
 
 The case directory contains the textured image of the terrain, too. The image can be projected by Smokeview over the terrain, instead of the colors of the boundary conditions, to facilitate the interpretation of the wildfire simulation results. qgis2fds exports the current visualization of the `Map Canvas` as textured image. By adding other layers, as Google Maps satellite view, a realistic texture can be easily generated.
 
-![QGIS exported files](images/QGIS-exported-files.png)
+![](images/QGIS-exported-files.png)
 
 ### Running FDS
 
 Running the FDS solver on the unmodified created case, the Smokeview setup is performed.
 
-![QGIS running FDS](images/QGIS-running-FDS.png)
+![](images/QGIS-running-FDS.png)
 
 By opening the case in Smokeview, you can appreciate the result of your hard work. Here are the Golden Gate terrains, with and without the automatically created texture applied.
 
-![QGIS smokeview texture](images/QGIS-smokeview-texture.png)
+![](images/QGIS-smokeview-texture.png)
 
-![QGIS smokeview bc](images/QGIS-smokeview-bc.png)
+![](images/QGIS-smokeview-bc.png)
 
 ## Final thought
 
 The qgis2fds plugin is a small open source contribution to the protection of our beloved planet from wildfires, and from the climate emergency.
 
- ![Golden Gate](images/Golden-Gate.jpg)
+ ![](images/Golden-Gate.jpg)
