@@ -6,7 +6,7 @@ You can download the `golden_gate.gqs` example file created in this example from
 
 ## Install the tools
 
-After installing the [QGIS application](https://www.qgis.org/) on your computer, add the [qgis2fds](https://github.com/firetools/qgis2fds) plugin. [Here](Installing-qgis2fds) is how to do that.
+After installing the [QGIS application](https://www.qgis.org/) on your computer, enable the [qgis2fds](https://github.com/firetools/qgis2fds) plugin. [Here](Installing-qgis2fds) is how to do that.
 
 If you are completely new to geographic information systems (GIS), I suggest the following interesting reads, before starting:
 
