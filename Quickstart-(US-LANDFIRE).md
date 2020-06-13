@@ -74,7 +74,7 @@ These two LANDFIRE datasources are now permanently added to your QGIS installati
 
 Click on `Project > New` in the main menu and start a new empty project.
 
-## Step 3: Populate the new QGIS project with data layers and set them up
+## Step 3: Populate the new QGIS project with data layers
 
 ### Add the digital elevation model layer
 
@@ -188,7 +188,7 @@ Here is a short description of the phases of the export process:
 
 * first, qgis2fds creates a grid of points over the `DEM Layer`, using the same orientation and its pixel density; for each of these points, the plugin samples the elevation values from the `DEM Layer` and the landuse from the `Landuse Layer`;
 
-* then it reprojects the grid of points to the locally optimized [UTM coordinate reference system](https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system);
+* then it reprojects the grid of points to the locally optimized [UTM](https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system) CRS;
 
 > The UTM system provides a constant distance relationship anywhere on the map, while in angular coordinate systems, like latitude and longitude, the distance covered by a degree of longitude differs as you move towards the poles and only equals the distance covered by a degree of latitude at the equator. The UTM system allows the coordinate numbering system to be tied directly to a distance measuring system. And all UTM coordinates are measured in meters. 
 
