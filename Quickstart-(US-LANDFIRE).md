@@ -90,13 +90,13 @@ Select the `Source` label in the side panel. Then click on the small ![](images/
 
 ![](images/QGIS-dem-layer-properties-source.png)
 
-The CRS selector opens up. Type `EPSG:5070` in the filter field and select the `NAD83/Conus Albers - EPSG:5070` CRS. Then click `Ok`.
+The CRS selector opens up. Type `EPSG:5070` in the filter field and select the `NAD83/Conus Albers - EPSG:5070` CRS. Then click `OK`.
 
 > All LANDFIRE data sources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region use this `NAD83/Conus Albers - EPSG:5070` CRS, as explained in the [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1).
 
 ![](images/QGIS-dem-layer-select-CRS.png)
 
-Whenever a `Select Transformation` window opens up, just click `Ok` to accept the default choice for transformations between the different layer and project CRSs.
+Whenever a `Select Transformation` window opens up, just click `OK` to accept the default choice for transformations between the different layer and project CRSs.
 
 ![](images/QGIS-select-transformations.png)
 
