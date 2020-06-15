@@ -120,7 +120,7 @@ From the same `Layer Properties` window, select `Symbology` on the side panel. L
 
 Close the `Layer Properties` window by clicking the `OK` button on the bottom. You are back to the map canvas of your project.
 
-By zooming in and panning to the right location, here is a view of landuse and elevation of the Golden Gate area in San Francisco, California.
+You can zoom in and pan to your desired location.  For example, here is a view of landuse and elevation of the Golden Gate area in San Francisco, California.
 
 ![](images/QGIS-Golden-Gate-landuse.png)
 
