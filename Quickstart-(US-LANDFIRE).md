@@ -19,7 +19,7 @@ If you are completely new to geographic information systems (GIS), I suggest the
 
 To predict the potential behavior and effects of wildland fire, we need, in addition to the slope of the terrain, a surface fire behavior and fire effects model. This model describes the fuel bed inputs such as load, bulk density, fuel particle size, thermal properties, and moisture content.
 
-For this reason, we are going to link two LANDFIRE *datasources* to your QGIS installation:
+For this reason, we are going to link two LANDFIRE *data sources* to your QGIS installation:
 
 * the *digital elevation model*, a 3D representation of terrain surface created from terrain elevation data for the whole US,
 
@@ -35,13 +35,13 @@ After that we are going to create a new QGIS project.
 
 > The project CRS determines how data is projected from its underlying raw coordinates to the flat map rendered within the QGIS map canvas. QGIS supports on-the-fly CRS transformation for data layers. This means that regardless of the underlying CRS of particular data layers in your project they will always be automatically transformed into the common CRS defined for your project. Behind the scenes, QGIS transparently reprojects all the layers contained within your project into the project’s CRS so that they will all be rendered in the correct position with respect to each other. QGIS supports approximately 7,000 standard CRSs, each with a different use case. If you are wondering why so many CRSs have a reason to exist, read this specific chapter of [A gentle introduction to GIS](https://docs.qgis.org/3.10/en/docs/gentle_gis_introduction/index.html).
 
-We then populate your new QGIS project with the LANDFIRE linked datasources, both elevation and landuse, and set the correct CRS for each. To facilitate the navigation on the map canvas, we can add an [OpenStreetMap](https://www.openstreetmap.org/) basemap layer on top.
+We then populate your new QGIS project with the LANDFIRE linked data sources, both elevation and landuse, and set the correct CRS for each. To facilitate the navigation on the map canvas, we can add an [OpenStreetMap](https://www.openstreetmap.org/) basemap layer on top.
 
 At this point, all is ready for exporting the selected parcel of terrain to an FDS case.
 
 So, let's start!
 
-## Step 1: Link LANDFIRE datasources to QGIS
+## Step 1: Link LANDFIRE data sources to QGIS
 
 Launch QGIS
 
@@ -68,9 +68,9 @@ Repeat the same procedure for this second new WCS connection:
 
 At the end close the `Data Source Manager`.
 
-These two LANDFIRE datasources are now permanently added to your QGIS installation.
+These two LANDFIRE data sources are now permanently added to your QGIS installation.
 
-> For further details on these and other LANDFIRE WCS servers offering datasources visit the [LANDFIRE data access page](https://landfire.gov/data_access.php).
+> For further details on these and other LANDFIRE WCS servers offering data sources visit the [LANDFIRE data access page](https://landfire.gov/data_access.php).
 
 ## Step 2: Create a new QGIS project
 
@@ -80,7 +80,7 @@ Click on `Project > New` in the main menu and start a new empty project.
 
 ### Add the digital elevation model layer
 
-Look at the `Browser` panel and open the `WCS > Landfire CONUS Topographic` list. Drag-and-drop the `US_DEM2016` datasource to the `Layers` panel of your project. A greyscale US map should appear in your project map canvas.
+Look at the `Browser` panel and open the `WCS > Landfire CONUS Topographic` list. Drag-and-drop the `US_DEM2016` data source to the `Layers` panel of your project. A greyscale US map should appear in your project map canvas.
 
 ![](images/QGIS-dem-layer.png)
 
@@ -92,7 +92,7 @@ Select the `Source` label in the side panel. Then click on the small ![](images/
 
 The CRS selector opens up. Type `EPSG:5070` in the filter field and select the `NAD83/Conus Albers - EPSG:5070` CRS. Then click `Ok`.
 
-> All LANDFIRE datasources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region use this `NAD83/Conus Albers - EPSG:5070` CRS, as explained in the [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1).
+> All LANDFIRE data sources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region use this `NAD83/Conus Albers - EPSG:5070` CRS, as explained in the [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1).
 
 ![](images/QGIS-dem-layer-select-CRS.png)
 
@@ -110,7 +110,7 @@ If after setting up the CRS the US map has disappeared, zoom in that layer again
 
 ### Add the landuse layer
 
-As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF 2.0.0` list. Drag-and-drop the `US_200FBFM13` datasource to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`.
+As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF 2.0.0` list. Drag-and-drop the `US_200FBFM13` data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`.
 
 After downloading the `Landfire FBFM13.qml` style file from [this link](https://github.com/firetools/qgis2fds/tree/master/styles), from the same `Layer Properties` window, select `Symbology` on the side panel. Load the downloaded style by clicking on the `Style > Load Style` menu at the bottom of the window. If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
 
@@ -126,7 +126,7 @@ By zooming in and panning to the right location, here is a view of landuse and e
 
 ### Add the OpenStreetMap basemap layer
 
-As already done for the previous layers, look at the `Browser` panel and open the `XYZ Tiles` list. Drag-and-drop the `OpenStreetMap` datasource to the `Layers` panel of your project.
+As already done for the previous layers, look at the `Browser` panel and open the `XYZ Tiles` list. Drag-and-drop the `OpenStreetMap` data source to the `Layers` panel of your project.
 
 QGIS should automatically set the right CRS for this layer. Just in case, check it in its `Layer Properties` window. In general, the right CRS for web based maps is `EPSG:3857 - WGS 84/Pseudo-Mercator`.
 
