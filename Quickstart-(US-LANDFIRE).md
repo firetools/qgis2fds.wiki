@@ -142,13 +142,13 @@ Play with the `Blending Mode` in the `Layer Properties > Symbology` panel to obt
 
 By default QGIS sets a new project CRS to that of the first created data layer. As this is not always the best choice, let's set it to something different.
 
-Click on `Project > Properties` in the main menu, and select `CRS` on the side panel. Similarly to what you previously did, set your project CRS to `WGS84 - EPSG:4326`. The current project CRS is always displayed in the bottom-right corner of the map canvas of your project.
+Click on `Project > Properties` in the main menu and select `CRS` on the side panel. Similarly to what you previously did, set your project CRS to `WGS84 - EPSG:4326`. The current project CRS is always displayed in the bottom-right corner of the map canvas of your project.
 
 > The [WGS84](https://en.wikipedia.org/wiki/World_Geodetic_System) CRS offers latitude-longitude coordinates and is very popular in mobile mapping applications and outdoor GPS devices.
 
 ## Step 4: Export the terrain to an FDS case
 
-Look at the `Processing Toolbox` panel, and double click on the `Export to NIST FDS > Export terrain` tool.
+Look at the `Processing Toolbox` panel and double click on the `Export to NIST FDS > Export terrain` tool.
 
 ![](images/QGIS-tool.png)
 
