@@ -112,7 +112,7 @@ If after setting up the CRS the US map has disappeared, zoom in that layer again
 
 As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF 2.0.0` list. Drag-and-drop the `US_200FBFM13` data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`.
 
-After downloading the `Landfire FBFM13.qml` style file from [this link](https://github.com/firetools/qgis2fds/tree/master/styles), from the same `Layer Properties` window, select `Symbology` on the side panel. Load the downloaded style by clicking on the `Style > Load Style` menu at the bottom of the window. If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
+From the same `Layer Properties` window, select `Symbology` on the side panel. Load the `Landfire FBFM13.qml` style by clicking on the `Style > Load Style` menu at the bottom of the window (if this style is not available, please [reinstall qgis2fds](Installing-qgis2fds)). If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
 
 > The `Landfire FBFM13.qml` style sets the appearance of the landuse layer to that of the LANDFIRE maps, using the right color for each of the 13 Anderson fuel models. 
 
