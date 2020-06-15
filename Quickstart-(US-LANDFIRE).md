@@ -172,7 +172,7 @@ Here is some guidance on each parameter:
 
 * `Landuse Layer Type`: specify the type of data contained in the landuse layer, in this case we are using the [`Landfire FBFM13` data dictionary](https://www.landfire.gov/DataDictionary/f13.pdf) that expresses the fuel models with integer numbers in the range 0-99. Other options are offered for different landuse descriptions (eg. CIMA Propagator dataset for Italy).
 
-* `Domain Origin`: specify the geographic location of the origin of the FDS case reference system. If not set, the terrain extent centroid is used. The domain origin location is added to the `MISC` namelist in the FDS case file.
+* `Domain Origin`: specify the geographic location of the origin of the FDS case reference system. Note that if you click on the `...` button to the right of the `Domain Origin` field then you can use your mouse to click on the location within the scene (you may have to move the `Export terrain` dialog first). If not set, the terrain extent centroid is used. The domain origin location is added to the `MISC` namelist in the FDS case file.
 
 * `Fire Origin`: specify the geographic location of fire ignition. In not set, the domain origin is used. At the location of the fire ignition qgis2fds applies a square `VENT` patch on the terrain in the FDS case file.
 
