@@ -104,7 +104,7 @@ When back in the `Layer Properties` window, select the `Symbology` label in the 
 
 ![](images/QGIS-dem-layer-properties-symbology.png)
 
-Close the `Layer Properties` window by clicking the `Ok` button on the bottom. You are back to the map canvas of your project.
+Close the `Layer Properties` window by clicking the `OK` button on the bottom. You are back to the map canvas of your project.
 
 If after setting up the CRS the US map has disappeared, zoom in that layer again by using `View > Zoom to Layer` in the main menu.
 
