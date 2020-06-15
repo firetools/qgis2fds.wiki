@@ -178,6 +178,8 @@ Here is some guidance on each parameter:
 
 * `Texture Layer`: select the layer that should be exported as terrain texture. If this is not set, current map canvas view  at displayed density is exported.
 
+* `Texture Layer pixels per meter`: sets the resolution of the texture map.  A smaller value is coarser resolution.  We suggest using values between 0.01 and 0.05 pixels per meter. High resolution images may not load from Google and this will cause the terrain export to hang.  You may consider removing the `OpenStreetMap` layer if you require higher resolution. 
+
 In this example, I choose the Slacker Hill top as domain origin, and a close point south of it as fire origin.
 
 ![](images/QGIS-Golden-Gate-hills.png)
