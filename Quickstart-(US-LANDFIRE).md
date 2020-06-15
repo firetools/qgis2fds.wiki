@@ -1,8 +1,8 @@
-This wiki page describes how to set up your QGIS installation to import terrain data from the US [LANDFIRE](https://landfire.gov/) program, and export it to a [NIST FDS](https://pages.nist.gov/fds-smv/) case file for wildfire numerical simulation. You can download a working `golden_gate.gqs` example file created following the steps of this example from [here](https://github.com/firetools/qgis2fds/tree/master/verification/golden_gate). This same file can be used to export to FDS any terrain available on LANDFIRE, from the whole US.
+This wiki page describes how to set up your QGIS installation to import terrain data from the US [LANDFIRE](https://landfire.gov/) program, and export it to a [NIST FDS](https://pages.nist.gov/fds-smv/) case file for wildfire numerical simulation. You can download a working `golden_gate.gqs` example file created following the steps of this example from [here](https://github.com/firetools/qgis2fds/tree/master/verification/golden_gate). This same file can be used to export to FDS any terrain available on LANDFIRE from the whole US.
 
-> [LANDFIRE](https://landfire.gov/) (Landscape Fire and Resource Management Planning Tools) is a shared program between the wildland fire management programs of the US Department of Agriculture Forest Service and US Department of the Interior, providing landscape scale geo-spatial products to support cross-boundary planning, management, and operations in the US.
+> [LANDFIRE](https://landfire.gov/) (Landscape Fire and Resource Management Planning Tools) is a shared program between the wildland fire management programs of the US Department of Agriculture - US Forest Service and the US Department of the Interior - Wildland Fire Management Bureau providing landscape scale geo-spatial products to support cross-boundary planning, management, and operations in the US.
 
-> [NIST FDS](https://pages.nist.gov/fds-smv/) Fire Dynamics Simulator (FDS) is a large-eddy simulation (LES) code for low-speed flows, with an emphasis on smoke and heat transport from fires. FDS is the products of an international collaborative effort led by the US National Institute of Standards and Technology (NIST) and VTT Technical Research Centre of Finland.
+> [NIST FDS](https://pages.nist.gov/fds-smv/) Fire Dynamics Simulator (FDS) is a large-eddy simulation (LES) code for low-speed flows, with an emphasis on smoke and heat transport from fires. FDS is the product of an international collaborative effort led by the US Department of Commerce - National Institute of Standards and Technology (NIST).
 
 
 ## Before starting
@@ -11,21 +11,21 @@ You should already have the [QGIS application](https://www.qgis.org/) installed 
 
 If you are completely new to geographic information systems (GIS), I suggest the following preliminary interesting reads:
 
-* [A gentle introduction to GIS](https://docs.qgis.org/3.10/en/docs/gentle_gis_introduction/index.html), that is going to gently guide your discovery of the wonders of geographic information systems,
+* [A gentle introduction to GIS](https://docs.qgis.org/3.10/en/docs/gentle_gis_introduction/index.html)
 
-* and, of course, the detailed [QGIS User Guide](https://docs.qgis.org/3.10/en/docs/user_manual/index.html).
+* [QGIS User Guide](https://docs.qgis.org/3.10/en/docs/user_manual/index.html).
 
 ![](images/QGIS-start.png)
 
 ## Overview of the procedure
 
-To predict the potential behavior and effects of wildland fire, in addition to the slope of the terrain, a surface fire behavior and fire effects model is needed. Such model describes the fuelbed inputs such as load, bulk density, fuel particle size, heat content, and moisture of extinction.
+To predict the potential behavior and effects of wildland fire, we need, in addition to the slope of the terrain, a surface fire behavior and fire effects model. This model describes the fuel bed inputs such as load, bulk density, fuel particle size, thermal properties, and moisture content.
 
 For this reason, we are going to link two LANDFIRE *datasources* to your QGIS installation:
 
 * the *digital elevation model*, a 3D representation of terrain surface created from terrain elevation data for the whole US,
 
-* and the *landuse data* that describes the vegetation fuelbed inputs.
+* and the *landuse data* that describes the vegetation fuel bed inputs.
 
 > Different kinds of fuel models are used in fire science (See: [Joe H. Scott Robert E. Burgan, Standard Fire Behavior Fuel Models](https://www.fs.fed.us/rm/pubs/rmrs_gtr153.pdf)). In this example, we are going to add the landuse layer offering the [13 Anderson Fire Behavior Fuel Model (FBFM13)](https://www.landfire.gov/fbfm13.php). The FBFM13 can be used as input to Rothermel's surface fire behavior and spread model.
 
@@ -33,13 +33,13 @@ After that we are going to create a new QGIS project.
 
 > A QGIS project is composed of geographic *data layers*. Each data layer is projected on the map according to its *coordinate reference system* (CRS). Your QGIS project also has an associated CRS.
 
-> A CRS defines how the coordinates of the two-dimensional projected map is related to real places on Earth. The data layer author choses its CRS depending on the regional extent of the area she is working in.
+> A CRS defines how the coordinates of the two-dimensional projected map is related to real places on Earth. The data layer author choses its CRS depending on the regional extent of the area they is working in.
 
-> The project CRS determines how data is projected from its underlying raw coordinates to the flat map rendered within the QGIS map canvas. QGIS supports on-the-fly CRS transformation for data layers. This means that, regardless of the underlying CRS of particular data layers in your project, they will always be automatically transformed into the common CRS defined for your project. Behind the scenes, QGIS transparently reprojects all the layers contained within your project into the project’s CRS, so that they will all be rendered in the correct position with respect to each other. QGIS supports approximately 7,000 standard CRSs, each with different use cases. If you are wondering why so many CRSs have a reason to exist, read the specific chapter of [A gentle introduction to GIS](https://docs.qgis.org/3.10/en/docs/gentle_gis_introduction/index.html).
+> The project CRS determines how data is projected from its underlying raw coordinates to the flat map rendered within the QGIS map canvas. QGIS supports on-the-fly CRS transformation for data layers. This means that regardless of the underlying CRS of particular data layers in your project they will always be automatically transformed into the common CRS defined for your project. Behind the scenes, QGIS transparently reprojects all the layers contained within your project into the project’s CRS so that they will all be rendered in the correct position with respect to each other. QGIS supports approximately 7,000 standard CRSs, each with a different use case. If you are wondering why so many CRSs have a reason to exist, read this specific chapter of [A gentle introduction to GIS](https://docs.qgis.org/3.10/en/docs/gentle_gis_introduction/index.html).
 
-We then populate your new QGIS project with the LANDFIRE linked datasources, both elevation and landuse, and set the correct CRS for them. To facilitate the navigation on the map canvas, we can add an [OpenStreetMap](https://www.openstreetmap.org/) basemap layer on top of them.
+We then populate your new QGIS project with the LANDFIRE linked datasources, both elevation and landuse, and set the correct CRS for each. To facilitate the navigation on the map canvas, we can add an [OpenStreetMap](https://www.openstreetmap.org/) basemap layer on top.
 
-At this point all will be ready for exporting the selected parcel of terrain to an FDS case.
+At this point, all is ready for exporting the selected parcel of terrain to an FDS case.
 
 So, let's start!
 
@@ -98,7 +98,7 @@ Whenever a `Select Transformation` window opens up, just click `Ok` to accept th
 
 ![](images/QGIS-select-transformations.png)
 
-When back in the `Layer Properties` window, select the `Simbology` label in the side panel. Choose `Render type > Hillshade` to improve the digital elevation model layer appearance.
+When back in the `Layer Properties` window, select the `Symbology` label in the side panel. Choose `Render type > Hillshade` to improve the digital elevation model layer appearance.
 
 ![](images/QGIS-dem-layer-properties-symbology.png)
 
@@ -110,29 +110,29 @@ If after setting up the CRS the US map has disappeared, zoom in that layer again
 
 As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF 2.0.0` list. Drag-and-drop the `US_200FBFM13` datasource to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`.
 
-After downloading the `Landfire FBFM13.qml` style file from [this link](https://github.com/firetools/qgis2fds/tree/master/styles), from the same `Layer Properties` window, select `Simbology` on the side panel. Load the downloaded style by clicking on the `Style > Load Style` menu at the bottom of the window. If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
+After downloading the `Landfire FBFM13.qml` style file from [this link](https://github.com/firetools/qgis2fds/tree/master/styles), from the same `Layer Properties` window, select `Symbology` on the side panel. Load the downloaded style by clicking on the `Style > Load Style` menu at the bottom of the window. If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
 
 > The `Landfire FBFM13.qml` style sets the appearance of the landuse layer to that of the LANDFIRE maps, using the right color for each of the 13 Anderson fuel models. 
 
 ![](images/QGIS-landuse-layer-properties-symbology.png)
 
-Close the `Layer Properties` window by clicking the `Ok` button on the bottom. You are back to the map canvas of your project.
+Close the `Layer Properties` window by clicking the `OK` button on the bottom. You are back to the map canvas of your project.
 
 By zooming in and panning to the right location, here is a view of landuse and elevation of the Golden Gate area in San Francisco, California.
 
 ![](images/QGIS-Golden-Gate-landuse.png)
 
-### Add the Openstreetmap basemap layer
+### Add the OpenStreetMap basemap layer
 
 As already done for the previous layers, look at the `Browser` panel and open the `XYZ Tiles` list. Drag-and-drop the `OpenStreetMap` datasource to the `Layers` panel of your project.
 
 QGIS should automatically set the right CRS for this layer. Just in case, check it in its `Layer Properties` window. In general, the right CRS for web based maps is `EPSG:3857 - WGS 84/Pseudo-Mercator`.
 
-> Out of curiosity, [This Wikipedia page](https://en.wikipedia.org/wiki/Web_Mercator_projection) explains why this CRS is a very good choice for web maps, but not for other applications.
+> If you are curious, [This Wikipedia page](https://en.wikipedia.org/wiki/Web_Mercator_projection) explains why this CRS is a very good choice for web maps but not for other applications.
 
 > If you want to add other basemaps (eg. Google Maps, ...), enable the [QuickMapServices](https://nextgis.com/blog/quickmapservices/) QGIS plugin and follow its instructions.
 
-Try to play with the `Layer Properties > Simbology` panel to obtain the following blended view of the Golden Gate area.
+Try to play with the `Layer Properties > Symbology` panel to obtain the following blended view of the Golden Gate area.
 
 ![](images/QGIS-Golden-Gate-OSM.png)
 
