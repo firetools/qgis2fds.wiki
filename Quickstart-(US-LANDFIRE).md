@@ -134,7 +134,7 @@ QGIS should automatically set the right CRS for this layer. Just in case, check 
 
 > If you want to add other basemaps (eg. Google Maps, ...), enable the [QuickMapServices](https://nextgis.com/blog/quickmapservices/) QGIS plugin and follow its instructions.
 
-Try to play with the `Layer Properties > Symbology` panel to obtain the following blended view of the Golden Gate area.
+Play with the `Blending Mode` in the `Layer Properties > Symbology` panel to obtain the following blended view of the Golden Gate area.
 
 ![](images/QGIS-Golden-Gate-OSM.png)
 
