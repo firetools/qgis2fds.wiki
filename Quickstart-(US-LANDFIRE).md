@@ -15,8 +15,6 @@ If you are completely new to geographic information systems (GIS), I suggest the
 
 * [QGIS User Guide](https://docs.qgis.org/3.10/en/docs/user_manual/index.html).
 
-![](images/QGIS-start.png)
-
 ## Overview of the procedure
 
 To predict the potential behavior and effects of wildland fire, we need, in addition to the slope of the terrain, a surface fire behavior and fire effects model. This model describes the fuel bed inputs such as load, bulk density, fuel particle size, thermal properties, and moisture content.
@@ -45,7 +43,11 @@ So, let's start!
 
 ## Step 1: Link LANDFIRE datasources to QGIS
 
-Launch QGIS and click on `Layer > Data Source Manager` in the main menu.
+Launch QGIS
+
+![](images/QGIS-start.png)
+
+and click on `Layer > Data Source Manager` in the main menu.
 Choose the `WCS` panel and click on the `New` button to create a new connection.
 
 ![](images/QGIS-create-new-WCS.png)
