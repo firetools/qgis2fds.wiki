@@ -12,7 +12,7 @@ If you want to test brand new features, and you are Git savvy, then you can clon
 
 If you do not have Git installed on your computer, you can simply download a zip file and uncompress it into your plugins directory.  This is the method we will show in this tutorial.
 
-> The following notes were developed on MacOS (Catalina) but have been verified with Windows 10 and Linux.  If you find anything unclear, please submit an [Issue](https://github.com/firetools/qgis2fds/issues).
+> The following notes were developed on macOS (Catalina) but have been verified with Windows 10 and Linux.  If you find anything unclear, please submit an [Issue](https://github.com/firetools/qgis2fds/issues).
 
 
 ### Step 1: Download the plugin
@@ -52,7 +52,7 @@ If you want to stay on the edge and work with a clone of the repository, you wil
 
 In QGIS go to menu `Settings > User profiles > Open active profile folder`, and from there navigate to the `python > plugins` folder. This is the right location for the clone of the qgis2fds repository. Note that, if installing the first plugin yourself, you may need to create the `plugins` directory.
 
-For example, on MacOS you can open a terminal and create the `plugins` directory by typing:
+For example, on macOS you can open a terminal and create the `plugins` directory by typing:
 ```
 $ cd ~/Library/Application Support/QGIS/QGIS3/profiles/default/python/
 $ mkdir plugins
