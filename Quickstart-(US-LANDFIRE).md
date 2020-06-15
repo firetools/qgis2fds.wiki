@@ -174,7 +174,7 @@ Here is some guidance on each parameter:
 
 * `Domain Origin`: specify the geographic location of the origin of the FDS case reference system. If not set, the terrain extent centroid is used. The domain origin location is added to the `MISC` namelist in the FDS case file.
 
-* `Fire Origin`: specify the geographic location of fire ignition. In not set, the domain origin is used. At the location of the fire ignition qgis2fds applies a squared `VENT` patch on the terrain in the FDS case file.
+* `Fire Origin`: specify the geographic location of fire ignition. In not set, the domain origin is used. At the location of the fire ignition qgis2fds applies a square `VENT` patch on the terrain in the FDS case file.
 
 * `Texture Layer`: select the layer that should be exported as terrain texture. If this is not set, current map canvas view  at displayed density is exported.
 
