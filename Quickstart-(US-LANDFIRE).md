@@ -166,21 +166,23 @@ Here is some guidance on each parameter:
 
 * `DEM Layer`: select the layer containing the digital elevation model of the terrain, in this case it is `US_DEM2016`.
 
-* `DEM Layer sampling rate`: if the DEM Layer is too dense, set to 2 or more to downsample it.
-
 * `Landuse Layer`: select the layer describing the landuse of the terrain, in this case it is `US_FBFM13`.
 
 * `Landuse Layer Type`: specify the type of data contained in the landuse layer, in this case we are using the [`Landfire FBFM13` data dictionary](https://www.landfire.gov/DataDictionary/f13.pdf) that expresses the fuel models with integer numbers in the range 0-99. Other options are offered for different landuse descriptions (eg. CIMA Propagator dataset for Italy).
 
-* `Domain Origin`: specify the geographic location of the origin of the FDS case reference system. Note that if you click on the `...` button to the right of the `Domain Origin` field then you can use your mouse to click on the location within the scene (you may have to move the `Export terrain` dialog first). If not set, the terrain extent centroid is used. The domain origin location is added to the `MISC` namelist in the FDS case file.
+* **Advanced Parameters**
 
-* `Fire Origin`: specify the geographic location of fire ignition. Similar to `Domain Origin`, if you click the `...` button you can use your mouse to specify the point of `Fire Origin`.  If not set, the domain origin is used. At the location of the fire ignition qgis2fds applies a square `VENT` patch on the terrain in the FDS case file.
+    * `DEM Layer sampling rate`: if the DEM Layer is too dense, set to 2 or more to downsample it.
 
-* `Texture Layer`: select the layer that should be exported as terrain texture. If this is not set, current map canvas view  at displayed density is exported.
+    * `Domain Origin`: specify the geographic location of the origin of the FDS case reference system. Note that if you click on the `...` button to the right of the `Domain Origin` field then you can use your mouse to click on the location within the scene (you may have to move the `Export terrain` dialog first). If not set, the terrain extent centroid is used. The domain origin location is added to the `MISC` namelist in the FDS case file.
 
-* `Texture Layer pixels per meter`: sets the resolution of the texture map.  A smaller value is coarser resolution.  We suggest using values between 0.01 and 0.05 pixels per meter. High resolution images may not load from Google and this will cause the terrain export to hang.  You may consider removing the `OpenStreetMap` layer if you require higher resolution. 
+    * `Fire Origin`: specify the geographic location of fire ignition. Similar to `Domain Origin`, if you click the `...` button you can use your mouse to specify the point of `Fire Origin`.  If not set, the domain origin is used. At the location of the fire ignition qgis2fds applies a square `VENT` patch on the terrain in the FDS case file.
 
-In this example, I choose the Slacker Hill top as domain origin, and a close point south of it as fire origin.
+    * `Texture Layer`: select the layer that should be exported as terrain texture. If this is not set, current map canvas view  at displayed density is exported.
+
+    * `Texture Layer pixels size`: sets the resolution of the texture map.  A larger value is coarser resolution.  We suggest using values around 10 meters per pixel. High resolution images may not load from Google and this will cause the terrain export to hang.  You may consider removing the `OpenStreetMap` layer if you require higher resolution. 
+
+In this example, we choose the default as the domain origin and Slacker Hill as fire origin.
 
 ![](images/QGIS-Golden-Gate-hills.png)
 
