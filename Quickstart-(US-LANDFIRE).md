@@ -182,7 +182,7 @@ Here is some guidance on each parameter:
 
     * `Texture Layer pixels size`: sets the resolution of the texture map.  A larger value is coarser resolution.  We suggest using values around 10 meters per pixel. High resolution images may not load from Google and this will cause the terrain export to hang.  You may consider removing the `OpenStreetMap` layer if you require higher resolution. 
 
-In this example, we choose the default as the domain origin and Slacker Hill as fire origin.
+In this example, we have chosen Slacker Hill as the domain origin and a point just south as the fire origin.
 
 ![](images/QGIS-Golden-Gate-hills.png)
 
