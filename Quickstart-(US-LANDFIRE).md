@@ -154,7 +154,7 @@ Look at the `Processing Toolbox` panel and double click on the `Export to NIST F
 
 Then fill in the required informations in the qgis2fds main panel:
 
-![](images/QGIS-Export_terrain_parameters.png)
+![](images/QGIS2FDS-Export_terrain_parameters.png)
 
 Here is some guidance on each parameter:
 
