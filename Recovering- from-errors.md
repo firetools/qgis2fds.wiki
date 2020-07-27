@@ -1,12 +1,12 @@
 This wiki page describes managed error conditions and how to fix them.
 
 You can interrupt the processing at any time by clicking on the `Cancel` button.
-While qgis2fds is waiting for server response or performing complex calculations, cancelling the operation can take some seconds.
+While qgis2fds is waiting for server response or performing complex calculations, cancelling the operation may take some seconds.
 
 If you encounter unmanaged error conditions, please, file an issue in the [issue tracker](https://github.com/firetools/qgis2fds/issues).
 
 
-### Error: File/Texture not writable to filepath
+### Error: File/Texture not writable to filepath.
 
 When exporting, qgis2fds attempts to write several files in the user provided filepath.
 If the filepath does not exist or the user has not sufficient privileges to write to that location,
@@ -14,7 +14,7 @@ the processing is stopped.
 
 To fix the error, double check that you have write permission to the filepath. 
 
-### Error: Project CRS is not usable, cannot proceed
+### Error: Project CRS is not usable, cannot proceed.
 
 Every project in QGIS also has an associated Coordinate Reference System (CRS). The project CRS determines how data is projected from its underlying raw coordinates to the flat map rendered within your QGIS map canvas.
 
@@ -24,7 +24,7 @@ To fix the error, set a valid project CRS through the `CRS` tab in the `Project 
 
 > See the specific QGIS [documentation](https://docs.qgis.org/3.10/en/docs/user_manual/working_with_projections/working_with_projections.html#project-coordinate-reference-systems) for further info.
 
-### Error: DEM layer/Landuse layer CRS is not usable, cannot proceed
+### Error: DEM layer/Landuse layer CRS is not usable, cannot proceed.
 
 Whenever a layer is loaded, QGIS attempts to automatically determine the correct CRS for that layer, in order to correctly project data into the map canvas.
 
@@ -34,7 +34,7 @@ To fix the error, set a valid layer CRS through the `CRS` tab in the layer prope
 
 > See the specific QGIS [documentation](https://docs.qgis.org/3.10/en/docs/user_manual/working_with_projections/working_with_projections.html#layer-coordinate-reference-systems) for further info.
 
-### Error: [QGIS bug] UTM and WGS84 Origin cannot be the same
+### Error: [QGIS bug] UTM and WGS84 Origin cannot be the same.
 
 This seems to be a QGIS bug, and it is currently under investigation.
 

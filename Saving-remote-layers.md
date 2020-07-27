@@ -1,6 +1,6 @@
 This wiki page describes how to save remote layer data to local storage.
 
-### Save your remote layers locally
+## Save your remote layers locally
 
 The layers you added to the `Layers` panel of your project during the [Quickstart](Quickstart-(US-LANDIFRE)) example are just links to remote data repositories.
 
@@ -20,4 +20,4 @@ Right-click on the layer name in the `Layers` panel and choose `Export > Save as
 When you click `OK`, the requested data is downloaded and a new layer is created.
 After that you need to set the appearance of the new layer, as you did with the remote layers in the [Quickstart](Quickstart-(US-LANDIFRE)) example.
 
-> Note that it is not allowed to save OpenStreetmap or Google Maps tiles on your local storage.
+> Note that it is not allowed to save OpenStreetmap or Google Maps tiles to your local storage.

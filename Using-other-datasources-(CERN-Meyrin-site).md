@@ -1,4 +1,4 @@
-This wiki page describes how to use local datasources for terrain geometry.
+This wiki page describes how to use other datasources for terrain geometry.
 
 You can download a working `cern_meyrin.gqs` example file created following the steps of this example from [here](https://github.com/firetools/qgis2fds/tree/master/verification/cern_meyrin).
 
