@@ -57,3 +57,10 @@ When the requested terrain extent is larger than available DEM data the process 
 the elevation of the terrain outside of the available DEM data is set to 0.
 
 To fix the error, either reduce the terrain extent or make DEM data available for the whole area of interest.
+
+### Error: Render timed out, no texture saved.
+
+If the texture layer source (eg. OpenStreetMap or Google Maps tile servers) is slow or unavailable
+the processing may time out, while attempting to render and save the texture image.
+
+To fix the error, verify that the texture image source is available.
