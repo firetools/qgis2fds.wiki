@@ -11,7 +11,7 @@ To prevent such issues, you can download the required portion of the remote laye
 
 Right-click on the layer name in the `Layers` panel and choose `Export > Save as`. In the `Save Raster Layer` panel:
 
-* set the saved date filepath to a convenient location;
+* set the saved data filepath to a convenient location;
 * choose the extent of the saved data, a little larger than your presumed working area to stay on the safe side;
 * leave the layer resolution as it is.
 
