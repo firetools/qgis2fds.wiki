@@ -1,6 +1,10 @@
 This wiki page describes managed error conditions and how to fix them.
 
+You can interrupt the processing at any time by clicking on the `Cancel` button.
+While qgis2fds is waiting for server response or performing complex calculations, cancelling the operation can take some seconds.
+
 If you encounter unmanaged error conditions, please, file an issue in the [issue tracker](https://github.com/firetools/qgis2fds/issues).
+
 
 ### Error: File/Texture not writable to filepath
 
