@@ -2,7 +2,7 @@ This wiki page describes managed error conditions and how to fix them.
 
 If you encounter unmanaged error conditions, please, file an issue in the [issue tracker](https://github.com/firetools/qgis2fds/issues).
 
-### Error: File/Texture not writable to <filepath>
+### Error: File/Texture not writable to filepath
 
 When exporting, qgis2fds attempts to write several files in the user provided filepath.
 If the filepath does not exist or the user has not sufficient privileges to write to that location,
@@ -37,8 +37,12 @@ This seems to be a QGIS bug, and it is currently under investigation.
 This error condition rarely appears when updating the qgis2fds plugin to a new version.
 It often disappears by deleting Python plugin cached files, and restarting QGIS.
 
-### Error: No feature available.
+### Error: Too few sampling points.
 
-This error condition is risen by qgis2fds when no data point is available.
+This error condition is risen by qgis2fds when too few DEM sampling points are available.
+The sampling point grid spans the terrain extent.
+Its resolution is a multiple of the DEM layer resolution, by the DEM layer sampling factor.
 
-To fix the error, check that your terrain extent is large enough compared to the DEM layer density.
+To fix the error, check that:
+ * your terrain extent is large enough compared to the DEM layer resolution, 
+ * the DEM layer sampling factor is set to 1.

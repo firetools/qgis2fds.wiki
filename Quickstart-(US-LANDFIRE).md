@@ -172,7 +172,7 @@ Here is some guidance on each parameter:
 
 * **Advanced Parameters**
 
-    * `DEM Layer sampling rate`: if the DEM Layer is too dense, set to 2 or more to downsample it.
+    * `DEM Layer sampling factor`: if the DEM Layer is too dense, set this factor to 2 or more to downsample it.
 
     * `Domain Origin`: specify the geographic location of the origin of the FDS case reference system. Note that if you click on the `...` button to the right of the `Domain Origin` field then you can use your mouse to click on the location within the scene (you may have to move the `Export terrain` dialog first). If not set, the terrain extent centroid is used. The domain origin location is added to the `MISC` namelist in the FDS case file.
 
