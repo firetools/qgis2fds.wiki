@@ -24,7 +24,7 @@ To fix the error, set a valid project CRS through the `CRS` tab in the `Project 
 
 > See the specific QGIS [documentation](https://docs.qgis.org/3.10/en/docs/user_manual/working_with_projections/working_with_projections.html#project-coordinate-reference-systems) for further info.
 
-### Error: DEM layer/Landuse layer CRS is not usable, cannot proceed.
+### Error: DEM/Landuse/Texture layer CRS is not usable, cannot proceed.
 
 Whenever a layer is loaded, QGIS attempts to automatically determine the correct CRS for that layer, in order to correctly project data into the map canvas.
 
