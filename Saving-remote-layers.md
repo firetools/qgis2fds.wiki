@@ -2,7 +2,7 @@ This wiki page describes how to save remote layer data to local storage.
 
 ## Save your remote layers locally
 
-The layers you added to the `Layers` panel of your project during the [Quickstart](Quickstart-(US-LANDIFRE)) example are just links to remote data repositories.
+The layers you added to the `Layers` panel of your project while working on the [Quickstart](Quickstart-(US-LANDIFRE)) example are just links to remote data repositories.
 
 If your network connection is down or the remote server is offline, that data becomes unavailable.
 Furthermore some servers have a limit on the amount of data that you are allowed to download.
