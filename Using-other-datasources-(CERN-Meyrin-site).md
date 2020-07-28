@@ -18,7 +18,7 @@ As the large majority of the European local authorities, the [SITG](https://ge.c
 Open the SITG [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel). Select the ASCII/GRID extraction format to select the DEM data. Both the digital terrain model (DTM) and the digital surface model (DSM) are available.
 In our example, we are going to download the DSM as we are interested in direct modelling buildings and trees without any further step. So select the *MNS - MODELE NUMERIQUE DE SURFACE 2017* in the data extraction dialog (*Extracteur de données*).
 
-![](CERN-SITG-dialog.png)
+![](images/CERN-SITG-dialog.png)
 
 In the *Périmétre* panel choose the terrain extent you want to download by dragging on the underlying map canvas.
 
@@ -26,7 +26,7 @@ In the *Périmétre* panel choose the terrain extent you want to download by dra
 
 In the following panel (*Validation*) insert the name and launch the data extraction. After some time the data is available and can be downloaded to your local storage.
 
-> ![](images/CERN-download-DSM.png)
+![](images/CERN-download-DSM.png)
 
 Unzip the downloaded file in a convenient location. Inside the extracted folder, the `MN_Surface_2017_GRID.asc` file contains the requested DSM data.
 
