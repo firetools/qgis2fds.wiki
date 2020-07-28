@@ -3,9 +3,7 @@ This wiki page describes how to use other datasources for terrain geometry, by b
 You can download a working `cern_meyrin.gqs` example file created following the steps of this example from [here](https://github.com/firetools/qgis2fds/tree/master/verification/cern_meyrin).
 
 This example does not have a landuse layer, only the terrain geometry is exported.
-The boundary conditions can be added to the terrain faces with [BlenderFDS](http://www.blenderfds.org), the free and open source user interface for FDS.
-
-The data is freely available for download from its [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel) for any kind of use.
+The boundary conditions can be added later to the terrain faces with [BlenderFDS](http://www.blenderfds.org), the free and open source user interface for FDS.
 
 ## Step 1: Select and download terrain data from public sources
 
@@ -15,11 +13,13 @@ The data is freely available for download from its [portal website](https://www.
 
 > DEM is often used as a generic term for DSMs and DTMs, only representing height information without any further definition about the surface.
 
-> ![](images/CERN-DTM_DSM.png)
+![](images/CERN-DTM_DSM.png)
 
 As the large majority of the European local authorities, the [SITG](https://ge.ch/sitg/) offers geographic open data of its reference area.
 
 > The SITG is the center of competence of the *Direction de l’information du territoire* (DIT) du *Département du territoire* (DT) of Geneva in Switzerland.
+> The provided data is freely available for download from its [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel) for any kind of use.
+
 
 Open the SITG [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel).
 
