@@ -7,11 +7,7 @@ The boundary conditions can be added later to the terrain faces with [BlenderFDS
 
 ## Step 1: Select and download terrain data from public sources
 
-> Citing [Wikipedia](https://en.wikipedia.org/wiki/Digital_elevation_model), though there is no universal usage of the terms digital elevation model (DEM), digital terrain model (DTM) and digital surface model (DSM) in scientific literature, in most cases the term digital surface model represents the earth's surface and includes all objects on it.
-
-> In contrast to a DSM, the digital terrain model (DTM) represents the bare ground surface without any objects like plants and buildings.
-
-> DEM is often used as a generic term for DSMs and DTMs, only representing height information without any further definition about the surface.
+> Citing [Wikipedia](https://en.wikipedia.org/wiki/Digital_elevation_model), though there is no universal usage of the terms digital elevation model (DEM), digital terrain model (DTM) and digital surface model (DSM) in scientific literature, in most cases the term digital surface model represents the earth's surface and includes all objects on it. In contrast to a DSM, the digital terrain model (DTM) represents the bare ground surface without any objects like plants and buildings. DEM is often used as a generic term for DSMs and DTMs, only representing height information without any further definition about the surface.
 
 ![](images/CERN-DTM_DSM.png)
 
