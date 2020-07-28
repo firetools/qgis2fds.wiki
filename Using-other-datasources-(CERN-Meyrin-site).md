@@ -13,17 +13,10 @@ The boundary conditions can be added later to the terrain faces with [BlenderFDS
 
 As the large majority of the European local authorities, the [SITG](https://ge.ch/sitg/) offers geographic open data of its reference area.
 
-> The SITG is the center of competence of the *Direction de l’information du territoire* (DIT) du *Département du territoire* (DT) of Geneva in Switzerland.
-> The provided data is freely available for download from its [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel) for any kind of use.
+> The SITG is the center of competence of the *Direction de l’information du territoire* (DIT) du *Département du territoire* (DT) of Geneva in Switzerland. The provided data is freely available for download from its [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel) for any kind of use.
 
-
-Open the SITG [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel).
-
-Select the ASCII/GRID extraction format to select the DEM data. Both the digital terrain model (DTM) and the digital surface model (DSM) are available.
-
-In our example, we are going to download the DSM as we are interested in direct modelling buildings and trees without any further step.
-
-So select the *MNS - MODELE NUMERIQUE DE SURFACE 2017* in the data extraction dialog (*Extracteur de données*).
+Open the SITG [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel). Select the ASCII/GRID extraction format to select the DEM data. Both the digital terrain model (DTM) and the digital surface model (DSM) are available.
+In our example, we are going to download the DSM as we are interested in direct modelling buildings and trees without any further step. So select the *MNS - MODELE NUMERIQUE DE SURFACE 2017* in the data extraction dialog (*Extracteur de données*).
 
 ![](CERN-SITG-dialog.png)
 
