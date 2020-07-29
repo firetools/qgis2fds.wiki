@@ -16,7 +16,7 @@ As the large majority of the European local authorities, the [SITG](https://ge.c
 > The SITG is the center of competence of the *Direction de l’information du territoire* (DIT) du *Département du territoire* (DT) of Geneva in Switzerland. The provided data is freely available for download from its [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel) for any kind of use.
 
 Open the SITG [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel). Select the ASCII/GRID extraction format to select the DEM data. Both the digital terrain model (DTM) and the digital surface model (DSM) are available.
-In our example, we are going to download the DSM as we are interested in direct modelling buildings and trees without any further step. So select the *MNS - MODELE NUMERIQUE DE SURFACE 2017* in the data extraction dialog (*Extracteur de données*).
+In our example, we are going to download the DSM as we are interested in direct modelling buildings and trees without any further step. So first select the format *Format Raster| ASCII-GRID | MNT/MNS* and then check the  *MNS - MODELE NUMERIQUE DE SURFACE 2017* in the data extraction dialog (*Extracteur de données*).
 
 ![](images/CERN-SITG-dialog.png)
 
@@ -24,7 +24,7 @@ In the *Périmétre* panel choose the terrain extent you want to download by dra
 
 ![](images/CERN-DSM-extent.png)
 
-In the following panel (*Validation*) insert the name and launch the data extraction. After some time the data is available and can be downloaded to your local storage. Unzip the downloaded file in a convenient location. Inside the extracted folder, the `MN_Surface_2017_GRID.asc` file contains the requested DSM data.
+In the following panel (*Validation*) insert the name and launch the data extraction. Wait some time until the *statut* changes from *En cours* to *Terminé*. The data is now available and can be downloaded to your local storage. Unzip the downloaded file in a convenient location. Inside the extracted folder, the `MN_Surface_2017_GRID.asc` file contains the requested DSM data.
 
 ![](images/CERN-download-DSM.png)
 
@@ -68,7 +68,7 @@ The DTM has a very dense 0.5 m resolution resulting in 18 · 10^6 faces, and qgi
 Running the FDS solver on the unmodified created case, the Smokeview setup is performed.
 Then open the case in Smokeview, and enjoy it.
 
-Unfortunately you will not discover any new *elusive subatomic particle* by running FDS on the amazing geometry of the CERN laboratories you just created.
+Unfortunately you will not discover any new *elusive subatomic particle* by running FDS on the amazing geometry of the CERN laboratories you just created, but you might contribute with a small grain of sand to it.
 
 ![](images/CERN-smokeview.png)
 
