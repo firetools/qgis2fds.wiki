@@ -3,6 +3,8 @@
 
 :white_check_mark: [Installing](Installing-qgis2fds)
 
+:white_check_mark: [Requirements](Software-requirements)
+
 :white_check_mark: [Quickstart](Quickstart-(US-LANDFIRE))
 
 :white_check_mark: [Errors](Recovering-from-errors)

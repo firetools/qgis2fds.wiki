@@ -48,18 +48,18 @@ When back in the `Layer Properties` window, select the `Symbology` label in the 
 
 ### Add the OpenStreetMap basemap layer
 
-Add the `OpenStreetMap` data source to the `Layers` panel of your project, as already done in the [Quickstart](Quickstart-(US-LANDFIRE).md) example.
+Add the `OpenStreetMap` data source to the `Layers` panel of your project, as already done in the [Quickstart](Quickstart-(US-LANDFIRE)) example.
 
 ## Step 3: Set your project CRS
 
-Set your project CRS, as already done in the [Quickstart](Quickstart-(US-LANDFIRE).md) example. 
+Set your project CRS, as already done in the [Quickstart](Quickstart-(US-LANDFIRE)) example. 
 
 ![](images/CERN-map-beautified.png)
 
 ## Step 4: Export the terrain to an FDS case
 
 Look at the `Processing Toolbox` panel and double click on the `Export to NIST FDS > Export terrain` tool.
-Then fill in the required informations in the qgis2fds main panel. Find guidance on each parameter in the [Quickstart](Quickstart-(US-LANDFIRE).md) example.
+Then fill in the required informations in the qgis2fds main panel. Find guidance on each parameter in the [Quickstart](Quickstart-(US-LANDFIRE)) example.
 
 The DTM has a very dense 0.5 m resolution resulting in 18 · 10^6 faces, and qgis2fds takes some minutes to complete the export process on my laptop.
 
