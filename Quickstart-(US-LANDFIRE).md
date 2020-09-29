@@ -110,7 +110,7 @@ If after setting up the CRS the US map has disappeared, zoom in that layer again
 
 ### Add the landuse layer
 
-As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF 2.0.0` list. Drag-and-drop the `US_200FBFM13` data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`.
+As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF 2.0.0` list. Drag-and-drop the `US_200F13_20` data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`.
 
 From the same `Layer Properties` window, select `Symbology` on the side panel. Load the `Landfire FBFM13.qml` style by clicking on the `Style > Load Style` menu at the bottom of the window (if this style is not available,  [download it](https://raw.githubusercontent.com/firetools/qgis2fds/master/styles/Landfire%20FBFM13.qml)). If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
 
@@ -166,7 +166,7 @@ Here is some guidance on each parameter:
 
 * `DEM Layer`: select the layer containing the digital elevation model of the terrain, in this case it is `US_DEM2016`.
 
-* `Landuse Layer`: select the layer describing the landuse of the terrain, in this case it is `US_FBFM13`.
+* `Landuse Layer`: select the layer describing the landuse of the terrain, in this case it is `US_200F13_20`.
 
 * `Landuse Layer Type`: specify the type of data contained in the landuse layer, in this case we are using the [`Landfire FBFM13` data dictionary](https://www.landfire.gov/DataDictionary/f13.pdf) that expresses the fuel models with integer numbers in the range 0-99. Other options are offered for different landuse descriptions (eg. CIMA Propagator dataset for Italy).
 
