@@ -4,7 +4,7 @@ The *qgis2fds* plugin is one of the QGIS official centrally managed [plugins](ht
 
 To begin using this plugin, you need to download, install, and activate it as described in the relevant [QGIS documentation](https://docs.qgis.org/3.10/en/docs/training_manual/qgis_plugins/fetching_plugins.html).
 
-If you do not find qgis2fds in the list of available plugins, and take a look to the [software requirements](Software-requirements).
+Before starting, take a look to the [software requirements](Software-requirements).
 
 ## Install a *static* development version from this GitHub repository
 
