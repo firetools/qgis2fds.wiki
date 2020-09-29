@@ -1,3 +1,8 @@
+#### 2020-09-30: [qgis2fds 0.52](https://github.com/firetools/qgis2fds/releases/tag/v0.52)
+
+ * Updated FDS output, according to current state of levelset development. `FDS GEOM BINARY_NAME` and `READ_BINARY=T` parameters were removed from FDS in favor of `BINARY_FILE`.
+ * Added `RGB` to `SURF` to temporary facilitate importing to BlenderFDS.
+
 #### 2020-07-29: [qgis2fds 0.50](https://github.com/firetools/qgis2fds/releases/tag/v0.50)
 
  * Updated FDS output, according to current state of levelset development.
