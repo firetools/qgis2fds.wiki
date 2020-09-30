@@ -1,4 +1,4 @@
-#### 2020-09-30: [qgis2fds 0.53](https://github.com/firetools/qgis2fds/releases/tag/v0.54)
+#### 2020-09-30: [qgis2fds 0.54](https://github.com/firetools/qgis2fds/releases/tag/v0.54)
 
  * Improved IJK generation
  * Corrected WIND to easily show a result 
