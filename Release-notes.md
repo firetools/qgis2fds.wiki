@@ -4,10 +4,14 @@
  * Corrected WIND to easily show a result 
  * Corrected a little bug from shortlived 0.52 and 0.53 releases.
 
+***
+
 #### 2020-09-30: qgis2fds 0.52
 
  * Updated FDS output, according to current state of levelset development. `FDS GEOM BINARY_NAME` and `READ_BINARY=T` parameters were removed from FDS in favor of `BINARY_FILE`.
  * Added `RGB` to `SURF` to temporary facilitate importing to BlenderFDS.
+
+***
 
 #### 2020-07-29: qgis2fds 0.50
 
