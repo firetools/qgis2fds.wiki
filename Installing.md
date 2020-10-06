@@ -10,14 +10,12 @@ Take a look at the [software requirements](Software-requirements) page for requi
 
 The *qgis2fds* plugin is one of the QGIS official centrally managed [plugins](http://plugins.qgis.org/plugins/qgis2fds/).
 
-To begin using this plugin, you need to download, install, and activate the latest released version as described in the relevant [QGIS documentation](https://docs.qgis.org/3.10/en/docs/training_manual/qgis_plugins/fetching_plugins.html).
-
-In brief, here is the procedure:
+To begin using this plugin, you need to download, install, and activate the latest released version as described in the relevant [QGIS documentation](https://docs.qgis.org/3.10/en/docs/training_manual/qgis_plugins/fetching_plugins.html). In brief, here is the procedure:
 
  * launch QGIS;
- * open QGIS `Plugin Manager` by clicking on `Plugins > Manage and Install Plugins`;
+ * open the `Plugin Manager` by clicking on `Plugins > Manage and Install Plugins`;
  * select the `Not installed` option in the `Plugin Manager` dialog;
- * find the `qgis2fds` plugin and install it by clicking on `Install Plugin`.
+ * find the *qgis2fds* plugin and install it by clicking on `Install Plugin`.
 
 If the plugin has some error it will be listed in the `Invalid` tab. In this case, please file an issue on the [issue tracker](https://github.com/firetools/qgis2fds/issues).
 
@@ -25,7 +23,7 @@ The following plugin updates are automatically managed by QGIS.
 
 ## Install a *live* development version
 
-If you want to stay on the edge of development to test brand new features, instead of installing a stable version, you can clone the `firetools/qfds2fds` repository to your local QGIS plugins folder. Beware that you need to be Git savvy to install a *live* development version.
+If you want to stay on the edge of development to test brand new features, instead of installing a stable version, you can clone the `firetools/qgis2fds` repository to your local QGIS plugins folder. Beware that you need to be Git savvy to install a *live* development version.
 
 > The following notes were developed on macOS (Catalina) but have been verified with Windows 10 and Linux.  If you find anything unclear, please submit an [Issue](https://github.com/firetools/qgis2fds/issues).
 
@@ -53,9 +51,9 @@ $ git clone git@github.com:firetools/qgis2fds.git
 Then install the plugin:
 
  * if QGIS is open, close it and reopen;
- * open the QGIS `Plugin Manager` by clicking on `Plugins > Manage and Install Plugins`;
+ * open the `Plugin Manager` by clicking on `Plugins > Manage and Install Plugins`;
  * select the `Installed` option in the `Plugin Manager` dialog;
- * find the qgis2fds plugin and enable it by checking the box.
+ * find the *qgis2fds* plugin and enable it by checking the box.
 
 
 ### Step 4: Verify installation
@@ -72,9 +70,8 @@ If the plugin has some error it will be listed in the `Invalid` tab. In this cas
 
 ### Step 5: Update the plugin
 
-Update your local `qgis2fds` repository to the latest development version by using `git` commands:
+Update your local `qgis2fds` repository to the latest development version by using `git` commands. For example, on macOS you can open a terminal and type:
 
-For example, on macOS you can open a terminal and type:
 ```
 $ cd ~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins/qgis2fds/
 $ git pull
