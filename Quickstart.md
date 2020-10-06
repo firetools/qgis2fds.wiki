@@ -7,7 +7,7 @@ This wiki page describes how to set up your QGIS installation to import terrain 
 
 ## Before starting
 
-You should already have the [QGIS application](https://www.qgis.org/) installed on your computer, and the [qgis2fds](https://github.com/firetools/qgis2fds) plugin enabled. If not, [this wiki page](Installing-qgis2fds) explains how to do that.
+You should already have the [QGIS application](https://www.qgis.org/) installed on your computer, and the [qgis2fds](https://github.com/firetools/qgis2fds) plugin enabled. If not, [this wiki page](Installing) explains how to do that.
 
 If you are completely new to geographic information systems (GIS), I suggest the following preliminary interesting reads:
 

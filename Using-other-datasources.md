@@ -40,7 +40,7 @@ Drag-and-drop the `MN_Surface_2017_GRID.asc` file from the file browser window t
 
 ![](images/CERN-QGIS-greyscale-map.png)
 
-The question mark symbol by the layer name means that the layer coordinate reference system (CRS) is not set. By searching on the SITG website, you discover a [webpage](https://ge.ch/sitg/donnees/systeme-de-reference) that describes the CRS that should be used for data visualization: `CH1903+_LV95 - EPSG:2056`. As done while working on the [Quickstart](Quickstart-(US-LANDIFRE)) example, right-click on the layer name in the `Layers` panel and choose `Properties`. Its `Layer Properties` window opens up.Select the `Source` label in the side panel. Then click on the small ![](images/mActionSetProjection.png) button to set the `CH1903+_LV95 - EPSG:2056` CRS for this layer.
+The question mark symbol by the layer name means that the layer coordinate reference system (CRS) is not set. By searching on the SITG website, you discover a [webpage](https://ge.ch/sitg/donnees/systeme-de-reference) that describes the CRS that should be used for data visualization: `CH1903+_LV95 - EPSG:2056`. As done while working on the [Quickstart](Quickstart) example, right-click on the layer name in the `Layers` panel and choose `Properties`. Its `Layer Properties` window opens up.Select the `Source` label in the side panel. Then click on the small ![](images/mActionSetProjection.png) button to set the `CH1903+_LV95 - EPSG:2056` CRS for this layer.
 
 ![](images/CERN-set-CRS.png)
 
@@ -48,18 +48,18 @@ When back in the `Layer Properties` window, select the `Symbology` label in the 
 
 ### Add the OpenStreetMap basemap layer
 
-Add the `OpenStreetMap` data source to the `Layers` panel of your project, as already done in the [Quickstart](Quickstart-(US-LANDFIRE)) example.
+Add the `OpenStreetMap` data source to the `Layers` panel of your project, as already done in the [Quickstart](Quickstart) example.
 
 ## Step 3: Set your project CRS
 
-Set your project CRS, as already done in the [Quickstart](Quickstart-(US-LANDFIRE)) example. 
+Set your project CRS, as already done in the [Quickstart](Quickstart) example. 
 
 ![](images/CERN-map-beautified.png)
 
 ## Step 4: Export the terrain to an FDS case
 
 Look at the `Processing Toolbox` panel and double click on the `Export to NIST FDS > Export terrain` tool.
-Then fill in the required informations in the qgis2fds main panel. Find guidance on each parameter in the [Quickstart](Quickstart-(US-LANDFIRE)) example.
+Then fill in the required informations in the qgis2fds main panel. Find guidance on each parameter in the [Quickstart](Quickstart) example.
 
 The DTM has a very dense 0.5 m resolution resulting in 18 · 10^6 faces, and qgis2fds takes some minutes to complete the export process on my laptop.
 
