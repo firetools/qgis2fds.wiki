@@ -1,4 +1,4 @@
-This wiki page describes how to set up your QGIS installation.
+This wiki page describes how to set up your *qgis2fds* installation.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ The *qgis2fds* plugin is one of the QGIS official centrally managed [plugins](ht
 To begin using this plugin, you need to download, install, and activate the latest released version as described in the relevant [QGIS documentation](https://docs.qgis.org/3.10/en/docs/training_manual/qgis_plugins/fetching_plugins.html). In brief, here is the procedure:
 
  * launch QGIS;
- * open the `Plugin Manager` by clicking on `Plugins > Manage and Install Plugins`;
+ * open the `Plugin Manager` panel by clicking on the `Plugins > Manage and Install Plugins` menu;
  * select the `Not installed` option in the `Plugin Manager` dialog;
  * find the *qgis2fds* plugin and install it by clicking on `Install Plugin`.
 
@@ -40,7 +40,7 @@ $ mkdir plugins
 
 ### Step 2: Clone the repo
 
-Next, with the `Git` tool already installed, get into your plugins directory and clone the `qgis2fds` repository as follows:
+Next, with the `Git` tool already installed, get into your `plugins` directory and clone the `qgis2fds` repository as follows:
 ```
 $ cd ~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins/
 $ git clone git@github.com:firetools/qgis2fds.git

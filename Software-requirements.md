@@ -4,6 +4,6 @@ The latest *qgis2fds* plugin version is tested with the following software versi
 
 | Tool | Supported version |
 | :--- | ---: |
-| FDS        | 7 (unreleased) |
+| FDS        | 6 and 7 (unreleased) |
 | QGIS       | 3.14 |
 | BlenderFDS | 5.0.0 (unreleased) |

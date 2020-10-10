@@ -1,13 +1,13 @@
-This is the home wiki page of *qgis2fds*, the open source plugin to export terrains and landuse from the [QGIS](http://www.qgis.org) geographic information system to the [NIST Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/) for wildfire simulation and atmospheric dispersion of fire pollutants.
+![](images/logo.png)
 
- * **Learn** how to use this tool on the [wiki pages](https://github.com/firetools/qgis2fds/wiki).
- * **Discuss** about the usage on its [discussion group](https://groups.google.com/g/qgis2fds).
- * File **issues** on the [issue tracker](https://github.com/firetools/qgis2fds/issues). 
- 
----
+This is the wiki home page of *qgis2fds*, the open source plugin to export terrains and landuse from the [QGIS](http://www.qgis.org) geographic information system to the [NIST Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/) for wildfire simulation and atmospheric dispersion of fire pollutants.
+
+| [Ask a question on the <br>discussion grup](https://groups.google.com/g/qgis2fds) | [Submit an <br>issue](https://github.com/firetools/qgis2fds/issues) |
+| :---: | :---: |
+
+***
 
 The development of *qgis2fds* is funded by a grant from the Italian Ministry of Foreign Affairs and International Cooperation.
 
-By the research project WUIFI-21 (High fidelity computational fluid dynamics modeling of forest fires for Wildland-Urban Interface communities resilience and protection) the participating organizations intend to extend the capabilities of FDS on the prediction of wildland-urban interface fires propagation.
+![MAECI](https://github.com/firetools/blenderfds/wiki/images/logo_maeci.jpeg)
 
-![MAECI](https://github.com/firetools/qgis2fds/wiki/images/MAECI.png)
