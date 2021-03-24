@@ -1,3 +1,9 @@
+#### 2021-03-24: [qgis2fds 0.55](https://github.com/firetools/qgis2fds/releases/tag/v0.55)
+
+ * Circumvented a qgis bug when transforming user input to WGS84
+
+***
+
 #### 2020-09-30: [qgis2fds 0.54](https://github.com/firetools/qgis2fds/releases/tag/v0.54)
 
  * Improved IJK generation
