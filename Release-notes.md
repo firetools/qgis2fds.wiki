@@ -1,3 +1,11 @@
+#### 2021-03-31: [qgis2fds 0.57](https://github.com/firetools/qgis2fds/releases/tag/v0.57)
+
+ * Improved precision of dem sampling
+ * Better placement of FDS terrain extent (GEOM) over FDS domain (MESH)
+ * Added hidden debug mode for extents
+
+***
+
 #### 2021-03-25: [qgis2fds 0.56](https://github.com/firetools/qgis2fds/releases/tag/v0.56)
 
  * Improved user feedback, now the process progress is clearly displayed
