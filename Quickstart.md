@@ -37,6 +37,8 @@ After that we are going to create a new QGIS project.
 
 We then populate your new QGIS project with the LANDFIRE linked data sources, both elevation and landuse, and set the correct CRS for each. To facilitate the navigation on the map canvas, we can add an [OpenStreetMap](https://www.openstreetmap.org/) basemap layer on top.
 
+![](images/qgis2fds_explained.png)
+
 At this point, all is ready for exporting the selected parcel of terrain to an FDS case.
 
 So, let's start!
