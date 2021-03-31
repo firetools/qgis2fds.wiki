@@ -13,6 +13,8 @@
 
 :white_check_mark: [Other datasources](Using-other-datasources)
 
+:soon: [FAQ](FAQ)
+
 <!-- :fire: :soon:
 :white_check_mark: [Video tutorials](https://www.youtube.com/channel/UCxbGG4FKKTNXZ64BMjGScPQ)
 -->
