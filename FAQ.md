@@ -2,6 +2,16 @@ WORK IN PROGRESS
 
 This wiki page contains the most frequently asked questions on *qgis2fds*.
 
-## Why is the FDS domain (MESH) rotated compared to my map?
+## Why is the exported FDS domain (MESH) rotated compared to my map in QGIS?
+
+The goals of qgis2fds are the following:
+
+the FDS domain y-axis should point to the North direction;
+the final CRS should be metric and minimize distortion at a local scale (100km), all over the world;
+the FDS terrain (GEOM) should completely cover the FDS domain (MESH);
+the terrain should precisely match the digital elevation model data;
+
+## Why is the exported FDS terrain (GEOM) larger and rotated compared to the FDS domain (MESH)? 
+
 
 ![](images/qgis2fds_explained.png)
