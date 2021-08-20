@@ -1,3 +1,10 @@
+#### 2021-06-30: [qgis2fds 0.61](https://github.com/firetools/qgis2fds/releases/tag/v0.61)
+
+ * Fixed macOS bug
+ * Slightly improved the algorithm speed
+
+***
+
 #### 2021-03-31: [qgis2fds 0.57](https://github.com/firetools/qgis2fds/releases/tag/v0.57)
 
  * Improved precision of dem sampling
