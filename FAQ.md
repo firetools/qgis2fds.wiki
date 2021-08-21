@@ -2,7 +2,7 @@ This wiki page contains the most frequently asked questions on *qgis2fds*.
 
 ## Why is the exported FDS terrain (GEOM) larger and rotated compared to the FDS domain (MESH)? 
 
-The goals of the qgis2fds algorithm are the following:
+The goals of the *qgis2fds* algorithm are the following:
 
 1. the FDS domain y-axis should point to the North direction;
 2. the final CRS should be metric and minimize distortion at a local scale (100km), all over the world;
@@ -16,3 +16,22 @@ As the user CRS (used for the original terrain DEM) and the new UTM CRS (used fo
 The following picture shows the way these goals are reached.
 
 ![](images/qgis2fds_explained.png)
+
+## How does *qgis2fds* choose the best number of FDS MESHes?
+
+The user sets `nmesh`, the maximum number of FDS MESHes, depending on their hardware.
+Let's say that the domain sizes are `xd` and `yd` meters long. The number of MESH along the x and y axis `nmesh_x` and `nmesh_y` are calculated like this:
+
+```python
+r = xd / yd
+nmesh_y = round(sqrt(nmesh / r))
+nmesh_x = int(nmesh / nmesh_y)
+```
+
+The number of exported `FDS MESH`es is:
+
+```python
+nmesh_x * nmesh_y <= nmesh
+```
+
+And their base shape is as squared as reasonable.
