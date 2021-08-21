@@ -19,8 +19,8 @@ The following picture shows the way these goals are reached.
 
 ## How does *qgis2fds* choose the best number of FDS MESHes?
 
-The user sets `nmesh`, the maximum number of FDS MESHes, depending on their hardware.
-Let's say that the domain sizes are `xd` and `yd` meters long. The number of MESH along the x and y axis `nmesh_x` and `nmesh_y` are calculated like this:
+The user sets `nmesh`, the maximum number of FDS MESHes, depending on the hardware that is going to run the simulation in parallel.
+If the domain sizes are `xd` and `yd` meters long, the number of `MESH`es along the x and y axis `nmesh_x` and `nmesh_y` are calculated like this:
 
 ```python
 r = xd / yd
@@ -28,7 +28,7 @@ nmesh_y = round(sqrt(nmesh / r))
 nmesh_x = int(nmesh / nmesh_y)
 ```
 
-The number of exported `FDS MESH`es is:
+The actual number of exported `FDS MESH`es is then:
 
 ```python
 nmesh_x * nmesh_y <= nmesh
