@@ -1,15 +1,17 @@
-WORK IN PROGRESS
-
 This wiki page contains the most frequently asked questions on *qgis2fds*.
 
 ## Why is the exported FDS terrain (GEOM) larger and rotated compared to the FDS domain (MESH)? 
 
 The goals of the qgis2fds algorithm are the following:
 
-* the FDS domain y-axis should point to the North direction;
-* the final CRS should be metric and minimize distortion at a local scale (100km), all over the world;
-* the FDS terrain (GEOM) should completely cover the FDS domain (MESH);
-* the terrain should precisely match the digital elevation model data;
+1. the FDS domain y-axis should point to the North direction;
+2. the final CRS should be metric and minimize distortion at a local scale (100km), all over the world;
+3. the FDS terrain (GEOM) should completely cover the FDS domain (MESH);
+4. the terrain geometry should precisely match the digital elevation model data;
+
+The first two goals are obtained by transforming the user CRS to to the locally optimized [UTM](https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system) CRS. The third goal is reached by exporting an FDS terrain extension that is sligthly larger than the user selected FDS domain. The fourth goal implies creating a discretization grid perfectly matching the DEM data.
+
+As the user CRS (used for the original terrain DEM) and the new UTM CRS (used for the exported domain) are likely different, the exported FDS terrain (GEOM) may be larger and rotated compared to the FDS domain (MESH).
 
 The following picture shows the way these goals are reached.
 
