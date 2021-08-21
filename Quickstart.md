@@ -184,11 +184,11 @@ Here is some guidance on each parameter:
 
     * `Texture Layer pixels size`: set the resolution of the texture map.  A larger value is coarser resolution.  We suggest using values around 10 meters per pixel. High resolution images may not load from Google and this will cause the terrain export to hang.  You may consider removing the `OpenStreetMap` layer if you require higher resolution.
     
-    * `Max number of FDS MESH lines`: set the maximum number of FDS MESH lines that are going to split the domain; this is used for parallel calculation.
+    * `Max number of FDS MESHes`: set the maximum number of FDS MESHes that are going to split the domain; this is used to allow parallel calculation.
     
     * `Desired FDS MESH cell size (in meters)`: set the `MESH` cell size, calculating `IJK` accordingly.
     
-    * `Wind *.csv file`: specify the *.csv file that contains `WIND` data. The file should have an header row and three columns containing respectively: time in seconds, wind speed in m/s, and wind direction in degrees.
+    * `Wind *.csv file`: specify the *.csv file that contains `WIND` data. The file should have an header row and three columns containing the following comma separated values: time in seconds, wind speed in m/s, and wind direction in degrees.
 
 In this example, we have chosen Slacker Hill as the domain origin and a point just south as the fire origin.
 
