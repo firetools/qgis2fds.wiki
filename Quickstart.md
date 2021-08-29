@@ -188,7 +188,7 @@ Here is some guidance on each parameter:
     
     * `Desired FDS MESH cell size (in meters)`: set the `MESH` cell size, calculating `IJK` accordingly.
     
-    * `Wind *.csv file`: specify the [comma-separated values file (*.csv)](https://en.wikipedia.org/wiki/Comma-separated_values) *.csv file that contains `WIND` data. The file should have an header row and three columns containing the following comma separated values: time in seconds, wind speed in m/s, and wind direction in degrees. For example:
+    * `Wind *.csv file`: specify the [comma-separated values file (*.csv)](https://en.wikipedia.org/wiki/Comma-separated_values) that contains the `WIND` data. The file should have an header row and three columns containing: time in seconds, wind speed in m/s, and wind direction in degrees. For example:
 
 ```
 Time,Speed,Direction
