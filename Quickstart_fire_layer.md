@@ -13,15 +13,17 @@ Set `Polygon` from the `Geometry type` drop down menu.
 
 After clicking `OK` the new layer should appear in your `Layers panel`.
 
-Select the new `fire` layer, then drag it to the top. Click on the `toggle editing` ![](images/QGIS-toggle-editing-button.png) button in the toolbar.
+![](images/QGIS-add-poly.png)
 
-If you can’t find this button, check that the `Digitizing toolbar` is enabled. There should be a check mark next to the `View > Toolbars > Digitizing` menu entry.
+Select the new `fire` layer, then drag it to the top. Click on the `Toggle Editing` ![](images/QGIS-toggle-editing-button.png) button in the toolbar.
 
-As soon as you are in edit mode, you’ll see that some digitizing tools have become active: ![](images/QGIS-vertex-tool-button.png) and ![](images/QGIS-capture-polygon-button.png).
+If you can’t find this button, check that the `Digitizing Toolbar` is enabled. There should be a check mark next to the `View > Toolbars > Digitizing` menu entry.
+
+As soon as you are in edit mode, you will see that some digitizing tools have become active: ![](images/QGIS-vertex-tool-button.png) and ![](images/QGIS-capture-polygon-button.png).
 
 Notice that the layer `fire` in the `Layers panel` now has the pencil icon, indicating that it is in edit mode.
 
-Now click on the `Capture Polygon` ![](images/QGIS-capture-polygon-button.png) button to begin adding a fire polygon.
+Now click on the `Add Polygon Feature` ![](images/QGIS-capture-polygon-button.png) button to begin adding a fire polygon.
 
 Place the points by clicking on the map. After placing your last point, right click to finish drawing the polygon. This will finalize the feature and show you the `Attributes` dialog.
 
