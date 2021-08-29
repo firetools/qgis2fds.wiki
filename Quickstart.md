@@ -158,6 +158,8 @@ Then fill in the required informations in the qgis2fds main panel:
 
 <img src="images/QGIS2FDS-Export_terrain_parameters.png" width="600">
 
+### Set exporting parameters
+
 Here is some guidance on each parameter:
 
 * `FDS Case identificator (CHID)`: the name of the FDS case and of the terrain. This string is used as FDS case filename and as `HEAD` and `GEOM` namelist identificators.
@@ -180,15 +182,15 @@ Here is some guidance on each parameter:
 
     * `Fire Origin`: specify the geographic location of fire ignition. Similar to `Domain Origin`, if you click the `...` button you can use your mouse to specify the point of `Fire Origin`.  If not set, the domain origin is used. At the location of the fire ignition qgis2fds applies a square `VENT` patch on the terrain in the FDS case file.
 
-    * `Texture Layer`: select the layer that should be exported as terrain texture. If this is not set, current map canvas view  at displayed density is exported.
+    * `Texture Layer`: select the layer that should be exported as terrain texture. If this is not set, current map canvas view is exported.
 
-    * `Texture Layer pixels size`: set the resolution of the texture map.  A larger value is coarser resolution.  We suggest using values around 10 meters per pixel. High resolution images may not load from Google and this will cause the terrain export to hang.  You may consider removing the `OpenStreetMap` layer if you require higher resolution.
+    * `Texture Layer pixels size`: set the resolution of the texture map.  A larger value is coarser resolution.  We suggest using values around 10 meters per pixel. Higher resolution images may not load from the texture layer provider (eg. OpenStreetMap or Google Maps) and this will cause the terrain export to hang.
     
-    * `Max number of FDS MESHes`: set the maximum number of FDS MESHes that are going to split the domain; this is used to allow parallel calculation.
+    * `Max number of FDS MESHes`: set the maximum number of `MESH`es that are going to split the domain; this is used to allow parallel calculation.
     
     * `Desired FDS MESH cell size (in meters)`: set the `MESH` cell size, calculating `IJK` accordingly.
     
-    * `Wind *.csv file`: specify the [comma-separated values file (*.csv)](https://en.wikipedia.org/wiki/Comma-separated_values) that contains the `WIND` data. The file should have an header row and three columns containing: time in seconds, wind speed in m/s, and wind direction in degrees. For example:
+    * `Wind *.csv file`: specify the [comma-separated values file (*.csv)](https://en.wikipedia.org/wiki/Comma-separated_values) that contains the `WIND` data. You can create this with [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/). The file should have an header row and three columns containing: time in seconds, wind speed in m/s, and wind direction in degrees. For example:
 
 ```
 Time,Speed,Direction
@@ -200,6 +202,8 @@ Time,Speed,Direction
 In this example, we have chosen Slacker Hill as the domain origin and a point just south as the fire origin.
 
 ![](images/QGIS-Golden-Gate-hills.png)
+
+### Click `Run`
 
 After clicking on the `Run` button, the plugin starts crunching numbers.
 
