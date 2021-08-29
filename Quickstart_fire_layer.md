@@ -15,11 +15,9 @@ After clicking `OK` the new layer should appear in your `Layers panel`.
 
 ![](images/QGIS-add-poly.png)
 
-Select the new `fire` layer, then drag it to the top. Click on the `Toggle Editing` ![](images/QGIS-toggle-editing-button.png) button in the toolbar.
+Select the new `fire` layer, then drag it to the top. Click on the `Toggle Editing` ![](images/QGIS-toggle-editing-button.png) button in the toolbar. As soon as you are in edit mode, you will see that some digitizing tools have become active: ![](images/QGIS-vertex-tool-button.png) and ![](images/QGIS-capture-polygon-button.png).
 
 If you can’t find this button, check that the `Digitizing Toolbar` is enabled. There should be a check mark next to the `View > Toolbars > Digitizing` menu entry.
-
-As soon as you are in edit mode, you will see that some digitizing tools have become active: ![](images/QGIS-vertex-tool-button.png) and ![](images/QGIS-capture-polygon-button.png).
 
 Notice that the layer `fire` in the `Layers panel` now has the pencil icon, indicating that it is in edit mode.
 
@@ -29,7 +27,7 @@ Place the points by clicking on the map. After placing your last point, right cl
 
 Click `OK`, and you have created the first fire polygon. Add more if you want to test them.
 
-When exported, by default the terrain covered by the polygon is set to be a burned area, and its borders are ignited, like this:
+When exported, the terrain covered by the polygon is set to be a burned area and its borders are ignited by default, like this:
 
 ![](images/QGIS-fire-poly.png) > ![](images/QGIS-fire-poly-export.png) 
 
