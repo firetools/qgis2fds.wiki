@@ -188,7 +188,14 @@ Here is some guidance on each parameter:
     
     * `Desired FDS MESH cell size (in meters)`: set the `MESH` cell size, calculating `IJK` accordingly.
     
-    * `Wind *.csv file`: specify the *.csv file that contains `WIND` data. The file should have an header row and three columns containing the following comma separated values: time in seconds, wind speed in m/s, and wind direction in degrees.
+    * `Wind *.csv file`: specify the [comma-separated values file (*.csv)](https://en.wikipedia.org/wiki/Comma-separated_values) *.csv file that contains `WIND` data. The file should have an header row and three columns containing the following comma separated values: time in seconds, wind speed in m/s, and wind direction in degrees. For example:
+
+```
+Time,Speed,Direction
+0,2,45
+180,5,90
+360,10,135
+```
 
 In this example, we have chosen Slacker Hill as the domain origin and a point just south as the fire origin.
 
