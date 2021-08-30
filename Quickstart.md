@@ -198,14 +198,12 @@ Time,Speed,Direction
     * `Max number of FDS MESHes`: set the maximum number of `MESH`es that are going to split the domain; this is used to allow parallel calculation.
     
     * `Desired FDS MESH cell size (in meters)`: set the `MESH` cell size, calculating `IJK` accordingly.
-    
 
+### Click `Run`
 
 In this example, we have chosen Slacker Hill as the domain origin and a point just south as the fire origin.
 
 ![](images/QGIS-Golden-Gate-hills.png)
-
-### Click `Run`
 
 After clicking on the `Run` button, the plugin starts crunching numbers.
 
