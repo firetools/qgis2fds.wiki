@@ -25,7 +25,7 @@ For this reason, we are going to link two LANDFIRE *data sources* to your QGIS i
 
 * and the *landuse data* that describes the vegetation fuel bed inputs.
 
-> Different kinds of fuel models are used in fire science (See: [Joe H. Scott Robert E. Burgan, Standard Fire Behavior Fuel Models](https://www.fs.fed.us/rm/pubs/rmrs_gtr153.pdf)). In this example, we are going to add the landuse layer offering the [13 Anderson Fire Behavior Fuel Model (FBFM13)](https://www.landfire.gov/fbfm13.php). The FBFM13 can be used as input to Rothermel's surface fire behavior and spread model.
+> Different kinds of fuel models are used in fire science (See: [Joe H. Scott Robert E. Burgan, Standard Fire Behavior Fuel Models](https://www.fs.fed.us/rm/pubs/rmrs_gtr153.pdf)). In this example, we are going to add the landuse layer offering the [13 Anderson Fire Behavior Fuel Model (F13)](https://www.landfire.gov/fbfm13.php). The F13 can be used as input to Rothermel's surface fire behavior and spread model.
 
 After that we are going to create a new QGIS project.
 
@@ -114,9 +114,9 @@ If after setting up the CRS the US map has disappeared, zoom in that layer again
 
 As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF 2.0.0` list. Drag-and-drop the `US_200F13_20` data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`.
 
-From the same `Layer Properties` window, select `Symbology` on the side panel. Load the `Landfire FBFM13.qml` style by clicking on the `Style > Load Style` menu at the bottom of the window (if this style is not available,  [download it](https://raw.githubusercontent.com/firetools/qgis2fds/master/styles/Landfire%20FBFM13.qml)). If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
+From the same `Layer Properties` window, select `Symbology` on the side panel. Load the `Landfire F13.qml` style by clicking on the `Style > Load Style` menu at the bottom of the window (if this style is not available,  [download it](https://raw.githubusercontent.com/firetools/qgis2fds/master/styles/Landfire%20F13.qml)). If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
 
-> The `Landfire FBFM13.qml` style sets the appearance of the landuse layer to that of the LANDFIRE maps, using the right color for each of the 13 Anderson fuel models. 
+> The `Landfire F13.qml` style sets the appearance of the landuse layer to that of the LANDFIRE maps, using the right color for each of the 13 Anderson fuel models. 
 
 ![](images/QGIS-landuse-layer-properties-symbology.png)
 
@@ -162,9 +162,9 @@ Then fill in the required informations in the qgis2fds main panel:
 
 Here is some guidance on each parameter:
 
-* `FDS Case identificator (CHID)`: the name of the FDS case and of the terrain. This string is used as FDS case filename and as `HEAD` and `GEOM` namelist identificators.
+* `FDS Case identificator (CHID)`: the name of the FDS case and of the terrain. This string is used as FDS case filename and as `HEAD` and `GEOM` namelist identificators `ID`s.
 
-* `Save in folder`: this is the destination folder of all the exported files.
+* `Save in folder`: this is the destination folder of all the exported files of the FDS case. You can also use a relative path as `./fds`.
 
 * `Terrain Extent`: here you can specify the geographic extent of the exported terrain on the map canvas. You can choose the extent of one of the existing layers, the map canvas extent or select the extent with the cursor on the map canvas. The terrain extent is specified in a comment in the FDS case file in UTM CRS.
 
@@ -172,7 +172,7 @@ Here is some guidance on each parameter:
 
 * `Landuse Layer`: select the layer describing the landuse of the terrain, in this case it is `US_200F13_20`.
 
-* `Landuse Layer Type`: specify the type of data contained in the landuse layer, in this case we are using the [`Landfire FBFM13` data dictionary](https://www.landfire.gov/DataDictionary/f13.pdf) that expresses the fuel models with integer numbers in the range 0-99. Other options are offered for different landuse descriptions (eg. CIMA Propagator dataset for Italy).
+* `Landuse Layer Type`: specify the type of data contained in the landuse layer, in this case we are using the [`Landfire F13` data dictionary](https://www.landfire.gov/DataDictionary/f13.pdf) that expresses the fuel models with integer numbers in the range 0-99. Other options are offered for different landuse descriptions (eg. CIMA Propagator dataset for Italy).
 
 * **Advanced Parameters**
 
