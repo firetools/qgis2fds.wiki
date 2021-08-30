@@ -1,11 +1,11 @@
 
-## Step 3: Prepare the right landuse type *.csv file
+## Step 3: Get and customize the landuse type *.csv file
 
 The `US_200F13_20` landuse layer that you just linked is a raster data source that describes the vegetation fuel bed inputs. Each type of fuel is associated to an unique integer value, as you can see in [its attribute data dictionary](https://landfire.gov/DataDictionary/LF200/LF2016Remap_F13.pdf).
 
-To translate these integer values to the appropriate FDS boundary conditions, the qgis2fds plugin uses the `landuse type file` that associates the values of the attribute data dictionary to the related `FDS SURF` namelist.
+To translate these integer values to the appropriate FDS boundary conditions, the qgis2fds plugin uses the `Landuse type file` that associates the values of the attribute data dictionary to the related `FDS SURF` namelist.
 
-The `landuse type file` is a [comma-separated values file (*.csv)](https://en.wikipedia.org/wiki/Comma-separated_values) that has an header row and two columns containing: the attribute value and the related `SURF` namelist string. For example:
+The `Landuse type file` is a [comma-separated values file (*.csv)](https://en.wikipedia.org/wiki/Comma-separated_values) that has an header row and two columns containing: the attribute value and the related `SURF` namelist string. For example:
 
 ```
 landuse,SURF
@@ -19,12 +19,32 @@ landuse,SURF
 ```
 
 Some preconfigured files for common landuse choices are available in [this directory](https://github.com/firetools/qgis2fds/tree/master/landuse_types) of the qgis2fds package.
- 
-You can customize your boundary conditions for your use case or input data with [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/).
+
+You can customize your boundary conditions for your use case with [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/), and export it to the `*.csv` format.
 
 Beware that:
-* the two last lines should always contain the `Ignition` and `Burned` boundary conditions with any unique indexes; in fact they are used by the fire layer algorithm;
-* the `SURF ID`s of the FDS boundary conditions should be unique as well.
+* the two last lines of the file should always contain the `Ignition` and `Burned` boundary conditions with any unique indexes, as they are used by the fire layer algorithm;
+* the `SURF ID`s of the FDS boundary conditions should be unique as well, or FDS will complain.
+
+## Step 4: Create the wind *.csv file
+
+The `Wind file` specifies the data that is exported within the `WIND` namelist and its `RAMP`. This file is another [comma-separated values file (*.csv)](https://en.wikipedia.org/wiki/Comma-separated_values) with an header row and three columns containing:
+
+* simulated time in seconds,
+* wind speed in m/s,
+* and wind direction in degrees.
+
+For example:
+
+```
+Time,Speed,Direction
+0,2,45
+180,5,90
+360,10,135
+```
+
+You can create the `Wind file` using [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/) with your weather data, and export it to the `*.csv` format.
+
 
 ### Create the fire layer and add a polygon to it
 

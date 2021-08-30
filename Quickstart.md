@@ -166,13 +166,22 @@ Here is some guidance on each parameter:
 
 * `Save in folder`: this is the destination folder of all the exported files of the FDS case. You can also use a relative path as `./fds`.
 
-* `Terrain Extent`: here you can specify the geographic extent of the exported terrain on the map canvas. You can choose the extent of one of the existing layers, the map canvas extent or select the extent with the cursor on the map canvas. The terrain extent is specified in a comment in the FDS case file in UTM CRS.
+* `Terrain Extent`: here you can specify the geographic extent of the exported terrain on the map canvas. You can choose the extent of one of the existing layers, the map canvas extent or select the extent with the cursor on the map canvas.
 
 * `DEM Layer`: select the layer containing the digital elevation model of the terrain, in this case it is `US_DEM2016`.
 
 * `Landuse Layer`: select the layer describing the landuse of the terrain, in this case it is `US_200F13_20`.
 
 * `Landuse Layer Type`: specify the type of data contained in the landuse layer, in this case we are using the [`Landfire F13` data dictionary](https://www.landfire.gov/DataDictionary/f13.pdf) that expresses the fuel models with integer numbers in the range 0-99. Other options are offered for different landuse descriptions (eg. CIMA Propagator dataset for Italy).
+
+* `Wind *.csv file`: specify the [comma-separated values file (*.csv)](https://en.wikipedia.org/wiki/Comma-separated_values) that contains the `WIND` data. You can create this with [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/). The file should have an header row and three columns containing: time in seconds, wind speed in m/s, and wind direction in degrees. For example:
+
+```
+Time,Speed,Direction
+0,2,45
+180,5,90
+360,10,135
+```
 
 * **Advanced Parameters**
 
@@ -190,14 +199,7 @@ Here is some guidance on each parameter:
     
     * `Desired FDS MESH cell size (in meters)`: set the `MESH` cell size, calculating `IJK` accordingly.
     
-    * `Wind *.csv file`: specify the [comma-separated values file (*.csv)](https://en.wikipedia.org/wiki/Comma-separated_values) that contains the `WIND` data. You can create this with [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/). The file should have an header row and three columns containing: time in seconds, wind speed in m/s, and wind direction in degrees. For example:
 
-```
-Time,Speed,Direction
-0,2,45
-180,5,90
-360,10,135
-```
 
 In this example, we have chosen Slacker Hill as the domain origin and a point just south as the fire origin.
 
