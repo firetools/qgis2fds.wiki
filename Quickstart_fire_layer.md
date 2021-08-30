@@ -80,7 +80,6 @@ Time,Speed,Direction
 
 You can create the `Wind file` using [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/) with your weather data, and export it to the `*.csv` format.
 
-
 ### Set exporting parameters
 
 Here is some guidance on each parameter:
@@ -101,11 +100,11 @@ Here is some guidance on each parameter:
 
 * `Wind *.csv file`: specify the `Wind file` you created that contains your `WIND` data.
 
-There are also some advanced parameters:
+There are also some **advanced parameters**:
 
 * `Domain Origin`: specify the geographic location of the origin of the FDS case reference system. Note that if you click on the `...` button to the right of the `Domain Origin` field then you can use your mouse to click on the location within the scene (you may have to move the `Export terrain` dialog first). If not set, the terrain extent centroid is used. The domain origin location is added to the `MISC` namelist in the FDS case file.
 
-* `DEM Layer sampling factor`: if the DEM Layer is too dense, set this factor to 2 or more to downsample it. On the other hand, if you want to double the triangulation density set it to 0.5
+* `DEM Layer sampling factor`: if the DEM Layer is too dense, set this factor to 2 or more to downsample it. On the other hand set it to 0.5 if you want to double the triangulation density.
 
 * `Texture Layer`: select the layer that should be exported as terrain texture. If this is not set, current map canvas view is exported.
 
