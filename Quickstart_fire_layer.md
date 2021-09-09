@@ -1,8 +1,8 @@
 ### Create the fire layer and add a polygon to it
 
-The polygons of the fire layer export burned areas and active fire lines to teh FDS case.
+The polygons of the fire layer export burned areas and active fire lines to the FDS case.
 
-Click on the menu entry `Layer > Create Layer > New Shapefile Layer` and you will be presented with the `New Shapefile Layer` dialog, which allow you to create a new vector layer.
+Click on the menu entry `Layer > Create Layer > New Shapefile Layer` and you will be presented with the `New Shapefile Layer` dialog, which allows you to create a new vector layer.
 
 ![](images/QGIS-new_shapefile-layer.png)
 
@@ -25,6 +25,8 @@ When exported, the terrain covered by the polygon is set to be a `Burned` area a
 If you want to add single ignition points, just draw very small polygons like this:
 
 ![](images/QGIS-small-fire-poly.png) becomes ![](images/QGIS-small-fire-poly-export.png) 
+
+If an ignition point is not getting created, move slightly its small polygon towards the center point of a DEM layer pixel.
 
 Other advanced and flexible uses of the fire layer are explained in more detail in this [page TODO](FIXME). 
 
@@ -52,7 +54,7 @@ landuse,SURF
 1001,"&SURF ID='Burned' RGB=20,20,20 /"
 ```
 
-Some preconfigured files for common landuse choices are available in [this directory](https://github.com/firetools/qgis2fds/tree/master/landuse_types) of the qgis2fds package. You can customize your boundary conditions for your use case with [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/), and export it to the `*.csv` format.
+Some preconfigured files for common landuse choices are available in [this directory](https://github.com/firetools/qgis2fds/tree/master/landuse_types) of the qgis2fds package. You can customize the boundary conditions for your use case with [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/), and export it to the `*.csv` format.
 
 Beware that:
 
@@ -104,7 +106,7 @@ There are also some **advanced parameters**:
 
 * `DEM Layer sampling factor`: if the DEM Layer is too dense, set this factor to 2 or more to downsample it. On the other hand set it to 0.5 if you want to double the triangulation density.
 
-* `Texture Layer`: select the layer that should be exported as terrain texture. If this is not set, current map canvas view is exported.
+* `Texture Layer`: select the layer that should be exported as terrain texture. If this is not set, the current map canvas view is exported.
 
 * `Texture Layer pixels size`: set the resolution of the texture map.  A larger value is coarser resolution.  We suggest using values around 10 meters per pixel. Higher resolution images may not load from the texture layer provider (eg. OpenStreetMap or Google Maps) and this will cause the terrain export to time out.
     
