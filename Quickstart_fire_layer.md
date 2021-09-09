@@ -1,14 +1,12 @@
 ### Create the fire layer and add a polygon to it
 
-The polygons of the fire layer represent burned areas and active fire lines.
+The polygons of the fire layer export burned areas and active fire lines to teh FDS case.
 
-Click on the menu entry `Layer > Create Layer > New Shapefile Layer`. You will be presented with the `New Shapefile Layer` dialog, which will allow you to define a new vector layer.
+Click on the menu entry `Layer > Create Layer > New Shapefile Layer` and you will be presented with the `New Shapefile Layer` dialog, which allow you to create a new vector layer.
 
 ![](images/QGIS-new_shapefile-layer.png)
 
-Click `...` for the File name field. A save dialog will appear. Navigate to the directory where you want to save the new datafiles and save your new layer as `fire.shp`.
-
-Set `Polygon` from the `Geometry type` drop down menu.
+Click on `...`, navigate to the project directory and save your new layer as `fire.shp`. Then set `Polygon` from the `Geometry type` drop down menu.
 
 After clicking `OK` the new layer should appear in your `Layers panel`.
 
@@ -22,11 +20,11 @@ Now click on the `Add Polygon Feature` ![](images/QGIS-capture-polygon-button.pn
 
 When exported, the terrain covered by the polygon is set to be a `Burned` area and its borders are set to `Ignition` by default, like this:
 
-![](images/QGIS-fire-poly.png) > ![](images/QGIS-fire-poly-export.png) 
+![](images/QGIS-fire-poly.png) becomes ![](images/QGIS-fire-poly-export.png) 
 
 If you want to add single ignition points, just draw very small polygons like this:
 
-![](images/QGIS-small-fire-poly.png) > ![](images/QGIS-small-fire-poly-export.png) 
+![](images/QGIS-small-fire-poly.png) becomes ![](images/QGIS-small-fire-poly-export.png) 
 
 Other advanced and flexible uses of the fire layer are explained in more detail in this [page TODO](FIXME). 
 
