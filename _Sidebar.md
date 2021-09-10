@@ -1,19 +1,19 @@
 
-:green_circle: [Release notes](Release-notes)
+:large_blue_diamond: [Release notes](Release-notes)
 
-:green_circle: [Installing](Installing)
+:large_blue_diamond: [Installing](Installing)
 
-:green_circle: [Requirements](Software-requirements)
+:large_blue_diamond: [Requirements](Software-requirements)
 
-:green_circle: [Quickstart](Quickstart)
+:large_blue_diamond: [Quickstart](Quickstart)
 
-:green_circle: [Errors](Recovering-from-errors)
+:large_blue_diamond: [Errors](Recovering-from-errors)
 
-:green_circle: [Remote to local](Saving-remote-layers)
+:large_blue_diamond: [Remote to local](Saving-remote-layers)
 
-:green_circle: [Other datasources](Using-other-datasources)
+:large_blue_diamond: [Other datasources](Using-other-datasources)
 
-:green_circle: [FAQ](FAQ)
+:large_blue_diamond: [FAQ](FAQ)
 
 <!-- :fire: :soon:
 :white_check_mark: [Video tutorials](https://www.youtube.com/channel/UCxbGG4FKKTNXZ64BMjGScPQ)
