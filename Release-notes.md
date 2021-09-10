@@ -1,3 +1,21 @@
+#### 2021-09-10: [qgis2fds 0.80](https://github.com/firetools/qgis2fds/releases/tag/v0.80)
+
+This release adds many new useful features:
+
+ * The user can set multiple fire origins, burning lines, and burned areas with the new `Fire layer` feature. The old `Fire origin` is removed in favor of the new approach.
+ * The translation of the landuse attribute from the `Landuse layer` to the FDS boundary condition is now configured with the new `Landuse type *.csv file`. This allows per project configuration of boundary conditions.
+ * The user can request the generation of multiple `FDS MESH` namelist for parallel calculation.
+ * The `FDS MESH` cell size can be set from the user interface.
+ * The `FDS WIND` speed and direction ramps can be directly imported from a *.csv file.
+ * A new CIMA Propagator QGIS style (*.qml file) has been added.
+ * Relative paths can now be used in the plugin input parameters (eg. `./fds` as exporting path).
+ * Improved readability of the python code.
+ * Improved algorithm feedback to the user.
+
+And many bugs are fixed in boundary condition treatment and bingeom generation, due to stricter checks performed by FDS.
+
+***
+
 #### 2021-06-30: [qgis2fds 0.61](https://github.com/firetools/qgis2fds/releases/tag/v0.61)
 
  * Fixed macOS bug
