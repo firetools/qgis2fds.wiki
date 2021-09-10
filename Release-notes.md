@@ -14,6 +14,8 @@ This release adds many new useful features:
 
 And many bugs are fixed in boundary condition treatment and bingeom generation, due to stricter checks performed by FDS.
 
+See the updated [Quickstart page](Quickstart) for the details.
+
 ***
 
 #### 2021-06-30: [qgis2fds 0.61](https://github.com/firetools/qgis2fds/releases/tag/v0.61)
