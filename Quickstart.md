@@ -54,9 +54,9 @@ Choose the `WCS` panel and click on the `New` button to create a new connection.
 
 ![](images/QGIS-create-new-WCS.png)
 
-Type the following data in this panel:
+Type the following data in this panel fields:
 
-| Panel field | Data |
+| Field | Data |
 | :-- | :-- |
 | Name | `Landfire CONUS LF 2.1.0` |
 | URL  | `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_210/MapServer/WCSServer` |
@@ -65,7 +65,7 @@ Then click `OK`.
 
 Repeat the same procedure for this second new WCS connection:
 
-| Panel field | Data |
+| Ffield | Data |
 | :-- | :-- |
 | Name | `Landfire CONUS Topographic` |
 | URL | `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_other/MapServer/WCSServer` |
