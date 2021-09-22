@@ -56,9 +56,9 @@ Choose the `WCS` panel and click on the `New` button to create a new connection.
 
 Type the following information in this panel:
 
-> Name: `Landfire CONUS LF 2.0.0`
+> Name: `Landfire CONUS LF 2.1.0`
 >
-> URL: `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_200/MapServer/WCSServer`
+> URL: `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_210/MapServer/WCSServer`
 
 Then click `OK`.
 
@@ -72,7 +72,7 @@ At the end close the `Data Source Manager`.
 
 These two LANDFIRE data sources are now permanently added to your QGIS installation.
 
-> For further details on these and other LANDFIRE WCS servers offering data sources visit the [LANDFIRE data access page](https://landfire.gov/data_access.php).
+> For further details or updated links on these and other LANDFIRE WCS servers offering data sources visit the [LANDFIRE data access page](https://landfire.gov/data_access.php).
 
 ## Step 2: Create a new QGIS project
 
