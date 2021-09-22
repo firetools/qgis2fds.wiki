@@ -7,6 +7,8 @@
 
 :large_blue_diamond: [Quickstart](Quickstart)
 
+:large_blue_diamond: [Input parameters](Input-parameters)
+
 :large_blue_diamond: [Errors](Recovering-from-errors)
 
 :large_blue_diamond: [Remote to local](Saving-remote-layers)
