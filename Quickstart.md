@@ -65,7 +65,7 @@ Then click `OK`.
 
 Repeat the same procedure for this second new WCS connection:
 
-| Ffield | Data |
+| Field | Data |
 | :-- | :-- |
 | Name | `Landfire CONUS Topographic` |
 | URL | `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_other/MapServer/WCSServer` |
