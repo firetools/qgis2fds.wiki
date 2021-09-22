@@ -56,17 +56,15 @@ Choose the `WCS` panel and click on the `New` button to create a new connection.
 
 Type the following information in this panel:
 
-> Name: `Landfire CONUS LF 2.1.0`
->
-> URL: `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_210/MapServer/WCSServer`
+| Name | `Landfire CONUS LF 2.1.0` |
+| URL  | `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_210/MapServer/WCSServer` |
 
 Then click `OK`.
 
 Repeat the same procedure for this second new WCS connection:
 
-> Name: `Landfire CONUS Topographic`
->
-> URL: `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_other/MapServer/WCSServer`
+| Name | `Landfire CONUS Topographic` |
+| URL | `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_other/MapServer/WCSServer` |
 
 At the end close the `Data Source Manager`.
 
@@ -170,7 +168,7 @@ If you want to add single ignition points, just draw very small polygons like th
 
 If an ignition point is not getting created, move slightly its small polygon towards the center point of a DEM layer pixel.
 
-Other advanced and flexible uses of the fire layer are explained in more detail in this [page TODO](FIXME). 
+> Other advanced and flexible uses of the fire layer are explained in more detail in this [page TODO](FIXME). 
 
 ## Step 4: Get and customize the landuse type *.csv file
 
@@ -196,7 +194,9 @@ Landuse,SURF
 1001,"&SURF ID='Burned' RGB=20,20,20 /"
 ```
 
-Some preconfigured files for common landuse choices are available in [the `landuse_types` directory](https://github.com/firetools/qgis2fds/tree/master/landuse_types) of the qgis2fds package. You can customize the boundary conditions for your use case with [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/), and export it to the `*.csv` format.
+Some preconfigured files for common landuse choices are available in [the `landuse_types` directory](https://github.com/firetools/qgis2fds/tree/master/landuse_types) of the qgis2fds package.
+
+> You can customize the boundary conditions for your use case with [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/), and export it to the *.csv format.
 
 Beware that:
 
@@ -221,7 +221,7 @@ Time,Speed,Direction
 360,10,135
 ```
 
-You can create the `Wind file` using [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/) with your weather data, and export it to the `*.csv` format.
+> You can create the `Wind file` using [Libreoffice Calc](https://www.libreoffice.org/) or [MS Office Excel](https://www.office.com/) with your weather data, and export it to the *.csv format.
 
 ## Step 6: Set your project CRS
 
@@ -245,7 +245,7 @@ In this example, we have chosen Slacker Hill as the domain origin.
 
 ![](images/QGIS-Golden-Gate-hills.png)
 
-For further guidance on each of the input parameters see this [page](Input-parameters)
+> For further guidance on each of the input parameters see this [page](Input-parameters).
 
 After clicking on the `Run` button, the plugin starts crunching numbers.
 
