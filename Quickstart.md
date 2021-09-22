@@ -31,7 +31,7 @@ After that we are going to create a new QGIS project.
 
 > A QGIS project is composed of geographic *data layers*. Each data layer is projected on the map according to its *coordinate reference system* (CRS). Your QGIS project also has an associated CRS.
 
-> A CRS defines how the coordinates of the two-dimensional projected map is related to real places on Earth. The data layer author choses its CRS depending on the regional extent of the area they is working in.
+> A CRS defines how the coordinates of the two-dimensional projected map is related to real places on Earth. The data layer author chooses its CRS depending on the regional extent of the area they is working in.
 
 > The project CRS determines how data is projected from its underlying raw coordinates to the flat map rendered within the QGIS map canvas. QGIS supports on-the-fly CRS transformation for data layers. This means that regardless of the underlying CRS of particular data layers in your project they will always be automatically transformed into the common CRS defined for your project. Behind the scenes, QGIS transparently reprojects all the layers contained within your project into the project’s CRS so that they will all be rendered in the correct position with respect to each other. QGIS supports approximately 7,000 standard CRSs, each with a different use case. If you are wondering why so many CRSs have a reason to exist, read this specific chapter of [A gentle introduction to GIS](https://docs.qgis.org/3.10/en/docs/gentle_gis_introduction/index.html).
 
@@ -58,7 +58,7 @@ Type the following data in this panel fields:
 
 | Field | Data |
 | :-- | :-- |
-| Name | `Landfire CONUS LF 2.1.0` |
+| Name | `Landfire CONUS LF` |
 | URL  | `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_210/MapServer/WCSServer` |
 
 Then click `OK`.
@@ -114,7 +114,7 @@ If after setting up the CRS the US map has disappeared, zoom in that layer again
 
 ### Add the landuse layer
 
-As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF 2.0.0` list. Drag-and-drop the `US_200F13_20` data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`.
+As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF` list. Drag-and-drop the `US_210F13_21` data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`.
 
 From the same `Layer Properties` window, select `Symbology` on the side panel. Load the `Landfire F13.qml` style by clicking on the `Style > Load Style` menu at the bottom of the window (if this style is not available,  [download it](https://raw.githubusercontent.com/firetools/qgis2fds/master/styles/Landfire%20F13.qml)). If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
 
