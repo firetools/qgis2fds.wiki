@@ -237,49 +237,15 @@ Look at the `Processing Toolbox` panel and double click on the `Export to NIST F
 
 ![](images/QGIS-tool.png)
 
-Then fill in the required informations in the qgis2fds main panel:
+Then fill in the required information in the qgis2fds main panel:
 
 <img src="images/QGIS2FDS-Export_terrain_parameters.png" width="600">
 
-### Set exporting parameters
-
-Here is some guidance on each parameter:
-
-* `FDS Case identificator (CHID)`: the name of the FDS case. This string is used as FDS case filename and as `HEAD` and `GEOM` namelist identificator `ID`s.
-
-* `Save in folder`: this is the destination folder of all the exported files of the FDS case. You can also use a relative path as `./fds`.
-
-* `Terrain Extent`: here you can specify the geographic extent of the exported terrain on the map canvas. By clicking on  `...` you can choose the extent of one of the existing layers, the map canvas extent, or select the extent with the cursor on the map canvas.
-
-* `DEM Layer`: select the layer containing the digital elevation model of the terrain, in this case it is `US_DEM2016`.
-
-* `Landuse Layer`: select the layer describing the landuse of the terrain, in this case it is `US_200F13_20`.
-
-* `Landuse type *.csv file`: specify the `Landuse type file` that you copied and customized in a previous step.
-
-* `Fire layer`: select the vector layer containing polygons of ignited and burned areas, in this case it is named `fire`.
-
-* `Wind *.csv file`: specify the `Wind file` you created that contains your `WIND` data.
-
-There are also some **advanced parameters**:
-
-* `Domain Origin`: specify the geographic location of the origin of the FDS case reference system. Note that if you click on the `...` button to the right of the `Domain Origin` field then you can use your mouse to click on the location within the scene (you may have to move the `Export terrain` dialog first). If not set, the terrain extent centroid is used. The domain origin location is added to the `MISC` namelist in the FDS case file.
-
-* `DEM Layer sampling factor`: if the DEM Layer is too dense, set this factor to 2 or more to downsample it. On the other hand set it to 0.5 if you want to double the triangulation density.
-
-* `Texture Layer`: select the layer that should be exported as terrain texture. If this is not set, the current map canvas view is exported.
-
-* `Texture Layer pixels size`: set the resolution of the texture map.  A larger value is coarser resolution.  We suggest using values around 10 meters per pixel. Higher resolution images may not load from the texture layer provider (eg. OpenStreetMap or Google Maps) and this will cause the terrain export to time out.
-    
-* `Max number of FDS MESHes`: set the maximum number of `MESH`es that are splitting the domain; this is used to allow parallel calculation.
-    
-* `Desired FDS MESH cell size (in meters)`: set the `MESH` cell size, calculating `IJK` accordingly.
-
-### Click `Run`
-
-In this example, we have chosen Slacker Hill as the domain origin and a point just south as the fire origin.
+In this example, we have chosen Slacker Hill as the domain origin.
 
 ![](images/QGIS-Golden-Gate-hills.png)
+
+For further guidance on each of the input parameters see this [page](Input-parameters)
 
 After clicking on the `Run` button, the plugin starts crunching numbers.
 
