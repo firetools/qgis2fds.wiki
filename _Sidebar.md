@@ -1,7 +1,6 @@
+## Table of contents
 
 * [Release notes](Release-notes)
-  * Test
-  * test
 
 * [Installing](Installing)
 
