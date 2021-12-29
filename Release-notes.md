@@ -1,6 +1,6 @@
 #### 2021-12-29: [qgis2fds 0.90](https://github.com/firetools/qgis2fds/releases/tag/v0.90)
 
-This release adds a new feature:
+This release adds new features:
 
  * Added the ability to export OBSTs terrain.
  * Improved maintainability of the Python code by moving to full OO approach.
