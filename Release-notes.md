@@ -1,3 +1,12 @@
+#### 2021-12-29: [qgis2fds 0.90](https://github.com/firetools/qgis2fds/releases/tag/v0.90)
+
+This release adds a new feature:
+
+ * Added the ability to export OBSTs terrain.
+ * Improved maintainability of the Python code by moving to full OO approach.
+
+***
+
 #### 2021-09-10: [qgis2fds 0.80](https://github.com/firetools/qgis2fds/releases/tag/v0.80)
 
 This release adds many new useful features:
@@ -9,7 +18,7 @@ This release adds many new useful features:
  * The `FDS WIND` speed and direction ramps can be directly imported from a *.csv file.
  * A new CIMA Propagator QGIS style (*.qml file) has been added.
  * Relative paths can now be used in the plugin input parameters (eg. `./fds` as exporting path).
- * Improved readability of the python code.
+ * Improved readability of the Python code.
  * Improved algorithm feedback to the user.
 
 And many bugs are fixed in boundary condition treatment and bingeom generation, due to stricter checks performed by FDS.
