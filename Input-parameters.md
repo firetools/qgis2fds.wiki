@@ -17,3 +17,4 @@ of the most recent *qgis2fds* release.
 | Texture layer pixels size | Set the resolution of the texture map.  A larger value is coarser resolution.  We suggest using values around 10 meters per pixel. Higher resolution images may not load from the texture layer provider (eg. OpenStreetMap or Google Maps) and this will cause the terrain export to time out. | 1.0 |
 | Max number of FDS MESHes | Set the maximum number of FDS `MESH`es that are splitting the domain; this is used to allow parallel calculation. | 16 |
 | Desired FDS MESH cell size (in meters) | Set the FDS `MESH` cell size, its `IJK` is calculated accordingly. | 10.0 |
+| Export FDS OBSTs | Export a terrain made of FDS `OBST` lines, instead of an FDS `GEOM` terrain | False |
