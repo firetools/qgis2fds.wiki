@@ -4,6 +4,7 @@ This release adds new features:
 
  * Added the ability to export OBSTs terrain.
  * Improved maintainability of the Python code by moving to full OO approach.
+ * New [automatic verification suite](https://github.com/firetools/qgisfds.verification).
 
 ***
 
