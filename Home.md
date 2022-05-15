@@ -7,7 +7,7 @@ This is the wiki home page of *qgis2fds*, the open source plugin to export terra
 
 ***
 
-The development of *qgis2fds* is funded by a grant from the Italian Ministry of Foreign Affairs and International Cooperation.
+The development of *qgis2fds* has been funded by a grant from the Italian Ministry of Foreign Affairs and International Cooperation.
 
 ![MAECI](https://github.com/firetools/blenderfds/wiki/images/logo_maeci.jpeg)
 
