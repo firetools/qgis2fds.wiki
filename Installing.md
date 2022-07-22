@@ -1,3 +1,5 @@
+> :information_source: Updated to qgis2fds 1.0
+
 This wiki page describes how to set up your *qgis2fds* installation.
 
 ## Requirements

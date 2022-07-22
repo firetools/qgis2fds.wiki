@@ -1,3 +1,5 @@
+> :information_source: Updated to qgis2fds 1.0
+
 This wiki page describes how to use other datasources for terrain geometry, by building an FDS case for the [CERN particle physics laboratory](https://home.cern/) in Meyrin, Geneva, Switzerland. 
 
 You can download a working `cern_meyrin.gqs` example file created following the steps of this example from [here](https://github.com/firetools/qgis2fds/tree/master/verification/cern_meyrin).

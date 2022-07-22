@@ -1,3 +1,5 @@
+> :information_source: Updated to qgis2fds 1.0
+
 This wiki page describes managed error conditions and how to fix them.
 
 You can interrupt the processing at any time by clicking on the `Cancel` button.

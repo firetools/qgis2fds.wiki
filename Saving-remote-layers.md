@@ -1,3 +1,5 @@
+> :information_source: Updated to qgis2fds 1.0
+
 This wiki page describes how to save remote layer data to local storage.
 
 ## Save your remote layers locally
