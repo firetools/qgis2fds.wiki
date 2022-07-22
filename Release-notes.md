@@ -3,7 +3,7 @@
 This release adds many improvements and features:
 
  * Add DEM layer interpolation.
- * Fix bugs related to command line usage (see wiki, still to write).
+ * Fix bugs related to command line usage (see wiki).
  * Reduce decimal positions to reduce file size.
  * FDS OBST terrains are now the default, because GEOMs are not considered ready yet by FDS developers.
 
