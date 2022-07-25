@@ -18,7 +18,7 @@
 
 * [Using other datasources](Using-other-datasources)
 
-* [Scripting](Scripting) :soon:
+* [Scripting](Scripting)
 
 <!-- :fire: :soon:
 :white_check_mark: [Video tutorials](https://www.youtube.com/channel/UCxbGG4FKKTNXZ64BMjGScPQ)
