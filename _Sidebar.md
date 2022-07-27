@@ -4,13 +4,13 @@
 
 * [Release notes](Release-notes)
 
+* [Install](Installing)
+
 * [Requirements](Software-requirements)
 
-* [Installing](Installing)
+* [FAQ](FAQ)
 
 * [Input parameters](Input-parameters)
-
-* [FAQ](FAQ)
 
 * [Recovering from errors](Recovering-from-errors)
 
