@@ -8,8 +8,8 @@ QGIS comes with a tool called QGIS Processing Executor which allows you to run P
 
 For example, you can execute qgis2fds from the command line in Linux by typing:
 
-```
-qgis_process run "Export to NIST FDS:Export terrain" \
+```bash
+$ qgis_process run "Export to NIST FDS:Export terrain" \
     --PROJECT_PATH="golden_gate_local.qgs" -- \
     distance_units=meters area_units=m2 ellipsoid=EPSG:7019 \
     chid="golden_gate_local" fds_path="./fds" \
