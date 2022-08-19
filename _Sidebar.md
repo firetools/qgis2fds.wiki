@@ -4,7 +4,7 @@
 
 * [Release notes](Release-notes)
 * [Install and upgrade](Installing)
-* [Obtain support](Support) FIXME
+* [Obtain support](Support)
 * [Quickstart](Quickstart) :fire:
 
 ## Learn
@@ -15,4 +15,4 @@
 * [Remote to local layers](Saving-remote-layers)
 * [Using other datasources](Using-other-datasources)
 * [Scripting](Scripting)
-* [External resources](Resources) FIXME
+* [External resources](Resources)
