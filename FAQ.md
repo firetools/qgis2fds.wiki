@@ -1,3 +1,5 @@
+> :information_source: Updated to qgis2fds 1.0
+
 This wiki page contains the most frequently asked questions on *qgis2fds*.
 
 ## Why is the exported FDS terrain (GEOM) larger and rotated compared to the FDS domain (MESH)? 

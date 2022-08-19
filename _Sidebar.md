@@ -1,16 +1,16 @@
 ## Contents
 
+* [Quickstart](Quickstart) :fire:
+
 * [Release notes](Release-notes)
+
+* [Install](Installing)
 
 * [Requirements](Software-requirements)
 
-* [Installing](Installing)
-
-* [Quickstart](Quickstart) :fire:
+* [FAQ](FAQ)
 
 * [Input parameters](Input-parameters)
-
-* [FAQ](FAQ)
 
 * [Recovering from errors](Recovering-from-errors)
 
