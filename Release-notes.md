@@ -18,6 +18,8 @@ This version is *not recommended* for production use, as it is may be unstable.
 
 No new features, now working on the wiki documentation.
 
+***
+
 ## 2022-07-21: [qgis2fds 1.0](https://github.com/firetools/qgis2fds/releases/tag/v1.0)
 
 A new **major** stable release is out.
@@ -37,6 +39,8 @@ This release adds many improvements and features:
  * FDS OBST terrains are now the default, because GEOMs are not considered ready yet by FDS developers.
 
 The code is not yet as clean as I would like, contributors are very much welcome!
+
+***
 
 ## 2021-12-29: [qgis2fds 0.90](https://github.com/firetools/qgis2fds/releases/tag/v0.90)
 
