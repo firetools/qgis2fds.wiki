@@ -1,4 +1,33 @@
-#### 2022-07-21: [qgis2fds 1.0](https://github.com/firetools/qgis2fds/releases/tag/v1.0)
+This wiki page describes the new features of the qgis2fds releases,
+that can be installed on all major platforms: Linux, MacOS, and MS Windows.
+It also specifies the *required* software version for:
+ * the [QGIS application](https://www.blender.org/) hosting the qgis2fds plugin, other versions may not work;
+ * the target [FDS](https://pages.nist.gov/fds-smv/) solver, other versions may fail to read the exported cases.
+
+## Now: [qgis2fds dev](https://github.com/firetools/qgis2fds/archive/refs/heads/master.zip)
+
+This is a placeholder for the **current** development version.
+This version is *not recommended* for production use, as it is may be unstable.
+
+| Tool | Required version |
+| :--- | ---: |
+| QGIS | [3.24](https://www.qgis.org/) |
+| FDS  | [dev](https://github.com/firemodels/fds) |
+
+### What's new
+
+No new features, now working on the wiki documentation.
+
+## 2022-07-21: [qgis2fds 1.0](https://github.com/firetools/qgis2fds/releases/tag/v1.0)
+
+A new **major** stable release is out.
+
+| Tool | Required version |
+| :--- | ---: |
+| QGIS | [3.24](https://www.qgis.org/) |
+| FDS  | [6.7.9](https://pages.nist.gov/fds-smv/) |
+
+### What's new
 
 This release adds many improvements and features:
 
@@ -9,7 +38,7 @@ This release adds many improvements and features:
 
 The code is not yet as clean as I would like, contributors are very much welcome!
 
-#### 2021-12-29: [qgis2fds 0.90](https://github.com/firetools/qgis2fds/releases/tag/v0.90)
+## 2021-12-29: [qgis2fds 0.90](https://github.com/firetools/qgis2fds/releases/tag/v0.90)
 
 This release adds new features:
 
@@ -19,7 +48,7 @@ This release adds new features:
 
 ***
 
-#### 2021-09-10: [qgis2fds 0.80](https://github.com/firetools/qgis2fds/releases/tag/v0.80)
+## 2021-09-10: [qgis2fds 0.80](https://github.com/firetools/qgis2fds/releases/tag/v0.80)
 
 This release adds many new useful features:
 
@@ -39,14 +68,14 @@ See the updated [Quickstart page](Quickstart) for the details.
 
 ***
 
-#### 2021-06-30: [qgis2fds 0.61](https://github.com/firetools/qgis2fds/releases/tag/v0.61)
+## 2021-06-30: [qgis2fds 0.61](https://github.com/firetools/qgis2fds/releases/tag/v0.61)
 
  * Fixed macOS bug
  * Slightly improved the algorithm speed
 
 ***
 
-#### 2021-03-31: [qgis2fds 0.57](https://github.com/firetools/qgis2fds/releases/tag/v0.57)
+## 2021-03-31: [qgis2fds 0.57](https://github.com/firetools/qgis2fds/releases/tag/v0.57)
 
  * Improved precision of dem sampling
  * Better placement of FDS terrain extent (GEOM) over FDS domain (MESH)
@@ -54,19 +83,19 @@ See the updated [Quickstart page](Quickstart) for the details.
 
 ***
 
-#### 2021-03-25: [qgis2fds 0.56](https://github.com/firetools/qgis2fds/releases/tag/v0.56)
+## 2021-03-25: [qgis2fds 0.56](https://github.com/firetools/qgis2fds/releases/tag/v0.56)
 
  * Improved user feedback, now the process progress is clearly displayed
 
 ***
 
-#### 2021-03-24: [qgis2fds 0.55](https://github.com/firetools/qgis2fds/releases/tag/v0.55)
+## 2021-03-24: [qgis2fds 0.55](https://github.com/firetools/qgis2fds/releases/tag/v0.55)
 
  * Circumvented a qgis bug when transforming user input to WGS84
 
 ***
 
-#### 2020-09-30: [qgis2fds 0.54](https://github.com/firetools/qgis2fds/releases/tag/v0.54)
+## 2020-09-30: [qgis2fds 0.54](https://github.com/firetools/qgis2fds/releases/tag/v0.54)
 
  * Improved IJK generation
  * Corrected WIND to easily show a result 
@@ -74,14 +103,14 @@ See the updated [Quickstart page](Quickstart) for the details.
 
 ***
 
-#### 2020-09-30: qgis2fds 0.52
+## 2020-09-30: qgis2fds 0.52
 
  * Updated FDS output, according to current state of levelset development. `FDS GEOM BINARY_NAME` and `READ_BINARY=T` parameters were removed from FDS in favor of `BINARY_FILE`.
  * Added `RGB` to `SURF` to temporary facilitate importing to BlenderFDS.
 
 ***
 
-#### 2020-07-29: qgis2fds 0.50
+## 2020-07-29: qgis2fds 0.50
 
  * Updated FDS output, according to current state of levelset development.
  * Moved geometric routines to numpy for speed and efficiency.
