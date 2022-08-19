@@ -17,7 +17,7 @@ Right-click on the layer name in the `Layers` panel and choose `Export > Save as
 * choose the extent of the saved data, a little larger than your presumed working area to stay on the safe side;
 * leave the layer resolution as it is.
 
-![](images/QGIS-export-layer-to-disk.png)
+![](p/QGIS-export-layer-to-disk.png)
 
 When you click `OK`, the requested data is downloaded and a new layer is created.
 After that you need to set the appearance of the new layer, as you did with the remote layers in the [Quickstart](Quickstart) example.

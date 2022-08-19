@@ -62,11 +62,11 @@ Then install the plugin:
 
 You should see the qgis2fds plugin listed and checked, indicating it has been successfully installed.
 
-![](images/QGIS-verify_installation.png)
+![](p/QGIS-verify_installation.png)
 
 Close the `Plugin Manager` and click the `Processing` tab along the top of the QGIS application.  Select `Toolbox`.  If the plugin has been installed correctly, you will see an `Export to NIST FDS` option in the window.
 
-![](images/QGIS-Processing_Toolbox.png)
+![](p/QGIS-Processing_Toolbox.png)
 
 If the plugin has some error it will be listed in the `Invalid` tab. In this case, please file an issue on the [issue tracker](https://github.com/firetools/qgis2fds/issues).
 

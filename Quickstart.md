@@ -39,7 +39,7 @@ After that we are going to create a new QGIS project.
 
 We then populate your new QGIS project with the LANDFIRE linked data sources, both elevation and landuse, and set the correct CRS for each. To facilitate the navigation on the map canvas, we can add an [OpenStreetMap](https://www.openstreetmap.org/) basemap layer on top.
 
-![](images/qgis2fds_explained.png)
+![](p/qgis2fds_explained.png)
 
 At this point, all is ready for exporting the selected parcel of terrain to an FDS case.
 
@@ -49,12 +49,12 @@ So, let's start!
 
 Launch QGIS
 
-![](images/QGIS-start.png)
+![](p/QGIS-start.png)
 
 and click on `Layer > Data Source Manager` in the main menu.
 Choose the `WCS` panel and click on the `New` button to create a new connection.
 
-![](images/QGIS-create-new-WCS.png)
+![](p/QGIS-create-new-WCS.png)
 
 Type the following data in this panel fields:
 
@@ -88,27 +88,27 @@ Click on `Project > New` in the main menu and start a new empty project.
 
 Look at the `Browser` panel and open the `WCS > Landfire CONUS Topographic` list. Drag-and-drop the `US_DEM2016` data source to the `Layers` panel of your project. A greyscale US map should appear in your project map canvas.
 
-![](images/QGIS-dem-layer.png)
+![](p/QGIS-dem-layer.png)
 
 To setup this layer configuration, right-click on the `US_DEM2016` layer name in the `Layers` panel and choose `Properties`. Its `Layer Properties` window opens up.
 
-Select the `Source` label in the side panel. Then click on the small ![](images/mActionSetProjection.png) button to choose the right CRS for this layer.
+Select the `Source` label in the side panel. Then click on the small ![](p/mActionSetProjection.png) button to choose the right CRS for this layer.
 
-![](images/QGIS-dem-layer-properties-source.png)
+![](p/QGIS-dem-layer-properties-source.png)
 
 The CRS selector opens up. Type `EPSG:5070` in the filter field and select the `NAD83/Conus Albers - EPSG:5070` CRS. Then click `OK`.
 
 > All LANDFIRE data sources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region use this `NAD83/Conus Albers - EPSG:5070` CRS, as explained in the [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1).
 
-![](images/QGIS-dem-layer-select-CRS.png)
+![](p/QGIS-dem-layer-select-CRS.png)
 
 Whenever a `Select Transformation` window opens up, just click `OK` to accept the default choice for transformations between the different layer and project CRSs.
 
-![](images/QGIS-select-transformations.png)
+![](p/QGIS-select-transformations.png)
 
 When back in the `Layer Properties` window, select the `Symbology` label in the side panel. Choose `Render type > Hillshade` to improve the digital elevation model layer appearance.
 
-![](images/QGIS-dem-layer-properties-symbology.png)
+![](p/QGIS-dem-layer-properties-symbology.png)
 
 Close the `Layer Properties` window by clicking the `OK` button on the bottom. You are back to the map canvas of your project.
 
@@ -122,13 +122,13 @@ From the same `Layer Properties` window, select `Symbology` on the side panel. L
 
 > The `Landfire F13.qml` style sets the appearance of the landuse layer to that of the LANDFIRE maps, using the right color for each of the 13 Anderson fuel models. 
 
-![](images/QGIS-landuse-layer-properties-symbology.png)
+![](p/QGIS-landuse-layer-properties-symbology.png)
 
 Close the `Layer Properties` window by clicking the `OK` button on the bottom. You are back to the map canvas of your project.
 
 You can zoom in and pan to your desired location.  For example, here is a view of landuse and elevation of the Golden Gate area in San Francisco, California.
 
-![](images/QGIS-Golden-Gate-landuse.png)
+![](p/QGIS-Golden-Gate-landuse.png)
 
 ### Add the OpenStreetMap basemap layer
 
@@ -142,7 +142,7 @@ QGIS should automatically set the right CRS for this layer. Just in case, check 
 
 Play with the `Blending Mode` in the `Layer Properties > Symbology` panel to obtain the following blended view of the Golden Gate area.
 
-![](images/QGIS-Golden-Gate-OSM.png)
+![](p/QGIS-Golden-Gate-OSM.png)
 
 ### Create the fire layer and add a polygon to it
 
@@ -150,27 +150,27 @@ The polygons of the fire layer export burned areas and active fire lines to the 
 
 Click on the menu entry `Layer > Create Layer > New Shapefile Layer` and you will be presented with the `New Shapefile Layer` dialog, which allows you to create a new vector layer.
 
-![](images/QGIS-new_shapefile-layer.png)
+![](p/QGIS-new_shapefile-layer.png)
 
 Click on `...`, navigate to the project directory and save your new layer as `fire.shp`. Then set `Polygon` from the `Geometry type` drop down menu.
 
 After clicking `OK` the new layer should appear in your `Layers panel`.
 
-![](images/QGIS-add-poly.png)
+![](p/QGIS-add-poly.png)
 
-Select the new `fire` layer, then drag it to the top. Click on the `Toggle Editing` ![](images/QGIS-toggle-editing-button.png) button in the toolbar. As soon as you are in edit mode, you will see that some digitizing tools have become active: ![](images/QGIS-vertex-tool-button.png) and ![](images/QGIS-capture-polygon-button.png). If you cannot find these buttons, check that the `Digitizing Toolbar` is enabled. There should be a check mark next to the `View > Toolbars > Digitizing` menu entry.
+Select the new `fire` layer, then drag it to the top. Click on the `Toggle Editing` ![](p/QGIS-toggle-editing-button.png) button in the toolbar. As soon as you are in edit mode, you will see that some digitizing tools have become active: ![](p/QGIS-vertex-tool-button.png) and ![](p/QGIS-capture-polygon-button.png). If you cannot find these buttons, check that the `Digitizing Toolbar` is enabled. There should be a check mark next to the `View > Toolbars > Digitizing` menu entry.
 
 Notice that the layer `fire` in the `Layers panel` now has the pencil icon, indicating that it is in edit mode.
 
-Now click on the `Add Polygon Feature` ![](images/QGIS-capture-polygon-button.png) button to begin adding a fire polygon. Place the points by clicking on the map. After placing your last point, right click to finish drawing the polygon. This will finalize the feature and show you the `Attributes` dialog. Click `OK`, and you have created the first fire polygon. Add more if you want to test them.
+Now click on the `Add Polygon Feature` ![](p/QGIS-capture-polygon-button.png) button to begin adding a fire polygon. Place the points by clicking on the map. After placing your last point, right click to finish drawing the polygon. This will finalize the feature and show you the `Attributes` dialog. Click `OK`, and you have created the first fire polygon. Add more if you want to test them.
 
 When exported, the terrain covered by the polygon is set to be a `Burned` area and its borders are set to `Ignition` by default, like this:
 
-![](images/QGIS-fire-poly.png) becomes ![](images/QGIS-fire-poly-export.png) 
+![](p/QGIS-fire-poly.png) becomes ![](p/QGIS-fire-poly-export.png) 
 
 If you want to add single ignition points, just draw very small polygons like this:
 
-![](images/QGIS-small-fire-poly.png) becomes ![](images/QGIS-small-fire-poly-export.png) 
+![](p/QGIS-small-fire-poly.png) becomes ![](p/QGIS-small-fire-poly-export.png) 
 
 If an ignition point is not getting created, move slightly its small polygon towards the center point of a DEM layer pixel.
 
@@ -241,7 +241,7 @@ Click on `Project > Properties` in the main menu and select `CRS` on the side pa
 
 Look at the `Processing Toolbox` panel and double click on the `Export to NIST FDS > Export terrain` tool.
 
-![](images/QGIS-tool.png)
+![](p/QGIS-tool.png)
 
 Then fill in the required information in the qgis2fds main panel:
 
@@ -249,13 +249,13 @@ Then fill in the required information in the qgis2fds main panel:
 
 In this example, we have chosen Slacker Hill as the domain origin.
 
-![](images/QGIS-Golden-Gate-hills.png)
+![](p/QGIS-Golden-Gate-hills.png)
 
 > For further guidance on each of the input parameters see this [page](Input-parameters).
 
 After clicking on the `Run` button, the plugin starts crunching numbers.
 
-![](images/QGIS-running-panel.png)
+![](p/QGIS-running-panel.png)
 
 Here is a short description of the phases of the export process:
 
@@ -269,31 +269,31 @@ Here is a short description of the phases of the export process:
 
 At the end of the process, a working FDS case file is written to disk.
 
-![](images/QGIS-FDS-file.png)
+![](p/QGIS-FDS-file.png)
 
 The file contains all it needs to run smoothly in FDS without modification. But, of course, it needs specific customization. This can be accomplished in [BlenderFDS](http://www.blenderfds.org), the free and open source user interface for FDS.
 
-![](images/BlenderFDS-Golden-Gate.png)
+![](p/BlenderFDS-Golden-Gate.png)
 
 A temporary layer of the sampled points is created in the QGIS project. This layer can be removed, if not needed.
 
-![](images/QGIS-sampling-grid.png)
+![](p/QGIS-sampling-grid.png)
 
 The case directory contains the textured image of the terrain, too. The image can be projected by Smokeview over the terrain, instead of the colors of the boundary conditions, to facilitate the interpretation of the wildfire simulation results.
 
-![](images/QGIS-exported-files.png)
+![](p/QGIS-exported-files.png)
 
 ## Step 8: Run FDS
 
 Running the FDS solver on the unmodified created case, the Smokeview setup is performed.
 
-![](images/QGIS-running-FDS.png)
+![](p/QGIS-running-FDS.png)
 
 By opening the case in Smokeview, you can appreciate the result of your hard work. Here are the Golden Gate terrains, with and without the automatically created texture applied.
 
-![](images/QGIS-smokeview-texture.png)
+![](p/QGIS-smokeview-texture.png)
 
-![](images/QGIS-smokeview-bc.png)
+![](p/QGIS-smokeview-bc.png)
 
 ## Step 9: Save the world
 
@@ -301,4 +301,4 @@ This is by large the most important step.
 
 The impact of the climate emergency is in front of us. In 2020 bushfires have killed people and forced thousands to flee their homes. Many areas of the world saw record temperatures last summer and winter. The qgis2fds plugin is a small open source contribution to the protection of our beloved planet from wildfires.
 
- ![](images/Golden-Gate.jpg)
+ ![](p/Golden-Gate.jpg)
