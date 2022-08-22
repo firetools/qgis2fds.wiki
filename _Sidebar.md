@@ -3,7 +3,7 @@
 ## Start
 
 * [Release notes](Release-notes)
-* [Install and upgrade](Installing)
+* [Install and upgrade](Install)
 * [Obtain support](Support)
 * [Quickstart](Quickstart) :fire:
 
@@ -11,8 +11,8 @@
 
 * [FAQ](FAQ)
 * [Input parameters](Input-parameters)
-* [Recovering from errors](Recovering-from-errors)
-* [Remote to local layers](Saving-remote-layers)
+* [Recover from errors](Recover-from-errors)
+* [Remote to local layers](Save-remote-layers)
 * [Using other datasources](Using-other-datasources)
-* [Scripting](Scripting)
+* [Scripting](Script)
 * [External resources](Resources)
