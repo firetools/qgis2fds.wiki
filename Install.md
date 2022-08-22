@@ -27,13 +27,12 @@ To begin using this plugin, you need to download, install, and activate the late
  * select the `Not installed` option in the `Plugin Manager` dialog;
  * find the *qgis2fds* plugin and install it by clicking on `Install Plugin`.
 
-If the plugin has some error it will be listed in the `Invalid` tab. In this case, please file an issue on the [issue tracker](https://github.com/firetools/qgis2fds/issues).
-
-The following plugin updates are automatically managed by QGIS.
+> If the plugin has some error it will be listed in the `Invalid` tab.
+> In this case, please file an issue on the [issue tracker](https://github.com/firetools/qgis2fds/issues).
 
 ## Upgrade a *stable* version
 
-FIXME
+The plugin updates are automatically managed by QGIS in the same `Plugin Manager` panel.
 
 ## Install a *development* version
 
