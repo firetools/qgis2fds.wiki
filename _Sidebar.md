@@ -13,6 +13,6 @@
 * [Input parameters](Input-parameters)
 * [Recover from errors](Recover-from-errors)
 * [Remote to local layers](Save-remote-layers)
-* [Using other datasources](Using-other-datasources)
+* [Use other datasources](Use-other-datasources)
 * [Scripting](Script)
 * [External resources](Resources)

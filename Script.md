@@ -28,3 +28,6 @@ $ qgis_process run "Export to NIST FDS:Export terrain" \
 ```
 
 as you would from within qgis2fds user interface.
+
+Note that, in this example case, you need to prepare a preconfigured template
+as the `golden_gate_local.qgs` to facilitate the setup of the data sources.
