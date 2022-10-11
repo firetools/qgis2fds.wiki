@@ -64,7 +64,7 @@ Type the following data in this panel fields:
 | Field | Data |
 | :-- | :-- |
 | Name | `Landfire CONUS LF` |
-| URL  | `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_210/MapServer/WCSServer` |
+| URL  | `https://edcintl.cr.usgs.gov/geoserver/landfire_wcs/us_220/wcs` |
 
 Then click `OK`.
 
@@ -73,13 +73,13 @@ Repeat the same procedure for this second new WCS connection:
 | Field | Data |
 | :-- | :-- |
 | Name | `Landfire CONUS Topographic` |
-| URL | `https://landfire.cr.usgs.gov/arcgis/services/Landfire/US_other/MapServer/WCSServer` |
+| URL | `https://edcintl.cr.usgs.gov/geoserver/landfire_wcs/us_topo/wcs` |
 
 At the end close the `Data Source Manager`.
 
 These two LANDFIRE data sources are now permanently added to your QGIS installation.
 
-> For further details or updated links on these and other LANDFIRE WCS servers offering data sources visit the [LANDFIRE data access page](https://landfire.gov/data_access.php).
+> For further details or *updated links* on these and other LANDFIRE WCS servers offering data sources visit the [LANDFIRE data access page](https://landfire.gov/data_access.php).
 
 ## Step 2: Create a new QGIS project
 
@@ -89,7 +89,7 @@ Click on `Project > New` in the main menu and start a new empty project.
 
 ### Add the digital elevation model layer
 
-Look at the `Browser` panel and open the `WCS > Landfire CONUS Topographic` list. Drag-and-drop the `US_DEM2016` data source to the `Layers` panel of your project. A greyscale US map should appear in your project map canvas.
+Look at the `Browser` panel and open the `WCS > Landfire CONUS Topographic` list. Drag-and-drop the `LC20_Elev_220` data source to the `Layers` panel of your project. A greyscale US map should appear in your project map canvas.
 
 ![](p/QGIS-dem-layer.png)
 
@@ -99,7 +99,7 @@ Select the `Source` label in the side panel. Then click on the small ![](p/mActi
 
 ![](p/QGIS-dem-layer-properties-source.png)
 
-The CRS selector opens up. Type `EPSG:5070` in the filter field and select the `NAD83/Conus Albers - EPSG:5070` CRS. Then click `OK`.
+The CRS selector opens up. Type `EPSG:5070` in the filter field and select the `NAD83/Conus Albers - EPSG:5070` CRS, if not already set. Then click `OK`.
 
 > All LANDFIRE data sources for the [Conus](https://en.wikipedia.org/wiki/Contiguous_United_States) region use this `NAD83/Conus Albers - EPSG:5070` CRS, as explained in the [LANDFIRE FAQ](https://landfire.gov/faq.php?faq_id=274&sort_id=1).
 
@@ -119,7 +119,7 @@ If after setting up the CRS the US map has disappeared, zoom in that layer again
 
 ### Add the landuse layer
 
-As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF` list. Drag-and-drop the `US_210F13_21` data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`.
+As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF` list. Drag-and-drop the `LC22_F13_220` data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`, if not already set.
 
 From the same `Layer Properties` window, select `Symbology` on the side panel. Load the `Landfire F13.qml` style by clicking on the `Style > Load Style` menu at the bottom of the window (if this style is not available,  [download it](https://raw.githubusercontent.com/firetools/qgis2fds/master/styles/Landfire%20F13.qml)). If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
 
