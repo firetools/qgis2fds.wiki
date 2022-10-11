@@ -89,11 +89,11 @@ Click on `Project > New` in the main menu and start a new empty project.
 
 ### Add the digital elevation model layer
 
-Look at the `Browser` panel and open the `WCS > Landfire CONUS Topographic` list. Drag-and-drop the `LC20_Elev_220` data source to the `Layers` panel of your project. A greyscale US map should appear in your project map canvas.
+Look at the `Browser` panel and open the `WCS > Landfire CONUS Topographic` list. Drag-and-drop the `LC20_Elev_220` (was: `US_DEM2016`) data source to the `Layers` panel of your project. A greyscale US map should appear in your project map canvas.
 
 ![](p/QGIS-dem-layer.png)
 
-To setup this layer configuration, right-click on the `US_DEM2016` layer name in the `Layers` panel and choose `Properties`. Its `Layer Properties` window opens up.
+To setup this layer configuration, right-click on the `LC20_Elev_220` layer name in the `Layers` panel and choose `Properties`. Its `Layer Properties` window opens up.
 
 Select the `Source` label in the side panel. Then click on the small ![](p/mActionSetProjection.png) button to choose the right CRS for this layer.
 
@@ -119,7 +119,7 @@ If after setting up the CRS the US map has disappeared, zoom in that layer again
 
 ### Add the landuse layer
 
-As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF` list. Drag-and-drop the `LC22_F13_220` data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`, if not already set.
+As already done for the digital elevation model layer, look at the `Browser` panel and open the `WCS > Landfire CONUS LF` list. Drag-and-drop the `LC22_F13_220` (was: `US_200FBFM13`) data source to the `Layers` panel of your project. Then in its `Layer Properties` window, set this layer CRS to `NAD83/Conus Albers - EPSG:5070`, if not already set.
 
 From the same `Layer Properties` window, select `Symbology` on the side panel. Load the `Landfire F13.qml` style by clicking on the `Style > Load Style` menu at the bottom of the window (if this style is not available,  [download it](https://raw.githubusercontent.com/firetools/qgis2fds/master/styles/Landfire%20F13.qml)). If you want to see both the elevation and the landuse layers in your project map canvas, set `Blending mode > Multiply`.
 
