@@ -20,6 +20,21 @@ No new features, now working on the wiki documentation.
 
 ***
 
+## 2023-02-25: [qgis2fds 1.0.1](https://github.com/firetools/qgis2fds/releases/tag/v1.0.1)
+
+A new **fixing** stable release is out.
+
+| Tool | Required version |
+| :--- | ---: |
+| QGIS | [3.24](https://www.qgis.org/) |
+| FDS  | [6.7.9](https://pages.nist.gov/fds-smv/) |
+
+### What's new
+
+This release only fixes the issue #42.
+
+***
+
 ## 2022-07-21: [qgis2fds 1.0](https://github.com/firetools/qgis2fds/releases/tag/v1.0)
 
 A new **major** stable release is out.
