@@ -31,7 +31,7 @@ A new **fixing** stable release is out.
 
 ### What's new
 
-This release only fixes the issue #42.
+This release only fixes the [issue #42](https://github.com/firetools/qgis2fds/issues/42).
 
 ***
 
