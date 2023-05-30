@@ -66,7 +66,7 @@ Type the following data in this panel fields:
 | Name | `Landfire CONUS LF` |
 | URL  | `https://edcintl.cr.usgs.gov/geoserver/landfire_wcs/us_220/wcs` |
 
-Then click `OK`.
+Click on `Connect` and wait for the database to populate. Then click `OK`.
 
 Repeat the same procedure for this second new WCS connection:
 
