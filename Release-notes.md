@@ -11,12 +11,27 @@ This version is *not recommended* for production use, as it is may be unstable.
 
 | Tool | Required version |
 | :--- | ---: |
-| QGIS | [3.24](https://www.qgis.org/) |
+| QGIS | [3.30](https://www.qgis.org/) |
 | FDS  | [dev](https://github.com/firemodels/fds) |
 
 ### What's new
 
 No new features, now working on the wiki documentation.
+
+***
+
+## 2023-06-08: [qgis2fds 1.0.2](https://github.com/firetools/qgis2fds/releases/tag/v1.0.2)
+
+A new **fixing** stable release is out.
+
+| Tool | Required version |
+| :--- | ---: |
+| QGIS | [3.28](https://www.qgis.org/) |
+| FDS  | [6.8.0](https://pages.nist.gov/fds-smv/) |
+
+### What's new
+
+This release only fixes the [issue #48](https://github.com/firetools/qgis2fds/issues/42).
 
 ***
 
