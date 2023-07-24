@@ -4,9 +4,9 @@ This wiki page describes how to import [US NIFC](https://www.nifc.gov/) burn sca
 
 ## Add perimeter from a historic fire to your QGIS layers
 
-* Go to https://data-nifc.opendata.arcgis.com/ 
+* Browse the [US NIFC geographic data repository](https://data-nifc.opendata.arcgis.com/)
 
-* Click on "Historical Wildland Fires"
+* Click on `Historical Wildland Fires`
 
 * Choose a specific set of data. For this tutorial, we will be using "Historic Perimeters Combined 2000-2018 GeoMAC"
 
@@ -18,15 +18,15 @@ Zoom in on the area you are interested in. For this tutorial, we are interested 
 
 where each shaded region represents the extent of a fire that occurred sometime between 2000 and 2018. 
 
-* Once you have found your specific fire perimeter, click the blue link labled "I want to use this" at the bottom left as shown in the picture above.
+* Once you have found your specific fire perimeter, click the blue link labeled `I want to use this` at the bottom left, as shown in the picture above.
 
-* Click on "View API Resources" and copy the "GeoJSON" link.
+* Click on `View API Resources` and copy the `GeoJSON` link.
 
 ![](p/GeoJSONlink.png)
 
-* In your QGIS session, right click on "ArcGIS REST Servers" and click on "New Connection..."
+* In your QGIS session, right click on `ArcGIS REST Servers` and click on `New Connection...`
 
-* Name it "Fire Databse" or something similar and paste the URL copied from the NIFC website with everything past ".../FeatureServer" removed.
+* Name it "Fire Database" or something similar and paste the URL copied from the NIFC website with everything past ".../FeatureServer" removed.
 
 ![](p/remove.png)
 
