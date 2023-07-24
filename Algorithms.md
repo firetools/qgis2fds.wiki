@@ -1,11 +1,11 @@
 > :information_source: Updated to qgis2fds 1.0
 
-This wiki page describes the qgis2fds exporting algorithms.
+This wiki page describes the qgis2fds algorithms in detail.
 
-## Exporting QGIS data to FDS
+## Export QGIS data to FDS
 
 FIXME
 
-## Importing FDS results to QGIS
+## Import FDS results to QGIS
 
 FIXME
