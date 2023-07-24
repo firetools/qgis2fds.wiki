@@ -1,4 +1,4 @@
-> :information_source: Work in progress
+> :information_source: Updated to qgis2fds 1.0
 
 This wiki page explains how to obtain support from the qgis2fds Community.
 
