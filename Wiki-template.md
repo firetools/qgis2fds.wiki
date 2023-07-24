@@ -59,6 +59,10 @@ Here is how you insert your pictures in the wiki page:
 
 Put your picture files in a separate directory in the `p/other` path.
 
+If you want to include screenshots, add red arrows or circles to show specific features:
+
+![](p/QGIS-dem-layer-select-CRS.png)
+
 ## How to include code
 
 Here is how you can insert some code:
