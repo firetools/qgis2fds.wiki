@@ -10,11 +10,11 @@ This wiki page describes how to import [US NIFC](https://www.nifc.gov/) burn sca
 
 * Choose a specific set of data. For this tutorial, we will be using "Historic Perimeters Combined 2000-2018 GeoMAC"
 
-![](p/geoMAClink.png)
+![](p/other/nifc_scars/geoMAClink.png)
 
 Zoom in on the area you are interested in. For this tutorial, we are interested in the Chimney Tops 2 fire that occurred near Gatlinburg, Tennessee, in 2016. You should see something like this:
 
-![](p/refFire.png)
+![](p/other/nifc_scars/refFire.png)
 
 where each shaded region represents the extent of a fire that occurred sometime between 2000 and 2018. 
 
@@ -22,20 +22,20 @@ where each shaded region represents the extent of a fire that occurred sometime 
 
 * Click on `View API Resources` and copy the `GeoJSON` link.
 
-![](p/GeoJSONlink.png)
+![](p/other/nifc_scars/GeoJSONlink.png)
 
 * In your QGIS session, right click on `ArcGIS REST Servers` and click on `New Connection...`
 
 * Name it "Fire Database" or something similar and paste the URL copied from the NIFC website with everything past ".../FeatureServer" removed.
 
-![](p/remove.png)
+![](p/other/nifc_scars/remove.png)
 
 * Now drag the layer (US_HIST_FIRE_PERIMTRS_2000_2018_DD83) under the Fire Database connection created in the previous step into the map layers directly beneath the browser.
 
-![](p/drag.png)
+![](p/other/nifc_scars/drag.png)
 
 * Right-click on the layer entry and select "Properties..." at the bottom. Select "Symbology" on the left. At the top, choose "Catagorized" and just below that, "uniquefireidentifier". Click the green + sign near the bottom and add under "Value" the "uniquefireidentifier" which you obtain from the "Historic Perimeters Combined 2000-2018 GeoMAC" database. These parameters are found by clicking on the fire perimeter of interest. 
 
-![](p/Layer_Properties.png)
+![](p/other/nifc_scars/Layer_Properties.png)
 
-![](p/uniquefireidentifier.png)
+![](p/other/nifc_scars/uniquefireidentifier.png)
