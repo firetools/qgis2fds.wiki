@@ -4,7 +4,7 @@ This wiki page is a template for writing qgis2fds documentation.
 This initial paragraph of your wiki page should contain a quick summary of the page content.
 No title should be provided.
 
-If your new page depends on the qgis2fds version, add the ```> :information_source:``` on top of it.
+If your new page depends on a specific qgis2fds version, add the ```> :information_source:``` on top of it.
 
 ## This is the first paragraph
 
@@ -12,7 +12,7 @@ This is the first paragraph of your text. Start with a _level two_ title (`## Ti
 
 ### This is a sub-paragraph
 
-This is its text.
+This is its text. It has a _level three_ title (`### Title`).
 
 ## UPPER and lowercase
 
@@ -55,9 +55,9 @@ Here is a table:
 
 Here is how you insert your pictures in the wiki page:
 
-![](p/qgis2fds_explained.png)
+![](p/Golden-Gate.jpg)
 
-Put your picture files in a separate directory in the `p/other`` path.
+Put your picture files in a separate directory in the `p/other` path.
 
 ## How to include code
 
