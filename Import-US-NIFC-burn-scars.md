@@ -1,3 +1,7 @@
+This wiki page describes how to import [US NIFC](https://www.nifc.gov/) burn scars to a QGIS layer.
+
+> [NIFC](https://www.nifc.gov/) (National Interagency Fire Center), located in Boise, Idaho, is the US support center for wildland firefighting. Eight different agencies and organizations are part of NIFC. Decisions are made using the interagency cooperation concept because NIFC has no single director or manager.
+
 ## Add perimeter from a historic fire to your QGIS layers
 
 * Go to https://data-nifc.opendata.arcgis.com/ 
