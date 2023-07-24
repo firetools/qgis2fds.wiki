@@ -17,6 +17,11 @@
 * [Scripting](Script)
 * [External resources](Resources)
 
+## Develop
+
+* [Algorithms](Algorithms) :wrench: 
+* [Wiki template](Wiki-template) :wrench: 
+
 ## Other
 
 * [Import US NIFC burn scars](Import-US-NIFC-burn-scars) :wrench: 
