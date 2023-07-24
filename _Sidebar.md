@@ -16,4 +16,7 @@
 * [Use other datasources](Use-other-datasources)
 * [Scripting](Script)
 * [External resources](Resources)
-* [Burn scars](Burn-scars)
+
+## Other
+
+* [Import US NIFC burn scars](Import-US-NIFC-burn-scars) :wrench: 
