@@ -25,4 +25,4 @@
 ## Other
 
 * [Import US NIFC burn scars](Import-US-NIFC-burn-scars) :wrench:
-* [Edit raster layers](Edit-raster-layer)
+* [Edit raster layers](Edit-raster-layers)
