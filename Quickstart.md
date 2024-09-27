@@ -64,7 +64,7 @@ Type the following data in this panel fields:
 | Field | Data |
 | :-- | :-- |
 | Name | `Landfire CONUS LF` |
-| URL  | `https://edcintl.cr.usgs.gov/geoserver/landfire_wcs/us_220/wcs` |
+| URL  | `https://edcintl.cr.usgs.gov/geoserver/landfire_wcs/us_240/wcs` |
 
 Click on `Connect` and wait for the database to populate. Then click `OK`.
 
@@ -80,6 +80,8 @@ At the end close the `Data Source Manager`.
 These two LANDFIRE data sources are now permanently added to your QGIS installation.
 
 > For further details or *updated links* on these and other LANDFIRE WCS servers offering data sources visit the [LANDFIRE data access page](https://landfire.gov/data_access.php).
+
+> Sometimes the Landfire WCS server is down and you cannot access the data sources online. Download the same data for your area of interest on your computer from the [Landfire viewer](https://www.landfire.gov/viewer/). To create the data sources, drag and drop the downloaded `.tif` files on a new QGIS document.
 
 ## Step 2: Create a new QGIS project
 
