@@ -9,7 +9,7 @@ This wiki page describes how to set up your *qgis2fds* installation.
 
 ## Requirements
 
-First, take a look at the [Release notes](Release notes) page to get the *required* software versions for:
+First, take a look at the [Release notes](Release_notes) page to get the *required* software versions for:
  * the [QGIS application](https://www.qgis.org/) hosting the qgis2fds plugin, other versions may not work;
  * the target [NIST FDS](https://pages.nist.gov/fds-smv/) solver, other versions may fail to read the exported cases.
 
