@@ -1,45 +1,48 @@
-> :information_source: Updated to qgis2fds 1.0
+> :information_source: Updated to qgis2fds 2.0.x
 
-This wiki page explains how to obtain support from the qgis2fds Community.
+This page explains where to obtain help and what information to provide when reporting a qgis2fds problem.
 
-## Obtain support
+## Before asking for help
 
-Before asking for support you should:
-* have at least read the pages of this [qgis2fds Wiki](https://github.com/firetools/qgis2fds/wiki)
-documentation, in particular the [Quickstart](quickstart);
-* be somehow a little proficient with QGIS and FDS;
-* search the Discussion Group for relevant keywords: has someone else already asked your question?
+First:
 
-If your problem is still not solved, take time to prepare your question.
-A *simple example file* is worth a thousand words.
-Make sure your software is up to date.
+* read the [Quickstart](Quickstart), [FAQ](FAQ), and [Recover from errors](Recover-from-errors) pages;
+* search [qgis2fds Discussions](https://github.com/firetools/qgis2fds/discussions) and [existing issues](https://github.com/firetools/qgis2fds/issues);
+* reproduce the problem with the current qgis2fds release and a small copy of the case;
+* determine whether the failure occurs while exporting with qgis2fds or later while running FDS.
 
-Only at this point [politely ask a question on the discussion group](https://groups.google.com/g/qgis2fds)
-to the qgis2fds Community of unpaid volunteers.
-Keep in mind that no one has the full time job of providing user support.
+A small reproducible case is usually more useful than a long description. Remove unrelated layers and reduce the terrain extent while preserving the problem.
 
-If you are reporting a bug then you should submit an issue instead of asking on the Discussion Group.
+## Ask a usage question
 
-## Submit an issue
+Use [qgis2fds Discussions](https://github.com/firetools/qgis2fds/discussions) for questions about plugin installation, input preparation, export settings, and normal workflows.
 
-Before submitting an issue you should search the current issues for relevant keywords,
-has someone else *already submitted* your same issue?
+Questions about FDS input syntax, numerical modelling, or solver behavior may be better suited to the [FDS discussion forum](https://github.com/firemodels/fds/discussions). General QGIS questions belong in the [QGIS support channels](https://qgis.org/resources/support/).
 
-If your issue is still not fixed, take time to prepare your submission.
-A *simple demo file* for the issue is worth a thousand words.
-Reproduce the problem with the latest version of qgis2fds
-and a simplified version of your input file.
+The qgis2fds community is maintained by volunteers. Describe the problem clearly and allow time for someone familiar with that part of the workflow to respond.
 
-Only after that preparation, [submit an issue](https://github.com/firetools/qgis2fds/issues).
+## Submit a bug report
 
-Once we have hopefully fixed your report, please verify the fix once we release a new version.
+Use the [qgis2fds issue tracker](https://github.com/firetools/qgis2fds/issues) when the plugin crashes, generates incorrect output, rejects valid input, or behaves differently from its documentation.
 
-## Use of Copyrighted Material
+Before opening an issue, search both open and closed issues. If the problem has not been reported, include:
 
-Do not post copyrighted material to Issues or to the Discussion Forum
-unless you personally own the rights to the material.
-Should a publisher file a DMCA complaint with Google or Github about qgis2fds,
-the project could be banned from these services.
+* a short descriptive title;
+* the exact steps required to reproduce it;
+* what you expected and what happened instead;
+* the complete QGIS and qgis2fds version information;
+* the complete Processing log, starting with `Algorithm 'Export FDS case' starting…` and including all `[qgis2fds]` messages;
+* the generated FDS file and FDS error output when the problem appears during simulation;
+* a minimal QGIS project and the smallest required input layers, surface catalog, wind file, or appended text file.
 
-If we find copyrighted material being posted,
-the offending post will be deleted and the user who made the post could even be banned.
+Do not copy only the final error line. The parameter list and earlier diagnostic messages normally identify the active layer, CRS, grid, download, or output stage.
+
+For a remote-layer failure, also identify the QGIS provider type, service URL, and coverage name. Remove passwords, access tokens, personal paths, and other credentials before posting logs or project files.
+
+After a fix is released, please retest the original case and report whether the issue is resolved.
+
+## Sharing files responsibly
+
+Share only data that you are permitted to redistribute. Do not post copyrighted, confidential, personal, security-sensitive, or licensed third-party material to GitHub Discussions or the issue tracker without authorization.
+
+If the original data cannot be shared, create a synthetic or reduced example that reproduces the same behavior. Clearly state any changes made while reducing the case.

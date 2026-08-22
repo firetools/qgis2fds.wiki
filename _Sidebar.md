@@ -1,28 +1,29 @@
 ## Contents
 
-## Start
+### Start
 
-* [Release notes](Release-notes)
-* [Install and upgrade](Install)
-* [Obtain support](Support)
+* [Home](Home)
+* [Install](Install)
 * [Quickstart](Quickstart) :fire:
+* [Support](Support)
+* [Release notes](Release-notes)
 
-## Learn
+### Use qgis2fds
 
 * [FAQ](FAQ)
 * [Input parameters](Input-parameters)
+* [Export algorithm](Algorithms)
 * [Recover from errors](Recover-from-errors)
-* [Remote to local layers](Save-remote-layers)
-* [Use other datasources](Use-other-datasources)
+* [Save remote layers](Save-remote-layers)
+* [Use other data sources](Use-other-datasources)
 * [Scripting](Script)
 * [External resources](Resources)
 
-## Develop
-
-* [Algorithms](Algorithms)
-* [Wiki template](Wiki-template)
-
-## Other
+### Additional workflows
 
 * [Import US NIFC burn scars](Import-US-NIFC-burn-scars) :wrench:
 * [Edit raster layers](Edit-raster-layers)
+
+### Contribute
+
+* [Wiki template](Wiki-template)

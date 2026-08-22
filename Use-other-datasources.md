@@ -1,75 +1,115 @@
-> :information_source: Updated to qgis2fds 1.0
+> :information_source: Updated to qgis2fds 2.0.x
 
-This wiki page describes how to use other datasources for terrain geometry, by building an FDS case for the [CERN particle physics laboratory](https://home.cern/) in Meyrin, Geneva, Switzerland. 
+This page shows how to use a local elevation dataset from a provider other than LANDFIRE. The example builds a terrain-only FDS case for the [CERN particle physics laboratory](https://home.cern/) in Meyrin, Geneva, Switzerland, using elevation data from the [Geneva geographic information system (SITG)](https://sitg.ge.ch/).
 
-You can download a working `cern_meyrin.gqs` example file created following the steps of this example from [here](https://github.com/firetools/qgis2fds/tree/master/verification/cern_meyrin).
+A maintained [CERN Meyrin reference case](https://github.com/firetools/qgis2fds/tree/ng/assets/cases/cern_meyrin) is available in the qgis2fds repository. The steps below explain how to create a similar case yourself.
 
-This example does not have a landuse layer, only the terrain geometry is exported.
-The boundary conditions can be added later to the terrain faces with [BFDS](http://www.firetools.org/bfds), the free and open source user interface for FDS.
+This example has no landuse catalog, fuel layer, or ignition layer. qgis2fds therefore assigns its built-in `INERT` surface to the terrain. It demonstrates terrain acquisition and export, not a complete wildfire simulation.
 
-## Step 1: Select and download terrain data from public sources
+> The screenshots are retained from the original SITG and QGIS workflow. Current websites and QGIS may use different colors, labels, or dialog layouts; follow the current labels and values in the text when they differ.
 
-> Citing [Wikipedia](https://en.wikipedia.org/wiki/Digital_elevation_model), though there is no universal usage of the terms digital elevation model (DEM), digital terrain model (DTM) and digital surface model (DSM) in scientific literature, in most cases the term digital surface model represents the earth's surface and includes all objects on it. In contrast to a DSM, the digital terrain model (DTM) represents the bare ground surface without any objects like plants and buildings. DEM is often used as a generic term for DSMs and DTMs, only representing height information without any further definition about the surface.
+## Understand the elevation product
 
-![](p/CERN-DTM_DSM.png)
+The terms digital elevation model (DEM), digital terrain model (DTM), and digital surface model (DSM) are not always used consistently:
 
-As the large majority of the European local authorities, the [SITG](https://ge.ch/sitg/) offers geographic open data of its reference area.
+* a DTM normally represents bare ground;
+* a DSM normally represents the upper surface, including buildings and vegetation;
+* DEM is often used as a general term for either type of elevation raster.
 
-> The SITG is the center of competence of the *Direction de l’information du territoire* (DIT) du *Département du territoire* (DT) of Geneva in Switzerland. The provided data is freely available for download from its [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel) for any kind of use.
+![Difference between a DTM and a DSM](p/use-other-datasources/CERN-DTM_DSM.png)
 
-Open the SITG [portal website](https://www.etat.ge.ch/geoportail/pro/?method=showextractpanel). Select the ASCII/GRID extraction format to select the DEM data. Both the digital terrain model (DTM) and the digital surface model (DSM) are available.
-In our example, we are going to download the DSM as we are interested in direct modelling buildings and trees without any further step. So first select the format *Format Raster| ASCII-GRID | MNT/MNS* and then check the  *MNS - MODELE NUMERIQUE DE SURFACE 2017* in the data extraction dialog (*Extracteur de données*).
+This example uses a DSM so that roof and canopy elevations affect the exported surface. It does not create separate building solids, resolve building walls, or define vegetation fuels. Use a DTM when the intended FDS terrain should follow bare ground.
 
-![](p/CERN-SITG-dialog.png)
+## Step 1: Download numeric elevation data
 
-In the *Périmétre* panel choose the terrain extent you want to download by dragging on the underlying map canvas.
+Open the [SITG catalog](https://sitg.ge.ch/) and search for a numeric surface model covering Meyrin. The original example used the [2017 MNS at 0.5 m resolution](https://sitg.ge.ch/donnees/mna-surface-2017-02); a newer MNS can also be used if its license and metadata suit the case.
 
-![](p/CERN-DSM-extent.png)
+Use the catalog's download or extraction tools to request only the required area around CERN. Choose a numeric raster format supported by QGIS, preferably GeoTIFF. ASCII Grid is also suitable.
 
-In the following panel (*Validation*) insert the name and launch the data extraction. Wait some time until the *statut* changes from *En cours* to *Terminé*. The data is now available and can be downloaded to your local storage. Unzip the downloaded file in a convenient location. Inside the extracted folder, the `MN_Surface_2017_GRID.asc` file contains the requested DSM data.
+The following screenshots show the original extraction sequence: select the raster product, draw the requested perimeter, submit the extraction, wait for completion, and download the resulting archive.
 
-![](p/CERN-download-DSM.png)
+![Selecting the SITG DSM product](p/use-other-datasources/CERN-SITG-dialog.png)
 
-## Step 2: Create a new QGIS project
+![Selecting the DSM download extent](p/use-other-datasources/CERN-DSM-extent.png)
 
-Click on `Project > New` in QGIS main menu and start a new empty project.
+![Downloading the completed DSM extraction](p/use-other-datasources/CERN-download-DSM.png)
 
-## Step 3: Populate the new QGIS project with data layers
+Extract the downloaded archive to a writable case directory. Identify the numeric elevation file, such as a `.tif` GeoTIFF or `.asc` ASCII Grid, and retain the supplied metadata.
 
-### Add the digital elevation model layer
+Do not use a hillshade, aerial image, rendered map, or screenshot as the DEM. qgis2fds needs the numeric elevation values.
 
-Drag-and-drop the `MN_Surface_2017_GRID.asc` file from the file browser window to the `Layers` panel of your new QGIS project. A greyscale map of your terrain should appear in your project map canvas.
+## Step 2: Create and save the QGIS project
 
-![](p/CERN-QGIS-greyscale-map.png)
+Start an empty QGIS project and save it as `cern_meyrin.qgz` in the case directory. Saving the project allows qgis2fds to resolve relative paths such as `./FDS`.
 
-The question mark symbol by the layer name means that the layer coordinate reference system (CRS) is not set. By searching on the SITG website, you discover a [webpage](https://ge.ch/sitg/donnees/systeme-de-reference) that describes the CRS that should be used for data visualization: `CH1903+_LV95 - EPSG:2056`. As done while working on the [Quickstart](Quickstart) example, right-click on the layer name in the `Layers` panel and choose `Properties`. Its `Layer Properties` window opens up.Select the `Source` label in the side panel. Then click on the small ![](p/quickstart/mActionSetProjection.png) button to set the `CH1903+_LV95 - EPSG:2056` CRS for this layer.
+## Step 3: Add and check the DEM
 
-![](p/CERN-set-CRS.png)
+Drag the downloaded elevation raster into the QGIS `Layers` panel. QGIS should display a grayscale raster.
 
-When back in the `Layer Properties` window, select the `Symbology` label in the side panel. Choose `Render type > Hillshade` to improve the digital elevation model layer appearance. If after setting up the CRS the map has disappeared, zoom in that layer again by using `View > Zoom to Layer` in the main menu.
+![The DSM loaded as a grayscale QGIS raster](p/use-other-datasources/CERN-QGIS-greyscale-map.png)
 
-### Add the OpenStreetMap basemap layer
+Open `Layer Properties > Information` and verify:
 
-Add the `OpenStreetMap` data source to the `Layers` panel of your project, as already done in the [Quickstart](Quickstart) example.
+* the layer is a numeric raster with at least one band;
+* band 1 contains elevations in metres;
+* the pixel size agrees with the product metadata;
+* the extent covers the area to export;
+* the CRS is valid.
 
-## Step 3: Set your project CRS
+SITG normally uses `CH1903+ / LV95 (EPSG:2056)` for these data, as described on its [reference-system page](https://sitg.ge.ch/ressources/systeme-reference). If the downloaded file has no CRS, assign `EPSG:2056` only after confirming that value in the product metadata. Assigning a CRS labels existing coordinates; it does not reproject them.
 
-Set your project CRS, as already done in the [Quickstart](Quickstart) example. 
+Use the CRS selector in `Layer Properties > Source` if the CRS is genuinely missing.
 
-![](p/CERN-map-beautified.png)
+![Assigning the verified CRS to the elevation layer](p/use-other-datasources/CERN-set-CRS.png)
 
-## Step 4: Export the terrain to an FDS case
+For easier inspection, set `Layer Properties > Symbology > Render type` to `Hillshade`. This changes only the map appearance; qgis2fds still samples the numeric elevation values from band 1.
 
-Look at the `Processing Toolbox` panel and double click on the `Export to NIST FDS > Export terrain` tool.
-Then fill in the required informations in the qgis2fds main panel. Find guidance on each parameter in the [Quickstart](Quickstart) example.
+You may add OpenStreetMap or another licensed basemap for orientation. Set the project CRS to `CH1903+ / LV95 (EPSG:2056)` if you want project coordinates to match the source data.
 
-The DTM has a very dense 0.5 m resolution resulting in 18 · 10^6 faces, and qgis2fds takes some minutes to complete the export process on my laptop.
+![The CERN DSM and reference map in QGIS](p/use-other-datasources/CERN-map-beautified.png)
 
-## Step 5: Run FDS
+## Step 4: Create the terrain extent layer
 
-Running the FDS solver on the unmodified created case, the Smokeview setup is performed.
-Then open the case in Smokeview, and enjoy it.
+Create a polygon GeoPackage layer named `Extent` in the case directory, with a valid CRS. Draw a simple polygon around the CERN area to export and save the edits.
 
-Unfortunately you will not discover any new *elusive subatomic particle* by running FDS on the amazing geometry of the CERN laboratories you just created, but you might contribute with a small grain of sand to it.
+qgis2fds uses the complete bounding box of this layer as the requested terrain extent. The polygon shape itself is not exported. See [Terrain extent layer](Input-parameters#terrain-extent-layer--extent_layer) for the exact behavior.
 
-![](p/CERN-smokeview.png)
+## Step 5: Export the FDS terrain
+
+Open `Processing > Toolbox`, expand `NIST FDS`, and double-click `Export FDS case`. A practical starting configuration is:
+
+| Parameter | Example value |
+| :-- | :-- |
+| `FDS case identifier (CHID)` | `cern_meyrin` |
+| `FDS case folder` | `./FDS` |
+| `Terrain extent layer` | `Extent` |
+| `Terrain resolution (m)` | `1.0` |
+| `DEM layer` | the downloaded DSM |
+| `Landuse layer` | empty |
+| `Fire layer` | empty |
+| `Texture resolution (m)` | `1.0` |
+| `Maximum number of FDS meshes` | `4` |
+| `FDS mesh cell size (m)` | `0.5` |
+| `FDS TIME T_BEGIN (s)` | `0` |
+| `FDS TIME T_END (s)` | `1` |
+| `Export terrain as FDS OBST namelists` | unchecked |
+
+The unchecked OBST option generates the preferred GEOM terrain and its `cern_meyrin_terrain.bingeom` companion file.
+
+The source raster may be much finer than the selected `Terrain resolution (m)`. qgis2fds samples it onto the requested square terrain grid, so you do not need to export every source pixel. Start with a coarser value, inspect the reported grid dimensions and output, and reduce it only when the additional detail is justified. Computational cost is controlled separately by `FDS mesh cell size (m)`.
+
+Review the Processing log before continuing. It reports the selected CRS, aligned grid, sampled elevation range, FDS mesh layout, assumptions, and generated files. See [Input parameters](Input-parameters) for every option.
+
+## Step 6: Run and inspect the case
+
+Run FDS from the generated `FDS` directory:
+
+```bash
+fds cern_meyrin.fds
+```
+
+A successful one-second run confirms that FDS can initialize the generated terrain and mesh. Open the case in Smokeview to inspect the geometry.
+
+![The exported CERN terrain in Smokeview](p/use-other-datasources/CERN-smokeview.png)
+
+No spreading fire is expected because this terrain-only example does not define fuels or ignition. Add an appropriate land-use raster, surface catalog, and fire layer before treating the result as a wildfire case.

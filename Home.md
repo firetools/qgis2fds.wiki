@@ -1,13 +1,17 @@
-![](p/web/logo.png)
+> :information_source: Updated to qgis2fds 2.0.x
 
-This is the wiki home page of *qgis2fds*, the open source plugin to export terrains
-and landuse from the [QGIS](http://www.qgis.org) geographic information system
-to the [NIST Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/) solver
-for wildfire simulation and atmospheric dispersion of fire pollutants.
+![qgis2fds](p/web/logo.png)
 
-See also the released official plugin on [QGIS plugin repository](https://plugins.qgis.org/plugins/qgis2fds/).
+qgis2fds is an open-source [QGIS](https://qgis.org/) Processing plugin that exports georeferenced terrain and wildfire inputs to a working [NIST Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/) case for wildfire simulation and atmospheric dispersion of fire pollutants.
 
-| [Ask a question on the <br>discussion grup](https://groups.google.com/g/qgis2fds) | [Submit an <br>issue](https://github.com/firetools/qgis2fds/issues) |
+The plugin builds an aligned metric terrain grid from a DEM and an extent layer. It can also classify land use and ignition polygons, apply a global wind schedule, append user-supplied FDS text, and export terrain as the preferred binary GEOM representation or as explicit OBST namelists.
+
+| [Install qgis2fds](Install) | [Create your first case](Quickstart) | [Read the export algorithm](Algorithms) |
+| :---: | :---: | :---: |
+
+Plugin releases and package downloads are listed in the [official QGIS plugin repository](https://plugins.qgis.org/plugins/qgis2fds/). The source code is maintained in the [qgis2fds GitHub repository](https://github.com/firetools/qgis2fds).
+
+| [Ask a question in <br>GitHub Discussions](https://github.com/firetools/qgis2fds/discussions) | [Submit an <br>issue](https://github.com/firetools/qgis2fds/issues) |
 | :---: | :---: |
 
 ***
@@ -16,4 +20,3 @@ The development of *qgis2fds* has been funded by a grant
 from the Italian Ministry of Foreign Affairs and International Cooperation.
 
 ![MAECI](p/web/logo-maeci.jpeg)
-

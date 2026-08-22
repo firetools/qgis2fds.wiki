@@ -1,4 +1,4 @@
-> :information_source: Updated to qgis2fds 1.0 _or whatever_
+> :information_source: Updated to qgis2fds 2.0.x _or whatever_
 
 This wiki page is a template for writing qgis2fds documentation.
 This initial paragraph of your wiki page should contain a quick summary of the page content.
