@@ -19,8 +19,8 @@
 
 ## Develop
 
-* [Algorithms](Algorithms) :wrench: 
-* [Wiki template](Wiki-template) :wrench: 
+* [Algorithms](Algorithms)
+* [Wiki template](Wiki-template)
 
 ## Other
 

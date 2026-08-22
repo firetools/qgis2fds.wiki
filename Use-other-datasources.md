@@ -5,7 +5,7 @@ This wiki page describes how to use other datasources for terrain geometry, by b
 You can download a working `cern_meyrin.gqs` example file created following the steps of this example from [here](https://github.com/firetools/qgis2fds/tree/master/verification/cern_meyrin).
 
 This example does not have a landuse layer, only the terrain geometry is exported.
-The boundary conditions can be added later to the terrain faces with [BlenderFDS](http://www.blenderfds.org), the free and open source user interface for FDS.
+The boundary conditions can be added later to the terrain faces with [BFDS](http://www.firetools.org/bfds), the free and open source user interface for FDS.
 
 ## Step 1: Select and download terrain data from public sources
 
@@ -42,7 +42,7 @@ Drag-and-drop the `MN_Surface_2017_GRID.asc` file from the file browser window t
 
 ![](p/CERN-QGIS-greyscale-map.png)
 
-The question mark symbol by the layer name means that the layer coordinate reference system (CRS) is not set. By searching on the SITG website, you discover a [webpage](https://ge.ch/sitg/donnees/systeme-de-reference) that describes the CRS that should be used for data visualization: `CH1903+_LV95 - EPSG:2056`. As done while working on the [Quickstart](Quickstart) example, right-click on the layer name in the `Layers` panel and choose `Properties`. Its `Layer Properties` window opens up.Select the `Source` label in the side panel. Then click on the small ![](p/mActionSetProjection.png) button to set the `CH1903+_LV95 - EPSG:2056` CRS for this layer.
+The question mark symbol by the layer name means that the layer coordinate reference system (CRS) is not set. By searching on the SITG website, you discover a [webpage](https://ge.ch/sitg/donnees/systeme-de-reference) that describes the CRS that should be used for data visualization: `CH1903+_LV95 - EPSG:2056`. As done while working on the [Quickstart](Quickstart) example, right-click on the layer name in the `Layers` panel and choose `Properties`. Its `Layer Properties` window opens up.Select the `Source` label in the side panel. Then click on the small ![](p/quickstart/mActionSetProjection.png) button to set the `CH1903+_LV95 - EPSG:2056` CRS for this layer.
 
 ![](p/CERN-set-CRS.png)
 
@@ -73,4 +73,3 @@ Then open the case in Smokeview, and enjoy it.
 Unfortunately you will not discover any new *elusive subatomic particle* by running FDS on the amazing geometry of the CERN laboratories you just created, but you might contribute with a small grain of sand to it.
 
 ![](p/CERN-smokeview.png)
-

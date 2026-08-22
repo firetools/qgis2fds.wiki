@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" role="img" aria-labelledby="title desc">
+  <title id="title">Spatial grid and FDS mesh construction</title>
+  <desc id="desc">The transformed extent is enclosed by a regular UTM terrain grid, which is enclosed by equally sized padded FDS meshes; the vertical domain extends below and above terrain.</desc>
+  <defs>
+    <pattern id="meshGrid" x="74" y="102" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.75"/>
+    </pattern>
+    <pattern id="terrainGrid" x="98" y="144" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M 42 0 L 0 0 0 42" fill="none" stroke="#16a34a" stroke-width="1.3" opacity="0.7"/>
+    </pattern>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="700" fill="#f8fafc"/>
+  <g font-family="sans-serif">
+    <text x="40" y="84" font-size="20" font-weight="700" fill="#334155" style="white-space: pre;">Plan view in the selected local UTM CRS</text>
+    <rect x="74" y="102" width="720" height="504" fill="#eff6ff" stroke="#2563eb" stroke-width="4"/>
+    <rect x="74" y="102" width="720" height="504" fill="url(#meshGrid)"/>
+    <line x1="434" y1="102" x2="434" y2="606" stroke="#2563eb" stroke-width="4"/>
+    <line x1="74" y1="354" x2="794" y2="354" stroke="#2563eb" stroke-width="4"/>
+    <rect x="98" y="144" width="672" height="420" fill="#ecfdf5"/>
+    <text x="86" y="132" font-size="16" font-weight="700" fill="#1d4ed8" style="white-space: pre;">Equal-size FDS meshes (cell_size)</text>
+    <rect x="98" y="144" width="672" height="420" fill="url(#terrainGrid)" stroke="#16a34a" stroke-width="3"/>
+    <text x="108" y="165" font-size="16" font-weight="700" fill="#15803d" style="white-space: pre;">Aligned terrain grid (pixel_size)</text>
+    <rect x="131" y="179" width="606" height="350" fill="#fb923c" fill-opacity="0.13" stroke="#ea580c" stroke-width="3" stroke-dasharray="12 9"/>
+    <text x="151" y="210" font-size="16" font-weight="700" fill="#c2410c" style="white-space: pre;">Transformed bounding box of extent_layer</text>
+    <g stroke="#0f172a" stroke-width="3">
+      <line x1="449" y1="387" x2="477" y2="387"/>
+      <line x1="463" y1="373" x2="463" y2="401"/>
+      <circle cx="463" cy="387" r="7" fill="#fff"/>
+    </g>
+    <text x="480" y="413" font-size="16" font-weight="700" fill="#0f172a" style="white-space: pre;">selected FDS origin</text>
+    <text x="480" y="434" font-size="14" fill="#475569" style="white-space: pre;">local X=0, Y=0</text>
+    <line x1="463" y1="360" x2="463" y2="278" stroke="#2563eb" stroke-width="4" marker-end="url(#arrowBlue)"/>
+    <line x1="463" y1="360" x2="492" y2="282" stroke="#dc2626" stroke-width="4" marker-end="url(#arrowRed)"/>
+    <path d="M 463 320 A 40 40 0 0 1 477 323" fill="none" stroke="#7c3aed" stroke-width="3"/>
+    <text x="405" y="265" font-size="14" font-weight="700" fill="#1d4ed8" style="white-space: pre;">grid north (+Y)</text>
+    <text x="503" y="276" font-size="14" font-weight="700" fill="#b91c1c" style="white-space: pre;">true north</text>
+    <text x="491" y="328" font-size="14" font-weight="700" fill="#6d28d9" style="white-space: pre;">NORTH_BEARING</text>
+    <text x="870" y="84" font-size="20" font-weight="700" fill="#334155" style="white-space: pre;">Vertical section</text>
+    <rect x="884" y="104" width="462" height="500" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="4"/>
+    <path d="M 886 454 L 936 424 L 983 443 L 1034 369 L 1080 390 L 1130 294 L 1178 334 L 1228 257 L 1277 303 L 1323 281 L 1344 292 L 1344 602 L 886 602 Z" fill="#86efac" stroke="#15803d" stroke-width="3"/>
+    <line x1="884" y1="542" x2="1346" y2="542" stroke="#0f766e" stroke-width="3" stroke-dasharray="9 7"/>
+    <line x1="884" y1="209" x2="1346" y2="209" stroke="#ca8a04" stroke-width="3" stroke-dasharray="9 7"/>
+    <text x="900" y="198" font-size="15" font-weight="700" fill="#a16207" style="white-space: pre;">max(10 cells, 10%) above maximum height</text>
+    <text x="900" y="529" font-size="15" font-weight="700" fill="#0f766e" style="white-space: pre;">one cell below minimum height</text>
+    <text x="1080.67" y="415.642" text-anchor="middle" font-size="17" font-weight="700" fill="#166534" style="white-space: pre; font-size: 17px;">DEM terrain</text>
+  </g>
+</svg>

@@ -17,7 +17,7 @@ As the user CRS (used for the original terrain DEM) and the new UTM CRS (used fo
 
 The following picture shows the way these goals are reached.
 
-![](p/qgis2fds_explained.png)
+![](p/quickstart/qgis2fds_explained.png)
 
 ## How does *qgis2fds* choose the best number of FDS MESHes?
 

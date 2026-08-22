@@ -55,13 +55,13 @@ Here is a table:
 
 Here is how you insert your pictures in the wiki page:
 
-![](p/Golden-Gate.jpg)
+![](p/quickstart/Golden-Gate.jpg)
 
 Put your picture files in a separate directory in the `p/other` path.
 
 If you want to include screenshots, add red arrows or circles to show specific features:
 
-![](p/QGIS-dem-layer-select-CRS.png)
+![](p/quickstart/QGIS-dem-layer-select-CRS.png)
 
 ## How to include code
 
