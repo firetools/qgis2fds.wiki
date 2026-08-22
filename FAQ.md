@@ -15,10 +15,6 @@ The first two goals are obtained by transforming the user CRS to to the locally 
 
 As the user CRS (used for the original terrain DEM) and the new UTM CRS (used for the exported domain) are likely different, the exported FDS terrain (GEOM) may be larger and rotated compared to the FDS domain (MESH).
 
-The following picture shows the way these goals are reached.
-
-![](p/quickstart/qgis2fds_explained.png)
-
 ## How does *qgis2fds* choose the best number of FDS MESHes?
 
 The user sets `nmesh`, the maximum number of FDS MESHes, depending on the hardware that is going to run the simulation in parallel.

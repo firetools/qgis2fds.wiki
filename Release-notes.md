@@ -11,12 +11,12 @@ This version is *not recommended* for production use, as it is may be unstable.
 
 | Tool | Required version |
 | :--- | ---: |
-| QGIS | [3.30](https://www.qgis.org/) |
+| QGIS | [4.20](https://www.qgis.org/) |
 | FDS  | [dev](https://github.com/firemodels/fds) |
 
 ### What's new
 
-No new features, now working on the wiki documentation.
+No new features.
 
 ***
 

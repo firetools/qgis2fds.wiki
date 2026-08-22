@@ -39,9 +39,9 @@ For this reason, you will link two LANDFIRE data sources to QGIS:
 
 > A QGIS project is composed of geographic data layers. Every layer has a coordinate reference system (CRS), and the project has its own CRS. A CRS defines how coordinates correspond to positions on Earth. QGIS transforms layers into the project CRS while drawing them, so layers stored in different CRSs can appear in the correct position together.
 
-Following this quickstart, you will add elevation, land use, a terrain extent, and a fire polygon to one new qgis project. qgis2fds will then transform the chosen extent to a suitable local metric CRS, align a square terrain grid to it, sample the rasters, build FDS meshes, and write the FDS case for you.
+Following this quickstart, you will add elevation, land use, a terrain extent, and a fire polygon to one new QGIS project. qgis2fds will then transform the chosen extent to a suitable local metric CRS, align a square terrain grid to it, sample the rasters, build FDS meshes, and write the FDS case for you.
 
-To facilitate the navigation on the map canvas, we can also add an [OpenStreetMap](https://www.openstreetmap.org/) basemap layer on top.
+To facilitate navigation on the map canvas, you can also add an [OpenStreetMap](https://www.openstreetmap.org/) basemap below the terrain layers.
 
 At this point, all is ready for exporting a selected parcel of terrain to an FDS case.
 
@@ -71,13 +71,13 @@ Click `OK`, then create the fuel-model connection:
 | Name | `LANDFIRE CONUS Data` |
 | URL | `https://edcintl.cr.usgs.gov/geoserver/landfire_wcs/conus_2025/wcs` |
 
-These are WCS services, that supply the numeric raster values that qgis2fds needs for elevation and fuel classification.
+These WCS services supply the numeric raster values that qgis2fds needs for elevation and fuel classification.
 
 The two connections remain available in the QGIS `Browser` panel for future projects.
 
-> For further details or updated links on these and other LANDFIRE WCS servers offering data sources visit the [LANDFIRE website](https://landfire.gov/) data access page.
+> For further details or updated links to LANDFIRE data services, visit the [LANDFIRE website](https://landfire.gov/) and open its data-access section.
 
-> Sometimes the Landfire WCS server is down and you cannot access the data sources online. Download the same data for your area of interest on your computer from the [Landfire viewer](https://www.landfire.gov/viewer/). To create the data sources, drag and drop the downloaded .tif files on a new QGIS document.
+> Sometimes a LANDFIRE WCS server is temporarily unavailable. You can download equivalent data for your area from the [LANDFIRE viewer](https://www.landfire.gov/viewer/) and drag the downloaded `.tif` files into the QGIS project.
 
 ## Step 2: Create a new QGIS project
 
@@ -164,13 +164,13 @@ Choose `Layer > Create Layer > New GeoPackage Layer` and create the following la
 
 No custom fields are required.
 
-After clicking `OK` the new `Extent` layer should appear in your `Layers` panel. Select and drag the new extent layer on top of the other layers, so that it stays visible.
+After clicking `OK`, the new `Extent` layer should appear in your `Layers` panel. Select and drag the new extent layer above the other layers so that it stays visible.
 
 ![A new polygon layer in the Layers panel](p/quickstart/QGIS-add-poly.png)
 
 Select the `Extent` layer, and click `Toggle Editing` ![Toggle Editing button](p/quickstart/QGIS-toggle-editing-button.png). The digitizing tools become active, including the vertex tool ![Vertex tool](p/quickstart/QGIS-vertex-tool-button.png) and the add-polygon tool ![Add Polygon Feature button](p/quickstart/QGIS-capture-polygon-button.png). If these buttons are hidden, enable `View > Toolbars > Digitizing`.
 
-Click `Add Polygon Feature` ![Add Polygon Feature](p/quickstart/QGIS-capture-polygon-button.png). Draw one small, simple polygon: left-click each vertex and right-click to finish. Accept the automatically created identifier, save the edit, and stop editing.
+Click `Add Polygon Feature` ![Add Polygon Feature](p/quickstart/QGIS-capture-polygon-button.png). Draw one simple polygon: left-click each vertex and right-click to finish. Accept the automatically created identifier, save the edit, and stop editing.
 
 Give the layer a color you like, and a transparent fill so the map remains visible.
 
@@ -187,7 +187,7 @@ Choose `Layer > Create Layer > New GeoPackage Layer` again. Create:
 
 No custom fire fields are required.
 
-After clicking `OK`, the new `Fire` layer appears in the `Layers` panel. Select and drag the new extent layer on top of the other layers, so that it stays visible.
+After clicking `OK`, the new `Fire` layer appears in the `Layers` panel. Select and drag the new fire layer above the other layers so that it stays visible.
 
 ![A new polygon layer in the Layers panel](p/quickstart/QGIS-add-poly.png)
 
@@ -295,7 +295,7 @@ Enter these values:
 | `landuse_type_filepath` | `./Landfire F13 landuse type.csv` | Surface catalog created in Step 4 |
 | `fire_layer` | `Fire` | Simple fire polygon created in Step 3 |
 | `tex_pixel_size` | `2` | Optional map-texture pixel size in metres |
-| `nmesh` | `4` | Number of horizontal FDS meshes |
+| `nmesh` | `4` | Maximum number of horizontal FDS meshes |
 | `cell_size` | `10` | FDS mesh-cell size in metres |
 | `t_begin` | `0` | Simulation start time in seconds |
 | `t_end` | `30` | Simulation end time in seconds |
@@ -309,7 +309,7 @@ In this example the origin is on Slacker Hill. It defines the horizontal origin 
 
 `pixel_size` controls terrain sampling. `cell_size` separately controls the FDS mesh resolution. qgis2fds aligns the terrain grid so every terrain pixel is square and no partial pixels occur at its borders. The transformed extent itself is not rounded; the aligned grid covers it and may extend beyond it.
 
-GEOM is recommended for new cases. The alternative OBST export creates explicit terrain cells, including the edge cells needed to cover padded mesh boundaries.
+GEOM is recommended for new cases. qgis2fds writes it with `IS_TERRAIN=T` and `EXTEND_TERRAIN=T`. The alternative OBST export creates explicit terrain cells, including the edge cells needed to cover padded mesh boundaries.
 
 For a field-by-field reference, see [Input parameters](Input-parameters). For implementation details and diagrams, see [Algorithms](Algorithms).
 
@@ -326,13 +326,13 @@ The exporter performs six stages:
 3. prepares and samples the DEM and land-use rasters;
 4. classifies the fire polygon on the land-use grid;
 5. creates the FDS meshes, assumptions report, and optional texture;
-6. writes the FDS text file and binary terrain geometry.
+6. writes the FDS file and the BINGEOM terrain companion; an OBST export instead writes the terrain directly into the FDS file.
 
 Messages beginning with `[qgis2fds]` report the selected layers, CRSs, grid and mesh sizes, sampled ranges, fire-cell count, output paths, and output sizes. If a run fails, copy the complete Processing log when asking for support.
 
 ### What happens to the remote WCS layers
 
-The selected DEM and land-use layers are remote. Qgis `gdalwarp` cannot use every remote layer directly, so qgis2fds transparently downloads numeric, extent-limited local copies before sampling them.
+The selected DEM and land-use layers are remote. The GDAL warp operation cannot use every QGIS remote-layer source directly, so qgis2fds transparently downloads numeric, extent-limited local copies before sampling them.
 
 For each selected remote raster, qgis2fds:
 
@@ -364,7 +364,7 @@ golden_gate/FDS/golden_gate_tex.png
 
 The `.fds` file begins with comments describing the QGIS project, export date, geographic origin, OpenStreetMap location, terrain and mesh sizes, fire representation, and other assumptions. The same information is printed in the Processing feedback.
 
-The case also contains the fuel and fire surfaces, wind ramps, and wildfire diagnostic outputs. The BINGEOM file stores the GEOM terrain efficiently. The PNG is created when a valid map texture can be rendered from the visible project layers.
+The case also contains the calculated `NORTH_BEARING`, fixed `LEVEL_SET_MODE=1`, fuel and fire surfaces, wind ramps, and wildfire diagnostic outputs. The BINGEOM file stores the GEOM terrain efficiently. The PNG is created when a valid map texture can be rendered from the visible project layers.
 
 You can inspect and customize the generated input in a text editor or a compatible FDS editor. The following image shows the terrain in the [BFDS interface](https://www.firetools.org/bfds/).
 
