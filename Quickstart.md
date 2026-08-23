@@ -204,8 +204,6 @@ No custom fire fields are required.
 
 After clicking `OK`, the new `Fire` layer appears in the `Layers` panel. Select and drag the new fire layer above the other layers so that it stays visible.
 
-![A new polygon layer in the Layers panel](p/quickstart/QGIS-add-poly.png)
-
 Add and save another polygon feature, as you did for the extent layer.
 
 By default, qgis2fds assigns the fire polygon interior to the `Burned` surface and a one-terrain-cell perimeter to the `Ignition` surface:
