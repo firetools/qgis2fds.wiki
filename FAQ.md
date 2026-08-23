@@ -7,7 +7,7 @@ This page answers common questions about qgis2fds 2.0.x. See [Quickstart](Quicks
 The `NIST FDS > Export FDS case` Processing algorithm combines:
 
 - a required terrain extent and digital elevation model (DEM);
-- an optional land-use raster and its FDS surface catalog;
+- an optional landuse raster and its FDS surface catalog;
 - optional fire polygons;
 - an optional time-dependent wind schedule;
 - an optional file containing additional FDS text.
@@ -36,7 +36,7 @@ Save the project before exporting if you use relative paths or remote layers.
 
 qgis2fds stores its parameter values in the project and marks the project as modified, but it never saves the whole QGIS project automatically.
 
-## What happens when I select a remote DEM or land-use layer?
+## What happens when I select a remote DEM or landuse layer?
 
 qgis2fds first creates a numeric, extent-limited local copy and then samples that copy. For WMS, WCS, and other rendered remote sources, it obtains the numeric data through the corresponding WCS coverage when available. Other remote numeric providers are read through their raw raster provider.
 
@@ -79,7 +79,7 @@ See the [spatial grid and mesh diagram](Algorithms#stage-2-build-the-metric-terr
 
 | Parameter | Controls | Main effect of a smaller value |
 | :-- | :-- | :-- |
-| `pixel_size` | DEM and land-use sampling, fire-cell classification, and terrain geometry | More terrain cells and a larger BINGEOM or OBST representation |
+| `pixel_size` | DEM and landuse sampling, fire-cell classification, and terrain geometry | More terrain cells and a larger BINGEOM or OBST representation |
 | `cell_size` | FDS `MESH` cell dimensions and `IJK` | More FDS cells and greater simulation cost |
 | `tex_pixel_size` | Smokeview terrain-texture pixels | A larger PNG and more map-rendering work |
 
@@ -113,11 +113,11 @@ Choose OBST only when you specifically need explicit obstruction namelists. OBST
 
 An OBST export does not write a new BINGEOM file. A BINGEOM left by an earlier GEOM run may still remain in the output directory, but the new OBST input does not reference it.
 
-## Is a land-use layer required?
+## Is a landuse layer required?
 
-No. A DEM-only export is valid. Without a land-use raster and catalog, qgis2fds assigns the built-in `INERT` surface to terrain code `0`.
+No. A DEM-only export is valid. Without a landuse raster and catalog, qgis2fds assigns the built-in `INERT` surface to terrain code `0`.
 
-If a land-use layer is selected, `landuse_type_filepath` is required. The CSV maps integer raster codes to complete FDS `SURF` namelists. Codes and `SURF ID` values must be unique.
+If a landuse layer is selected, `landuse_type_filepath` is required. The CSV maps integer raster codes to complete FDS `SURF` namelists. Codes and `SURF ID` values must be unique.
 
 An unknown sampled code produces a warning and uses code `0` when it exists, or otherwise the first catalog surface.
 

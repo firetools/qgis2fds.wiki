@@ -14,7 +14,7 @@ It identifies the active export stage, exception type, and original error messag
 
 1. loading the surface, wind, and optional text files;
 2. preparing the metric terrain grid;
-3. sampling the DEM and land-use rasters;
+3. sampling the DEM and landuse rasters;
 4. applying fire polygons;
 5. building meshes, assumptions, and the texture;
 6. writing the FDS and terrain files.
@@ -39,7 +39,7 @@ Increase `t_end` or reduce `t_begin` so the FDS time interval is valid.
 
 ### `landuse_type_filepath is required when landuse_layer is set`
 
-Select a surface-catalog CSV whenever a land-use raster is selected. Alternatively, clear both land-use inputs to create a DEM-only `INERT` terrain case.
+Select a surface-catalog CSV whenever a landuse raster is selected. Alternatively, clear both landuse inputs to create a DEM-only `INERT` terrain case.
 
 See [Input parameters](Input-parameters) for the complete parameter contract.
 
@@ -102,7 +102,7 @@ Confirm that the project CRS and origin are valid and that QGIS can transform th
 
 ## Remote raster download errors
 
-Remote DEM and land-use layers are downloaded to fresh, extent-limited local GeoTIFFs before sampling. The original remote layer remains unchanged.
+Remote DEM and landuse layers are downloaded to fresh, extent-limited local GeoTIFFs before sampling. The original remote layer remains unchanged.
 
 ### `Cannot read WCS metadata for remote layer ...`
 
@@ -177,7 +177,7 @@ Check that the CSV:
 - has a header and at least two columns;
 - contains an integer code and an FDS `SURF` namelist on every non-empty row;
 - gives every namelist an `ID`;
-- has no duplicate land-use code;
+- has no duplicate landuse code;
 - has no duplicate `SURF ID`.
 
 The last two rows remain the default fire-perimeter and fire-interior surfaces.

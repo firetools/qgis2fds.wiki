@@ -4,7 +4,7 @@
 
 qgis2fds is an open-source [QGIS](https://qgis.org/) Processing plugin that exports georeferenced terrain and wildfire inputs to a working [NIST Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/) case for wildfire simulation and atmospheric dispersion of fire pollutants.
 
-The plugin builds an aligned metric terrain grid from a DEM and an extent layer. It can also classify land use and ignition polygons, apply a global wind schedule, append user-supplied FDS text, and export terrain as the preferred binary GEOM representation or as explicit OBST namelists.
+The plugin builds an aligned metric terrain grid from a DEM and an extent layer. It can also classify landuse and ignition polygons, apply a global wind schedule, append user-supplied FDS text, and export terrain as the preferred binary GEOM representation or as explicit OBST namelists.
 
 | [Install qgis2fds](Install) | [Create your first case](Quickstart) | [Read the export algorithm](Algorithms) |
 | :---: | :---: | :---: |

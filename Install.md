@@ -16,6 +16,8 @@ When QGIS offers a compatible qgis2fds 2.0.x release:
 
 QGIS installs and enables the release from the [official QGIS plugin repository](https://plugins.qgis.org/plugins/qgis2fds/).
 
+![Manage install plugins](p/install/QGIS-manage_install_plugins.png)
+
 ## Install from a ZIP package
 
 Use this method when you already have a qgis2fds plugin package.
@@ -24,6 +26,8 @@ Use this method when you already have a qgis2fds plugin package.
 2. Select `Install from ZIP`.
 3. Select the `qgis2fds-x.y.z.zip` package without extracting it.
 4. Click `Install Plugin`.
+
+![Install from zip](p/install/QGIS-install_plugin_zip.png)
 
 ## Verify the installation
 
@@ -34,9 +38,13 @@ NIST FDS
 └── Export FDS case
 ```
 
+![Processing toolbox](p/install/QGIS-Processing_Toolbox.png)
+
 You can also confirm that qgis2fds is enabled and displays the right version in `Plugins > Manage and Install Plugins > Installed`.
 
 If QGIS reports the plugin as invalid, copy the complete error message and file an issue in the [qgis2fds issue tracker](https://github.com/firetools/qgis2fds/issues).
+
+![Verify installation](p/install/QGIS-verify_installation.png)
 
 ## Update or remove
 

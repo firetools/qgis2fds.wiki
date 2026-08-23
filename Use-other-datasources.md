@@ -112,4 +112,4 @@ A successful one-second run confirms that FDS can initialize the generated terra
 
 ![The exported CERN terrain in Smokeview](p/use-other-datasources/CERN-smokeview.png)
 
-No spreading fire is expected because this terrain-only example does not define fuels or ignition. Add an appropriate land-use raster, surface catalog, and fire layer before treating the result as a wildfire case.
+No spreading fire is expected because this terrain-only example does not define fuels or ignition. Add an appropriate landuse raster, surface catalog, and fire layer before treating the result as a wildfire case.

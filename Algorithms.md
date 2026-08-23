@@ -10,7 +10,8 @@ The exporter only generates the case files, it does not start FDS.
 
 ### Processing contract and project state
 
-The new implementation retains the original parameter names:
+The new implementation retains the original parameter names of qgis2fds 1.x series, so the data files should
+be fully compatible:
 
 `chid`, `origin`, `nmesh`, `pixel_size`, `tex_pixel_size`, `cell_size`, `t_begin`, `t_end`, `fds_path`, `landuse_type_filepath`, `text_filepath`, `wind_filepath`, `dem_layer`, `landuse_layer`, `extent_layer`, `fire_layer`, and `export_obst`.
 

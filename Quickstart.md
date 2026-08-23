@@ -1,8 +1,8 @@
 > :information_source: Updated to qgis2fds 2.0.x
 
-This page explains, step by step, how to create a QGIS project called `golden_gate` and export a working [NIST Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/) input for a wildfire simulation. Starting from an empty project, you will add remote [LANDFIRE](https://landfire.gov/) elevation and fuel-model data, draw the simulation extent and a simple fire polygon, define the surface and wind data, and run the qgis2fds exporter.
+This page explains, step by step, how to create a QGIS project called `golden_gate`, and export a working [NIST Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/) input for a wildfire simulation. Starting from an empty project, you will add remote [LANDFIRE](https://landfire.gov/) elevation and fuel-model data, draw the simulation extent and a simple fire polygon, define the surface and wind data, and run the qgis2fds exporter.
 
-The result is similar to the maintained [Golden Gate reference case](https://github.com/firetools/qgis2fds/tree/ng/assets/cases/golden_gate_remote), but this guide teaches you how to create the case yourself. You do not need to download or open that project.
+The result is similar to the [Golden Gate reference case](https://github.com/firetools/qgis2fds/tree/ng/assets/cases/golden_gate_remote), but this guide teaches you how to create the case yourself.
 
 > [LANDFIRE](https://landfire.gov/) (Landscape Fire and Resource Management Planning Tools) is a shared program of the wildland-fire management programs of the US Department of Agriculture and the US Department of the Interior. It provides landscape-scale geospatial products for planning, management, and operations in the United States.
 
@@ -17,7 +17,7 @@ You should already have:
 - internet access to the LANDFIRE WCS services and OpenStreetMap;
 - permission to create files in a folder of your choice.
 
-FDS and Smokeview are needed only for Step 8, when you run and visualize the exported case.
+FDS and Smokeview are needed only for Step 7, when you run and visualize the exported case.
 
 If you are completely new to geographic information systems (GIS), these introductions are useful:
 
@@ -33,13 +33,13 @@ To predict potential wildland-fire behavior, FDS needs more than the terrain slo
 For this reason, you will link two LANDFIRE data sources to QGIS:
 
 - a digital elevation model (DEM), which represents the terrain elevation;
-- a land-use raster containing the vegetation fuel-model classes.
+- a landuse raster containing the vegetation fuel-model classes.
 
 > Fire science uses several families of fuel models. See [Scott and Burgan, Standard Fire Behavior Fuel Models](https://www.fs.usda.gov/rm/pubs/rmrs_gtr153.pdf) for an introduction. This example uses the 13 Anderson Fire Behavior Fuel Models (F13), which can be used as input to Rothermel's surface-fire spread model.
 
 > A QGIS project is composed of geographic data layers. Every layer has a coordinate reference system (CRS), and the project has its own CRS. A CRS defines how coordinates correspond to positions on Earth. QGIS transforms layers into the project CRS while drawing them, so layers stored in different CRSs can appear in the correct position together.
 
-Following this quickstart, you will add elevation, land use, a terrain extent, and a fire polygon to one new QGIS project. qgis2fds will then transform the chosen extent to a suitable local metric CRS, align a square terrain grid to it, sample the rasters, build FDS meshes, and write the FDS case for you.
+Following this quickstart, you will add elevation, landuse, a terrain extent, and a fire polygon to one new QGIS project. qgis2fds will then transform the chosen extent to a suitable local metric CRS, align a square terrain grid to it, sample the rasters, build FDS meshes, and write the FDS case for you.
 
 To facilitate navigation on the map canvas, you can also add an [OpenStreetMap](https://www.openstreetmap.org/) basemap below the terrain layers.
 
@@ -57,14 +57,14 @@ Open `Layer > Data Source Manager`, select the `WCS` panel, and click `New` to c
 
 ![Creating a WCS connection](p/quickstart/QGIS-create-new-WCS.png)
 
-Create the elevation connection with these values:
+Create the **elevation** connection with these values:
 
 | Field | Value |
 | :-- | :-- |
 | Name | `LANDFIRE CONUS Topography` |
 | URL | `https://edcintl.cr.usgs.gov/geoserver/landfire_wcs/conus_topo/wcs` |
 
-Click `OK`, then create the fuel-model connection:
+Click `OK`, then create the **fuel-model** connection with these values:
 
 | Field | Value |
 | :-- | :-- |
@@ -73,19 +73,24 @@ Click `OK`, then create the fuel-model connection:
 
 These WCS services supply the numeric raster values that qgis2fds needs for elevation and fuel classification.
 
-The two connections remain available in the QGIS `Browser` panel for future projects.
+The two connections remain available in the QGIS `Browser` panel for your future projects.
 
 > For further details or updated links to LANDFIRE data services, visit the [LANDFIRE website](https://landfire.gov/) and open its data-access section.
 
-> Sometimes a LANDFIRE WCS server is temporarily unavailable. You can download equivalent data for your area from the [LANDFIRE viewer](https://www.landfire.gov/viewer/) and drag the downloaded `.tif` files into the QGIS project.
+> Sometimes a LANDFIRE WCS server is temporarily unavailable. You can download equivalent data for the US area from the [LANDFIRE viewer](https://www.landfire.gov/viewer/) and drag the downloaded `.tif` files into the QGIS project.
 
-## Step 2: Create a new QGIS project
+## Step 2: Create the case directories and QGIS project
 
-Create one writable folder named:
+First, create this directory structure in a writable location:
 
 ```text
-golden_gate
+golden_gate/
+├── FDS/
+├── layers/
+└── sheets/
 ```
+
+Store local raster and vector layer files in `golden_gate/layers`. Store the surface catalog and wind CSV files in `golden_gate/sheets`. qgis2fds will write the generated simulation files to `golden_gate/FDS`.
 
 In QGIS, choose `Project > New`. Then choose `Project > Save As`, open the `golden_gate` folder, and save the project as:
 
@@ -94,6 +99,12 @@ golden_gate.qgz
 ```
 
 Saving the project now is important: relative paths such as `./FDS` will be resolved from this folder.
+
+Set the project CRS before adding the case layers. Open `Project > Properties`, select `CRS`, search for `EPSG:5070`, and select `NAD83 / Conus Albers (EPSG:5070)`. The current project CRS is displayed near the lower-right corner of the QGIS window.
+
+This CRS is suitable for displaying the LANDFIRE CONUS layers. QGIS will transform layers stored in other CRSs on the fly. During export, qgis2fds independently chooses the appropriate local UTM CRS for metric terrain and FDS coordinates.
+
+Click `OK` and save the project again.
 
 ## Step 3: Populate the new QGIS project with data layers
 
@@ -111,7 +122,7 @@ Search for `EPSG:5070` and select `NAD83 / Conus Albers (EPSG:5070)`, then click
 
 ![Selecting EPSG:5070](p/quickstart/QGIS-dem-layer-select-CRS.png)
 
-> Use this operation only to assign the CRS declared by the service. Do not use it to convert raster values into a different CRS. qgis2fds performs the required reprojection during export.
+> Use this operation only to assign the CRS declared by the service. Do not use it to attempt a convertion of raster values into a different CRS. qgis2fds performs the required reprojection during export.
 
 If QGIS opens a `Select Transformation` window, accept the default recommended transformation unless your organization requires a specific datum transformation.
 
@@ -123,7 +134,7 @@ To make the DEM easier to read, open `Layer Properties > Symbology` and choose t
 
 Click `OK`. If the map is no longer visible, right-click the layer and choose `Zoom to Layer`.
 
-### Add the land-use layer
+### Add the landuse layer
 
 In the `Browser` panel, expand `WCS > LANDFIRE CONUS Data`. Add `LF2025_FBFM13_CONUS` to the project. Confirm in its properties that its CRS is `NAD83 / Conus Albers (EPSG:5070)`.
 
@@ -135,7 +146,7 @@ Download [`Landfire F13 layer style.qml`](https://raw.githubusercontent.com/fire
 
 You can now zoom and pan towards the Golden Gate and Marin Headlands area in California.
 
-![LANDFIRE elevation and land use around the Golden Gate](p/quickstart/QGIS-Golden-Gate-landuse.png)
+![LANDFIRE elevation and landuse around the Golden Gate](p/quickstart/QGIS-Golden-Gate-landuse.png)
 
 ### Add the OpenStreetMap basemap
 
@@ -153,11 +164,11 @@ Move OpenStreetMap below the other layers. Adjust layer visibility, opacity, and
 
 qgis2fds needs a polygon layer whose complete bounding box defines the terrain to export.
 
-Choose `Layer > Create Layer > New GeoPackage Layer` and create the following layer directly in the `golden_gate` folder:
+Choose `Layer > Create Layer > New GeoPackage Layer` and create the following layer in `golden_gate/layers`:
 
 | Setting | Value |
 | :-- | :-- |
-| File name | `.../golden_gate/Extent.gpkg` |
+| File name | `.../golden_gate/layers/Extent.gpkg` |
 | Table name | `Extent` |
 | Geometry type | `Polygon` |
 | CRS | `WGS 84 (EPSG:4326)` |
@@ -168,11 +179,13 @@ After clicking `OK`, the new `Extent` layer should appear in your `Layers` panel
 
 ![A new polygon layer in the Layers panel](p/quickstart/QGIS-add-poly.png)
 
-Select the `Extent` layer, and click `Toggle Editing` ![Toggle Editing button](p/quickstart/QGIS-toggle-editing-button.png). The digitizing tools become active, including the vertex tool ![Vertex tool](p/quickstart/QGIS-vertex-tool-button.png) and the add-polygon tool ![Add Polygon Feature button](p/quickstart/QGIS-capture-polygon-button.png). If these buttons are hidden, enable `View > Toolbars > Digitizing`.
+Select the `Extent` layer, and click `Toggle Editing` ![Toggle Editing button](p/quickstart/QGIS-toggle-editing-button.png). The digitizing tools become active, including the vertex tool ![Vertex tool](p/quickstart/QGIS-vertex-tool-button.png) and the add-polygon tool ![Add Polygon Feature button](p/quickstart/QGIS-capture-polygon-button.png). If these buttons are hidden, enable the right toolbar: `View > Toolbars > Digitizing`.
 
 Click `Add Polygon Feature` ![Add Polygon Feature](p/quickstart/QGIS-capture-polygon-button.png). Draw one simple polygon: left-click each vertex and right-click to finish. Accept the automatically created identifier, save the edit, and stop editing.
 
 Give the layer a color you like, and a transparent fill so the map remains visible.
+
+> See [Qgis documentation](https://docs.qgis.org/) for more guidance on how to create and edit a layer 
 
 ### Create the fire layer and add a simple polygon
 
@@ -180,7 +193,7 @@ Choose `Layer > Create Layer > New GeoPackage Layer` again. Create:
 
 | Setting | Value |
 | :-- | :-- |
-| Filename | `.../golden_gate/Fire.gpkg` |
+| Filename | `.../golden_gate/layers/Fire.gpkg` |
 | Table name | `Fire` |
 | Geometry type | `Polygon` |
 | CRS | `WGS 84 (EPSG:4326)` |
@@ -191,9 +204,7 @@ After clicking `OK`, the new `Fire` layer appears in the `Layers` panel. Select 
 
 ![A new polygon layer in the Layers panel](p/quickstart/QGIS-add-poly.png)
 
-Select the `Fire` layer, and click `Toggle Editing` ![Toggle Editing button](p/quickstart/QGIS-toggle-editing-button.png). The digitizing tools become active, including the vertex tool ![Vertex tool](p/quickstart/QGIS-vertex-tool-button.png) and the add-polygon tool ![Add Polygon Feature button](p/quickstart/QGIS-capture-polygon-button.png). If these buttons are hidden, enable `View > Toolbars > Digitizing`.
-
-Click `Add Polygon Feature` ![Add Polygon Feature](p/quickstart/QGIS-capture-polygon-button.png). Draw one small, simple polygon inside `Extent`: left-click each vertex and right-click to finish. Accept the automatically created identifier, save the edit, and stop editing.
+Add and save another polygon feature, as you did for the extent layer.
 
 By default, qgis2fds assigns the fire polygon interior to the `Burned` surface and a one-terrain-cell perimeter to the `Ignition` surface:
 
@@ -207,15 +218,15 @@ qgis2fds classifies terrain cells from their center points. If a very small poly
 
 Save the QGIS project.
 
-## Step 4: Get and customize the land-use type CSV file
+## Step 4: Get and customize the landuse type CSV file
 
 The `LF2025_FBFM13_CONUS` raster stores an integer class for each source pixel. qgis2fds needs a surface catalog that maps every integer class to an FDS `SURF` namelist.
 
-Download [`Landfire F13 landuse type.csv`](https://raw.githubusercontent.com/firetools/qgis2fds/ng/assets/landuse_types/Landfire%20F13%20landuse%20type.csv) and save it directly in the `golden_gate` folder with that exact filename.
+Download [`Landfire F13 landuse type.csv`](https://raw.githubusercontent.com/firetools/qgis2fds/ng/assets/landuse_types/Landfire%20F13%20landuse%20type.csv) and save it in the `golden_gate/sheets` directory with that exact filename.
 
 The file is a [comma-separated values file](https://en.wikipedia.org/wiki/Comma-separated_values) with a header and two columns:
 
-- the integer land-use value;
+- the integer landuse value;
 - the complete corresponding FDS `SURF` namelist.
 
 For example:
@@ -235,16 +246,16 @@ The penultimate row defines the polygon perimeter (`Ignition`) and the final row
 
 You may later customize the FDS surfaces for a specific study, but ensure that:
 
-- every land-use integer is unique;
+- every landuse integer is unique;
 - every FDS `SURF ID` is unique;
-- every land-use value present in the sampled raster has a matching row;
+- every landuse value present in the sampled raster has a matching row;
 - each row contains a syntactically complete FDS namelist line as `&SURF ... /`.
 
 For this first case, use the downloaded file without modification.
 
 ## Step 5: Create the wind CSV file
 
-The wind file defines the data exported to the FDS `WIND` namelist and its ramps. Create a plain-text file named `wind.csv` directly in the `golden_gate` folder with this content:
+The wind file defines the data exported to the FDS `WIND` namelist and its ramps. Create a plain-text file named `wind.csv` in the `golden_gate/sheets` directory with this content:
 
 ```csv
 Time,Speed,Direction
@@ -263,15 +274,7 @@ Times must be finite and strictly increasing. Duplicate wind times are invalid b
 
 > You may use a text editor, LibreOffice Calc, or another spreadsheet application, but make sure the saved format is CSV rather than a spreadsheet workbook.
 
-## Step 6: Set the project CRS
-
-Open `Project > Properties`, select `CRS`, search for `EPSG:5070`, and choose `NAD83 / Conus Albers (EPSG:5070)`. The current project CRS is displayed near the lower-right corner of the QGIS window.
-
-This CRS is suitable for displaying the LANDFIRE CONUS layers. The extent and fire GeoPackages remain stored in WGS 84; QGIS transforms them on the fly. During export, qgis2fds chooses the appropriate local UTM CRS for metric terrain and FDS coordinates.
-
-Save the project again.
-
-## Step 7: Export the terrain to an FDS case
+## Step 6: Export the terrain to an FDS case
 
 Open the `Processing Toolbox`, expand the `NIST FDS` provider, and double-click `Export FDS case`.
 
@@ -289,21 +292,21 @@ Enter these values:
 | `fds_path` | `./FDS` | Output folder, relative to `golden_gate.qgz` |
 | `extent_layer` | `Extent` | Polygon layer whose bounds define the terrain |
 | `pixel_size` | `10` | Square terrain-pixel size in metres |
-| `origin` | `-2279359.733937,1963331.421795 [EPSG:5070]` | Point represented by X=0, Y=0 in FDS |
+| `origin` | leave as it is | Point represented by X=0, Y=0 in FDS, the origin of the domain |
 | `dem_layer` | `LF2020_Elev_CONUS` | Remote elevation coverage |
 | `landuse_layer` | `LF2025_FBFM13_CONUS` | Remote F13 fuel-model coverage |
-| `landuse_type_filepath` | `./Landfire F13 landuse type.csv` | Surface catalog created in Step 4 |
+| `landuse_type_filepath` | `./sheets/Landfire F13 landuse type.csv` | Surface catalog created in Step 4 |
 | `fire_layer` | `Fire` | Simple fire polygon created in Step 3 |
 | `tex_pixel_size` | `2` | Optional map-texture pixel size in metres |
 | `nmesh` | `4` | Maximum number of horizontal FDS meshes |
 | `cell_size` | `10` | FDS mesh-cell size in metres |
 | `t_begin` | `0` | Simulation start time in seconds |
 | `t_end` | `30` | Simulation end time in seconds |
-| `wind_filepath` | `./wind.csv` | Wind schedule created in Step 5 |
+| `wind_filepath` | `./sheets/wind.csv` | Wind schedule created in Step 5 |
 | `text_filepath` | leave empty | Optional verbatim FDS text to append |
 | `export_obst` | unchecked | Export the recommended GEOM terrain |
 
-In this example the origin is on Slacker Hill. It defines the horizontal origin of the FDS coordinates.
+In the `golden_gate_remote` case, the origin is set on Slacker Hill. It defines the horizontal origin of the FDS coordinates.
 
 ![Slacker Hill in the Golden Gate area](p/quickstart/QGIS-Golden-Gate-hills.png)
 
@@ -323,8 +326,8 @@ The exporter performs six stages:
 
 1. loads the surface catalog, wind schedule, and optional FDS text;
 2. transforms the extent, chooses a local UTM CRS, and builds the aligned metric terrain grid;
-3. prepares and samples the DEM and land-use rasters;
-4. classifies the fire polygon on the land-use grid;
+3. prepares and samples the DEM and landuse rasters;
+4. classifies the fire polygon on the landuse grid;
 5. creates the FDS meshes, assumptions report, and optional texture;
 6. writes the FDS file and the BINGEOM terrain companion; an OBST export instead writes the terrain directly into the FDS file.
 
@@ -332,7 +335,7 @@ Messages beginning with `[qgis2fds]` report the selected layers, CRSs, grid and 
 
 ### What happens to the remote WCS layers
 
-The selected DEM and land-use layers are remote. The GDAL warp operation cannot use every QGIS remote-layer source directly, so qgis2fds transparently downloads numeric, extent-limited local copies before sampling them.
+The selected DEM and landuse layers are remote. The GDAL warp operation cannot use every QGIS remote-layer source directly, so qgis2fds transparently downloads numeric, extent-limited local copies before sampling them.
 
 For each selected remote raster, qgis2fds:
 
@@ -340,7 +343,7 @@ For each selected remote raster, qgis2fds:
 2. transforms the required terrain extent into the coverage CRS;
 3. aligns the request to native pixels and adds a one-native-pixel buffer;
 4. downloads and validates a fresh, single-band numeric GeoTIFF;
-5. creates the `golden_gate/layers` folder automatically and keeps the GeoTIFF there;
+5. keeps the GeoTIFF in the existing `golden_gate/layers` directory;
 6. adds the downloaded raster to the root of the QGIS `Layers` panel with a unique name;
 7. updates the qgis2fds `dem_layer` or `landuse_layer` project parameter to that local layer.
 
@@ -350,7 +353,7 @@ The project is marked as modified, but qgis2fds does not save the whole project 
 
 ### Inspect the generated files
 
-At the end of the process, qgis2fds creates `golden_gate/FDS` automatically and writes a complete FDS input there.
+At the end of the process, qgis2fds writes a complete FDS input to `golden_gate/FDS`.
 
 ![The generated FDS input file](p/quickstart/QGIS-FDS-file.png)
 
@@ -370,7 +373,7 @@ You can inspect and customize the generated input in a text editor or a compatib
 
 ![Golden Gate terrain in BFDS editor](p/quickstart/BFDS-Golden-Gate.png)
 
-## Step 8: Run FDS
+## Step 7: Run FDS
 
 Open a terminal in the `golden_gate/FDS` folder. With a typical FDS installation, run:
 
@@ -392,7 +395,7 @@ Smokeview can display the QGIS-rendered terrain texture:
 
 ![Golden Gate terrain with the map texture](p/quickstart/QGIS-smokeview-texture.png)
 
-or the land-use and fire boundary-condition colors:
+or the landuse and fire boundary-condition colors:
 
 ![Golden Gate terrain colored by surface](p/quickstart/QGIS-smokeview-bc.png)
 
@@ -400,7 +403,7 @@ Remember what this example represents: `LEVEL_SET_MODE=1` advances an empirical 
 
 For troubleshooting, see [Recover from errors](Recover-from-errors).
 
-## Step 9: Save the world
+## Step 8: Save the world
 
 This is the most important step.
 

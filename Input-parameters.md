@@ -87,7 +87,7 @@ Sets the side length, in metres, of every square cell in the aligned terrain gri
 
 This resolution controls:
 
-- DEM and land-use sampling;
+- DEM and landuse sampling;
 - fire-polygon classification;
 - the number of terrain cells;
 - GEOM/BINGEOM or OBST terrain detail.
@@ -106,17 +106,17 @@ When the layer is remote, qgis2fds first creates and validates an extent-limited
 
 Selects the optional categorical raster used to assign FDS surfaces to terrain cells. qgis2fds samples band 1 with nearest-neighbour interpolation so class identifiers are not blended.
 
-Finite samples are rounded to the nearest integer. Missing or non-finite samples become code `0`. If no land-use layer is selected, every terrain cell uses the built-in code `0` → `INERT` surface.
+Finite samples are rounded to the nearest integer. Missing or non-finite samples become code `0`. If no landuse layer is selected, every terrain cell uses the built-in code `0` → `INERT` surface.
 
 Selecting this parameter makes `landuse_type_filepath` mandatory.
 
 ### `Landuse type file (*.csv)` — `landuse_type_filepath`
 
-Selects the surface catalog that maps integer land-use codes to complete FDS `SURF` namelists. Relative paths are resolved from the saved QGIS project directory.
+Selects the surface catalog that maps integer landuse codes to complete FDS `SURF` namelists. Relative paths are resolved from the saved QGIS project directory.
 
 The UTF-8 CSV must have a header and at least two columns. Each non-empty data row contains:
 
-1. an integer land-use code;
+1. an integer landuse code;
 2. an FDS `SURF` namelist containing an `ID`.
 
 For example:
@@ -129,7 +129,7 @@ landuse,SURF
 1001,"&SURF ID='Burned' RGB=20,20,20 /"
 ```
 
-Land-use codes and `SURF ID` values must be unique. Unknown sampled codes use code `0` when it exists, or otherwise the first catalog row, and produce a Processing warning.
+Landuse codes and `SURF ID` values must be unique. Unknown sampled codes use code `0` when it exists, or otherwise the first catalog row, and produce a Processing warning.
 
 The final-two-row fire convention is part of the current format:
 
@@ -279,7 +279,7 @@ Before and during export, qgis2fds checks that:
 - required parameters are present;
 - `chid` contains only supported characters;
 - `t_end` is greater than or equal to `t_begin`;
-- a land-use catalog is supplied with a land-use raster;
+- a landuse catalog is supplied with a landuse raster;
 - relative paths can be resolved from a saved project;
 - selected layers and their CRSs are valid;
 - remote rasters cover the complete required extent and match the requested native grid;

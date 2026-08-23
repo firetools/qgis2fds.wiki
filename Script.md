@@ -126,6 +126,6 @@ During execution, qgis2fds writes its diagnostic messages to the terminal. On su
 
 `qgis_process` exports the FDS input files but does not run FDS. Run the generated `<chid>.fds` separately if simulation is part of the automation.
 
-If a selected DEM or land-use layer is remote, qgis2fds creates a fresh local copy in the saved project's `layers/` directory. It does not save the modified QGIS project automatically. See [Input parameters](Input-parameters#remote-raster-inputs) for the complete behavior.
+If a selected DEM or landuse layer is remote, qgis2fds creates a fresh local copy in the saved project's `layers/` directory. It does not save the modified QGIS project automatically. See [Input parameters](Input-parameters#remote-raster-inputs) for the complete behavior.
 
 On a headless system without a window manager, set `QT_QPA_PLATFORM=offscreen` before starting the native `qgis_process`, as described in the [QGIS command-line Processing documentation](https://docs.qgis.org/4.2/en/docs/user_manual/processing/standalone.html).
