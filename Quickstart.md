@@ -130,7 +130,10 @@ If QGIS opens a `Select Transformation` window, accept the default recommended t
 
 ![Selecting a coordinate transformation](p/quickstart/QGIS-select-transformations.png)
 
-To make the DEM easier to read, open `Layer Properties > Symbology` and choose the `Hillshade` render type.
+To make the DEM easier to read, download [`DEM layer style.qml`](https://raw.githubusercontent.com/firetools/qgis2fds/ng/assets/styles/DEM%20layer%20style.qml) from the qgis2fds `assets/styles` directory and save it directly in the `golden_gate` folder. Open `Layer Properties > Symbology`, choose `Style > Load Style`, and select the downloaded file. The style displays the numeric elevation raster as shaded terrain.
+
+You may set `Blending mode` to `Multiply` if you want other layers to remain visible below the hill shading.
+
 
 ![Hillshade symbology for the DEM](p/quickstart/QGIS-dem-layer-properties-symbology.png)
 
@@ -142,9 +145,13 @@ In the `Browser` panel, expand `WCS > LANDFIRE CONUS Data`. Add `LF2025_FBFM13_C
 
 The raster values identify the 13 Anderson fuel models and several non-fuel land-cover classes. The colors shown by QGIS do not affect the numeric values exported to FDS, but a categorized style makes the map much easier to understand.
 
-Download [`Landfire F13 layer style.qml`](https://raw.githubusercontent.com/firetools/qgis2fds/ng/assets/styles/Landfire%20F13%20layer%20style.qml) and save it directly in the `golden_gate` folder. In `Layer Properties > Symbology`, choose `Style > Load Style` and select that file. You may set `Blending mode` to `Multiply` if you want the DEM relief to remain visible below the fuel colors.
+Download [`Landfire F13 layer style.qml`](https://raw.githubusercontent.com/firetools/qgis2fds/ng/assets/styles/Landfire%20F13%20layer%20style.qml) and save it directly in the `golden_gate` folder. In `Layer Properties > Symbology`, choose `Style > Load Style` and select that file.
+
+You may set `Blending mode` to `Multiply` if you want other layers to remain visible below the fuel colors.
 
 ![Loading the LANDFIRE fuel-model style](p/quickstart/QGIS-landuse-layer-properties-symbology.png)
+
+Save the QGIS project to retain the DEM and landuse styles in the case. These `.qml` files change only how QGIS displays the layers; they do not modify raster values or affect the FDS export.
 
 You can now zoom and pan towards the Golden Gate and Marin Headlands area in California.
 
