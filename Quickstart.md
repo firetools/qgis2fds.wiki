@@ -106,6 +106,8 @@ This CRS is suitable for displaying the LANDFIRE CONUS layers. QGIS will transfo
 
 Click `OK` and save the project again.
 
+![Selecting EPSG:5070](p/quickstart/QGIS-dem-layer-select-CRS.png)
+
 ## Step 3: Populate the new QGIS project with data layers
 
 ### Add the digital elevation model layer
@@ -185,7 +187,7 @@ Click `Add Polygon Feature` ![Add Polygon Feature](p/quickstart/QGIS-capture-pol
 
 Give the layer a color you like, and a transparent fill so the map remains visible.
 
-> See [Qgis documentation](https://docs.qgis.org/) for more guidance on how to create and edit a layer 
+> See [QGIS documentation](https://docs.qgis.org/) for more guidance on how to create and edit a layer 
 
 ### Create the fire layer and add a simple polygon
 
