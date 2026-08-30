@@ -21,7 +21,8 @@ Before processing starts, the algorithm checks the required inputs and the follo
 
 - `chid` may contain letters, digits, underscores, periods, and hyphens;
 - `t_end` must be greater than or equal to `t_begin`;
-- a landuse type CSV file is required when a landuse raster is selected;
+- a landuse type CSV file is required when a landuse raster or fire layer is selected;
+- a catalog used with a fire layer must contain at least two surface rows;
 - the output directory and all optional files must be resolvable from the project.
 
 The exporter runs on the QGIS main thread because downloading and adding a local raster can modify the active project by adding new local layers of data.
@@ -45,7 +46,13 @@ The final two catalog rows define the default fire surfaces: the penultimate row
 
 A fire feature can override either default through its `bc_out` and `bc_in` fields.
 
-When neither a landuse file nor a landuse raster is supplied, qgis2fds creates a built-in code `0` → `INERT` catalog so a DEM-only case remains valid.
+Selecting a fire layer requires a surface catalog with at least two rows so
+both default fire surfaces are defined. A landuse raster also requires a
+surface catalog, even when no fire layer is selected.
+
+When no surface catalog, landuse raster, or fire layer is supplied, qgis2fds
+creates a built-in code `0` → `INERT` catalog so a DEM-only case remains
+valid.
 
 #### Wind schedule
 
@@ -92,7 +99,10 @@ A remote layer is never passed directly to the `gdalwarp` transformation: qgis2f
 
 The original remote layer remains linked and unchanged. Selecting it again for a later export causes a new download and another local layer: local copies are not cached, reused, migrated, grouped, or deduplicated.
 
-After closing and reopening the plugin panel, the export immediately uses the new local copy.
+The current export immediately samples the new local copy. It also becomes the
+stored parameter selection for the next time the Processing dialog is opened
+in the same QGIS session. Save the project manually to retain that layer and
+selection after QGIS is closed.
 
 #### Common sampling grid
 
@@ -103,7 +113,7 @@ Each local source is warped once to the exact UTM grid rather than transformed c
 
 The sampled blocks are stored as dense NumPy arrays with rows ordered from south to north. Any missing DEM cell stops the export and reports its grid coordinates.
 
-Missing or non-finite landuse samples become code `0`, and finite class values are rounded to the nearest integer. If no landuse raster is selected, every cell is inited as code `0`.
+Missing or non-finite landuse samples become code `0`, and finite class values are rounded to the nearest integer. If no landuse raster is selected, every cell is initialized as code `0`.
 
 ### Stage 4: apply fire polygons
 
@@ -114,7 +124,7 @@ Fire features are transformed to the terrain UTM CRS. Empty geometries are ignor
 
 Missing or non-numeric values use the final-two-row catalog defaults described above. The perimeter is constructed by buffering the original polygon by one `pixel_size`. A terrain cell is changed when its centre lies inside the corresponding geometry.
 
-All buffered perimeters are painted first and all original interiors second. Consequently, an actual ignition polygon takes precedence over an overlapping perimeter, including when different fire features overlap.
+All buffered perimeters are painted first and all original interiors second. Consequently, a fire polygon interior takes precedence over an overlapping perimeter, including when different fire features overlap.
 
 Fire codes and original landuse codes then pass through the same surface-catalog lookup and fallback rules.
 

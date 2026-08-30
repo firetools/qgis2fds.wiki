@@ -42,11 +42,15 @@ flatpak run --command=qgis_process org.qgis.qgis help "NIST FDS:Export FDS case"
 
 The safest way to create a command is to configure `Export FDS case` in the QGIS Processing dialog and choose `Advanced > Copy as qgis_process Command`. QGIS then supplies the project context, layer references, units, ellipsoid, and quoting required by the selected values.
 
-Save the project first if the command will rely on relative paths or stored qgis2fds parameter values.
+Save the project first if the command will rely on relative paths. Pass the
+case inputs explicitly on the command line, as described below.
 
 ## Complete command example
 
-The following Linux example assumes that the project and its input files are in one `golden_gate` directory. Replace the file names and values with those of your case:
+The following Linux example assumes that the project is in a `golden_gate`
+directory, with geographic data in `layers/`, support tables in `sheets/`, and
+generated files in `FDS/`. Replace the file names and values with those of your
+case:
 
 ```bash
 cd /path/to/golden_gate
@@ -58,18 +62,18 @@ qgis_process run "NIST FDS:Export FDS case" \
     --ellipsoid=EPSG:7019 \
     --chid=golden_gate_script \
     --fds_path=./FDS \
-    "--extent_layer=Extent.gpkg|layername=Extent" \
+    "--extent_layer=layers/Extent.gpkg|layername=Extent" \
     --pixel_size=10 \
-    --dem_layer=elevation.tif \
-    --landuse_layer=landuse.tif \
-    "--landuse_type_filepath=Landfire F13 landuse type.csv" \
-    "--fire_layer=Fire.gpkg|layername=Fire" \
-    --tex_pixel_size=2 \
+    --dem_layer=layers/elevation.tif \
+    --landuse_layer=layers/landuse.tif \
+    "--landuse_type_filepath=./sheets/Landfire F13 landuse type.csv" \
+    "--fire_layer=layers/Fire.gpkg|layername=Fire" \
+    --tex_pixel_size=1 \
     --nmesh=4 \
     --cell_size=10 \
     --t_begin=0 \
     --t_end=30 \
-    --wind_filepath=wind.csv \
+    --wind_filepath=./sheets/wind.csv \
     --export_obst=0
 ```
 
@@ -92,20 +96,19 @@ flatpak run --command=qgis_process org.qgis.qgis \
 
 Continue it with the remaining arguments from the complete example.
 
-## Use values stored in the project
+## Pass case values explicitly
 
-qgis2fds stores its parameter selections in the QGIS project. If a saved project already contains a complete valid configuration, a script can load those values and override only what changes:
+The QGIS Processing dialog uses qgis2fds values stored in the open project as
+GUI defaults. Do not rely on those stored values to fill omitted
+`qgis_process` arguments: QGIS validates mandatory command-line parameters
+before the algorithm can read the project properties.
 
-```bash
-qgis_process run "NIST FDS:Export FDS case" \
-    --project_path=/path/to/golden_gate/golden_gate.qgz \
-    --chid=golden_gate_short_run \
-    --fds_path=./FDS \
-    --t_begin=0 \
-    --t_end=30
-```
-
-Command-line values take precedence over stored values. The project must have been saved after configuring qgis2fds for the stored selections to be available to another process.
+For a reproducible script, pass every case-specific input explicitly,
+especially `extent_layer` and `dem_layer`. Parameters with static defaults may
+be omitted only when that default is intentionally wanted. If either a
+landuse layer or a fire layer is selected, also pass
+`landuse_type_filepath`; a fire layer requires a catalog containing at least
+two surface rows.
 
 ## Parameter and path rules
 
@@ -114,6 +117,7 @@ The current keys, types, defaults, and validation rules are listed in [Input par
 * use `extent_layer` for the vector layer whose bounding box defines the terrain;
 * quote an entire shell argument when it contains spaces or a pipe character, as shown for GeoPackage layers above;
 * omit an optional parameter when it is unused;
+* supply `landuse_type_filepath` with either `landuse_layer` or `fire_layer`;
 * use `0` or `1` for `export_obst`;
 * use a CRS-qualified point for a non-default origin, for example `--origin="-2279359.733937,1963331.421795 [EPSG:5070]"`;
 * relative qgis2fds file and folder paths are resolved from the saved project directory.

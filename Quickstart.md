@@ -299,12 +299,12 @@ Enter these values:
 | `fds_path` | `./FDS` | Output folder, relative to `golden_gate.qgz` |
 | `extent_layer` | `Extent` | Polygon layer whose bounds define the terrain |
 | `pixel_size` | `10` | Square terrain-pixel size in metres |
-| `origin` | leave as it is | Point represented by X=0, Y=0 in FDS, the origin of the domain |
+| `origin` | leave empty | Use the extent centroid as X=0, Y=0 in FDS |
 | `dem_layer` | `LF2020_Elev_CONUS` | Remote elevation coverage |
 | `landuse_layer` | `LF2025_FBFM13_CONUS` | Remote F13 fuel-model coverage |
 | `landuse_type_filepath` | `./sheets/Landfire F13 landuse type.csv` | Surface catalog created in Step 4 |
 | `fire_layer` | `Fire` | Simple fire polygon created in Step 3 |
-| `tex_pixel_size` | `2` | Optional map-texture pixel size in metres |
+| `tex_pixel_size` | `1` | Optional map-texture pixel size in metres |
 | `nmesh` | `4` | Maximum number of horizontal FDS meshes |
 | `cell_size` | `10` | FDS mesh-cell size in metres |
 | `t_begin` | `0` | Simulation start time in seconds |
@@ -313,9 +313,9 @@ Enter these values:
 | `text_filepath` | leave empty | Optional verbatim FDS text to append |
 | `export_obst` | unchecked | Export the recommended GEOM terrain |
 
-In the `golden_gate_remote` case, the origin is set on Slacker Hill. It defines the horizontal origin of the FDS coordinates.
-
-![Slacker Hill in the Golden Gate area](p/quickstart/QGIS-Golden-Gate-hills.png)
+With `origin` empty, qgis2fds uses the centroid of the selected extent. That
+point becomes X=0, Y=0 in the local FDS coordinates and determines the UTM zone
+used for metric processing.
 
 `pixel_size` controls terrain sampling. `cell_size` separately controls the FDS mesh resolution. qgis2fds aligns the terrain grid so every terrain pixel is square and no partial pixels occur at its borders. The transformed extent itself is not rounded; the aligned grid covers it and may extend beyond it.
 

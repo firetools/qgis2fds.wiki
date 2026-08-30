@@ -14,7 +14,7 @@ QGIS initially collapses parameters marked **Advanced**. Expand the Advanced sec
 | :-- | :-- | :-- | :--: | :-- | :--: |
 | `FDS case identifier (CHID)` | `chid` | String | Yes | `terrain` | No |
 | `FDS case folder` | `fds_path` | Folder | Yes | `./FDS` | No |
-| `Terrain extent layer` | `extent_layer` | Vector layer | Yes | — | No |
+| `Domain extent layer` | `extent_layer` | Vector layer | Yes | — | No |
 | `Terrain resolution (m)` | `pixel_size` | Number | Yes | `10.0` | No |
 | `FDS domain origin (defaults to extent centroid)` | `origin` | Point | No | Empty | Yes |
 | `DEM layer` | `dem_layer` | Raster layer | Yes | — | No |
@@ -30,7 +30,7 @@ QGIS initially collapses parameters marked **Advanced**. Expand the Advanced sec
 | `Free text appended to the FDS case` | `text_filepath` | File | No | Empty | No |
 | `Export terrain as FDS OBST namelists` | `export_obst` | Boolean | Yes | `False` | Yes |
 
-¹ `landuse_type_filepath` is optional in the Processing definition, but it is required when `landuse_layer` is selected.
+¹ `landuse_type_filepath` is optional in the Processing definition, but it is required when `landuse_layer` or `fire_layer` is selected. A fire layer requires at least two catalog rows.
 
 ## Basic parameters
 
@@ -70,7 +70,7 @@ and using `./FDS` writes the case below:
 /cases/golden_gate/FDS
 ```
 
-### `Terrain extent layer` — `extent_layer`
+### `Domain extent layer` — `extent_layer`
 
 Selects the vector layer whose complete layer extent defines the requested terrain bounds. qgis2fds uses the layer's bounding rectangle, not the individual feature shapes.
 
@@ -106,7 +106,10 @@ When the layer is remote, qgis2fds first creates and validates an extent-limited
 
 Selects the optional categorical raster used to assign FDS surfaces to terrain cells. qgis2fds samples band 1 with nearest-neighbour interpolation so class identifiers are not blended.
 
-Finite samples are rounded to the nearest integer. Missing or non-finite samples become code `0`. If no landuse layer is selected, every terrain cell uses the built-in code `0` → `INERT` surface.
+Finite samples are rounded to the nearest integer. Missing or non-finite
+samples become code `0`. If no landuse layer is selected, every terrain cell
+starts with code `0`. A DEM-only case uses the built-in code `0` → `INERT`
+surface; when a catalog is supplied, its normal code-resolution rules apply.
 
 Selecting this parameter makes `landuse_type_filepath` mandatory.
 
@@ -136,9 +139,14 @@ The final-two-row fire convention is part of the current format:
 - the penultimate row is the default fire-perimeter surface;
 - the final row is the default fire-interior surface.
 
+When a fire layer is selected, this file is required and must contain at least
+two surface rows so the perimeter and interior defaults are both defined.
+
 ### `Fire layer` — `fire_layer`
 
-Selects an optional vector layer containing fire polygons. No custom fields are required.
+Selects an optional vector layer containing fire polygons. No custom fields
+are required, but `landuse_type_filepath` must select a catalog containing at
+least two surface rows.
 
 For every usable feature, qgis2fds:
 
@@ -263,7 +271,7 @@ The project is marked as modified but is not saved automatically. Save it manual
 
 ## Stored project values
 
-After reading the inputs, qgis2fds stores them under the `qgis2fds` group in the current QGIS project. They become defaults the next time the Processing algorithm opens.
+After reading the inputs, qgis2fds stores them under the `qgis2fds` group in the current QGIS project. They become defaults the next time the Processing algorithm opens in QGIS Desktop.
 
 - Raster and vector selections are stored as QGIS layer IDs.
 - Relative file and folder paths are preserved when possible.
@@ -272,6 +280,10 @@ After reading the inputs, qgis2fds stores them under the `qgis2fds` group in the
 
 These project keys use the Processing names in the reference table, not the human-readable labels. qgis2fds marks the project as modified but never saves the whole project automatically.
 
+The stored values are GUI defaults. A `qgis_process` command should pass its
+case-specific parameters explicitly because QGIS validates mandatory inputs
+before the algorithm can read stored project properties.
+
 ## Validation summary
 
 Before and during export, qgis2fds checks that:
@@ -279,7 +291,8 @@ Before and during export, qgis2fds checks that:
 - required parameters are present;
 - `chid` contains only supported characters;
 - `t_end` is greater than or equal to `t_begin`;
-- a landuse catalog is supplied with a landuse raster;
+- a landuse catalog is supplied with a landuse raster or fire layer;
+- a catalog used with a fire layer contains at least two surface rows;
 - relative paths can be resolved from a saved project;
 - selected layers and their CRSs are valid;
 - remote rasters cover the complete required extent and match the requested native grid;

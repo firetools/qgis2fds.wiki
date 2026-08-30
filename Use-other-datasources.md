@@ -72,7 +72,7 @@ You may add OpenStreetMap or another licensed basemap for orientation. Set the p
 
 Create a polygon GeoPackage layer named `Extent` in the case directory, with a valid CRS. Draw a simple polygon around the CERN area to export and save the edits.
 
-qgis2fds uses the complete bounding box of this layer as the requested terrain extent. The polygon shape itself is not exported. See [Terrain extent layer](Input-parameters#terrain-extent-layer--extent_layer) for the exact behavior.
+qgis2fds uses the complete bounding box of this layer as the requested terrain extent. The polygon shape itself is not exported. See [Domain extent layer](Input-parameters#domain-extent-layer--extent_layer) for the exact behavior.
 
 ## Step 5: Export the FDS terrain
 
@@ -82,7 +82,7 @@ Open `Processing > Toolbox`, expand `NIST FDS`, and double-click `Export FDS cas
 | :-- | :-- |
 | `FDS case identifier (CHID)` | `cern_meyrin` |
 | `FDS case folder` | `./FDS` |
-| `Terrain extent layer` | `Extent` |
+| `Domain extent layer` | `Extent` |
 | `Terrain resolution (m)` | `1.0` |
 | `DEM layer` | the downloaded DSM |
 | `Landuse layer` | empty |

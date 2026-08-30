@@ -41,6 +41,18 @@ Increase `t_end` or reduce `t_begin` so the FDS time interval is valid.
 
 Select a surface-catalog CSV whenever a landuse raster is selected. Alternatively, clear both landuse inputs to create a DEM-only `INERT` terrain case.
 
+### `landuse_type_filepath is required when fire_layer is set`
+
+Select a surface-catalog CSV whenever a fire layer is selected. The catalog
+provides the default perimeter and interior surfaces used for the fire
+polygons.
+
+### `The landuse type file must contain at least two surfaces when a fire layer is selected`
+
+Add at least two surface rows to the catalog. Its penultimate row supplies the
+default fire-perimeter surface and its final row supplies the default
+fire-interior surface.
+
 See [Input parameters](Input-parameters) for the complete parameter contract.
 
 ## Project and file-path errors
