@@ -232,6 +232,10 @@ Enable at least one valid layer in the Layers panel if a Smokeview terrain textu
 
 Check the visible layer providers and try rendering the same extent in QGIS. A slow or unavailable remote basemap may prevent rendering.
 
+### `Texture rendering timed out after 60 s`
+
+At least one visible layer did not finish rendering within the texture timeout. A remote WMS, WCS, XYZ, or other network layer may be slow or unavailable. Hide the unavailable layer, replace it with a local copy, or retry when the service is available. The exporter cancels the texture job and continues writing the FDS case without `TERRAIN_IMAGE`.
+
 Texture warnings do not invalidate the FDS export. qgis2fds writes the case without `TERRAIN_IMAGE`.
 
 ## FDS reports an error after export

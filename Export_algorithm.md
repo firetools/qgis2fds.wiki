@@ -144,7 +144,7 @@ The lower boundary is rounded down to a multiple of `cell_size` at least one cel
 
 qgis2fds tries to render the currently visible, valid QGIS project layers over the UTM terrain extent. It uses a white background, preserves the map layer order, and calculates image dimensions from `tex_pixel_size`.
 
-The PNG is skipped with a warning if there are no visible layers, rendering fails, either dimension exceeds 16,384 pixels, or the image would exceed 100,000,000 pixels. Texture failure does not stop FDS case generation; `TERRAIN_IMAGE` is simply omitted.
+The PNG is skipped with a warning if there are no visible layers, rendering fails, either dimension exceeds 16,384 pixels, the image would exceed 100,000,000 pixels, or rendering exceeds 60 seconds. The timeout prevents an unavailable remote map layer from blocking the export indefinitely. Texture failure does not stop FDS case generation; `TERRAIN_IMAGE` is simply omitted.
 
 ### Stage 6: serialize the FDS case
 

@@ -167,7 +167,7 @@ There is no separate texture-layer parameter in qgis2fds 2.0.x. The exporter ren
 
 Fresh remote-raster copies are added unchecked, so they do not unexpectedly alter the texture. Layer visibility, order, symbology, opacity, and blending can all affect the result.
 
-Texture generation is skipped with a warning when no valid layer is visible, rendering fails, either image dimension would exceed 16,384 pixels, or the image would exceed 100,000,000 pixels. The FDS case is still written without `TERRAIN_IMAGE`.
+Texture generation is skipped with a warning when no valid layer is visible, rendering fails, either image dimension would exceed 16,384 pixels, the image would exceed 100,000,000 pixels, or rendering takes longer than 60 seconds. This timeout allows export to continue when a visible remote layer is slow or unavailable. The FDS case is still written without `TERRAIN_IMAGE`.
 
 ## Which files are generated?
 

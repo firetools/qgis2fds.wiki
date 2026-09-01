@@ -340,6 +340,8 @@ The exporter performs six stages:
 
 Messages beginning with `[qgis2fds]` report the selected layers, CRSs, grid and mesh sizes, sampled ranges, fire-cell count, output paths, and output sizes. If a run fails, copy the complete Processing log when asking for support.
 
+Terrain texture rendering has a 60-second timeout. If a visible remote map layer is unavailable or too slow, qgis2fds reports a warning, skips the optional texture, and continues writing the FDS case.
+
 ### What happens to the remote WCS layers
 
 The selected DEM and landuse layers are remote. The GDAL warp operation cannot use every QGIS remote-layer source directly, so qgis2fds transparently downloads numeric, extent-limited local copies before sampling them.

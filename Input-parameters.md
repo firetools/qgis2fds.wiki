@@ -239,6 +239,7 @@ Texture generation is skipped with a warning if:
 - no valid project layer is visible;
 - either output dimension would exceed 16,384 pixels;
 - the image would exceed 100,000,000 pixels;
+- rendering takes longer than 60 seconds, for example because a visible remote layer is unavailable;
 - QGIS cannot render or save the PNG.
 
 Texture failure does not stop case generation. The FDS file simply omits `TERRAIN_IMAGE`.
