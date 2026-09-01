@@ -293,25 +293,25 @@ The following screenshot shows the original parameter dialog. The current qgis2f
 
 Enter these values:
 
-| Parameter | Value | Meaning |
-| :-- | :-- | :-- |
-| `chid` | `golden_gate` | FDS case identifier and output filename prefix |
-| `fds_path` | `./FDS` | Output folder, relative to `golden_gate.qgz` |
-| `extent_layer` | `Extent` | Polygon layer whose bounds define the terrain |
-| `pixel_size` | `10` | Square terrain-pixel size in metres |
-| `origin` | leave empty | Use the extent centroid as X=0, Y=0 in FDS |
-| `dem_layer` | `LF2020_Elev_CONUS` | Remote elevation coverage |
-| `landuse_layer` | `LF2025_FBFM13_CONUS` | Remote F13 fuel-model coverage |
-| `landuse_type_filepath` | `./sheets/Landfire F13 landuse type.csv` | Surface catalog created in Step 4 |
-| `fire_layer` | `Fire` | Simple fire polygon created in Step 3 |
-| `tex_pixel_size` | `1` | Optional map-texture pixel size in metres |
-| `nmesh` | `4` | Maximum number of horizontal FDS meshes |
-| `cell_size` | `10` | FDS mesh-cell size in metres |
-| `t_begin` | `0` | Simulation start time in seconds |
-| `t_end` | `30` | Simulation end time in seconds |
-| `wind_filepath` | `./sheets/wind.csv` | Wind schedule created in Step 5 |
-| `text_filepath` | leave empty | Optional verbatim FDS text to append |
-| `export_obst` | unchecked | Export the recommended GEOM terrain |
+| Parameter | QGIS label | Value | Meaning |
+| :-- | :-- | :-- | :-- |
+| `chid` | `FDS case identifier (CHID)` | `golden_gate` | FDS case identifier and output filename prefix |
+| `fds_path` | `FDS case folder` | `./FDS` | Output folder, relative to `golden_gate.qgz` |
+| `extent_layer` | `Domain extent layer` | `Extent` | Polygon layer whose bounds define the terrain |
+| `pixel_size` | `Terrain resolution (m)` | `10` | Square terrain-pixel size in metres |
+| `origin` | `FDS domain origin (defaults to extent centroid)` | leave empty | Use the extent centroid as X=0, Y=0 in FDS |
+| `dem_layer` | `DEM layer` | `LF2020_Elev_CONUS` | Remote elevation coverage |
+| `landuse_layer` | `Landuse layer` | `LF2025_FBFM13_CONUS` | Remote F13 fuel-model coverage |
+| `landuse_type_filepath` | `Landuse type file (*.csv)` | `./sheets/Landfire F13 landuse type.csv` | Surface catalog created in Step 4 |
+| `fire_layer` | `Fire layer` | `Fire` | Simple fire polygon created in Step 3 |
+| `tex_pixel_size` | `Texture resolution (m)` | `1` | Optional map-texture pixel size in metres |
+| `nmesh` | `Maximum number of FDS meshes` | `4` | Maximum number of horizontal FDS meshes |
+| `cell_size` | `FDS mesh cell size (m)` | `10` | FDS mesh-cell size in metres |
+| `t_begin` | `FDS TIME T_BEGIN (s)` | `0` | Simulation start time in seconds |
+| `t_end` | `FDS TIME T_END (s)` | `30` | Simulation end time in seconds |
+| `wind_filepath` | `Wind file (*.csv)` | `./sheets/wind.csv` | Wind schedule created in Step 5 |
+| `text_filepath` | `Free text appended to the FDS case` | leave empty | Optional verbatim FDS text to append |
+| `export_obst` | `Export terrain as FDS OBST namelists` | unchecked | Export the recommended GEOM terrain |
 
 With `origin` empty, qgis2fds uses the centroid of the selected extent. That
 point becomes X=0, Y=0 in the local FDS coordinates and determines the UTM zone
@@ -435,6 +435,8 @@ See the [import algorithm](Import_algorithm) for the complete file requirements,
 
 This is the most important step.
 
-The effects of a changing climate and severe wildfires affect people, ecosystems, and communities around the world. qgis2fds is a small open-source contribution intended to help researchers, students, and practitioners build reproducible wildfire simulations and better understand these risks.
+The effects of a [changing climate](https://pulse.climate.copernicus.eu/) and severe wildfires affect people, ecosystems, and communities around the world. qgis2fds is a small open-source contribution intended to help researchers, students, and practitioners build reproducible wildfire simulations and better understand these risks.
+
+> Planet Earth has got a fever, see [Copernicus real time data](https://pulse.climate.copernicus.eu/) for the details.
 
 ![The Golden Gate landscape](p/quickstart/Golden-Gate.jpg)
