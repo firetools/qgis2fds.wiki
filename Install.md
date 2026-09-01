@@ -31,11 +31,12 @@ Use this method when you already have a qgis2fds plugin package.
 
 ## Verify the installation
 
-Open the QGIS `Processing Toolbox`. The following algorithm should be available:
+Open the QGIS `Processing Toolbox`. The following algorithms should be available:
 
 ```text
 NIST FDS
-└── Export FDS case
+├── Export FDS case
+└── Import FDS results
 ```
 
 ![Processing toolbox](p/install/QGIS-Processing_Toolbox.png)

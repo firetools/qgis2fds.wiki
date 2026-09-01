@@ -4,15 +4,16 @@ This page explains how to call qgis2fds from an external script or terminal with
 
 ## Use the QGIS Processing Executor
 
-QGIS provides the `qgis_process` command for running Processing algorithms from the command line. The qgis2fds algorithm identifier is:
+QGIS provides the `qgis_process` command for running Processing algorithms from the command line. The qgis2fds algorithm identifiers are:
 
 ```text
 NIST FDS:Export FDS case
+NIST FDS:Import FDS results
 ```
 
-The identifier is case-sensitive and contains spaces, so quote it in shell commands.
+The identifiers are case-sensitive and contain spaces, so quote them in shell commands.
 
-Before running it:
+Before running either algorithm:
 
 1. install and enable qgis2fds in the QGIS profile used by `qgis_process`;
 2. save the QGIS project to disk;
@@ -23,6 +24,7 @@ Check the available Processing plugins and inspect the current qgis2fds argument
 ```bash
 qgis_process plugins list
 qgis_process help "NIST FDS:Export FDS case"
+qgis_process help "NIST FDS:Import FDS results"
 ```
 
 An asterisk beside `qgis2fds` in the plugin list means that its Processing provider is loaded. If necessary, enable it with:
@@ -36,11 +38,12 @@ For QGIS installed as a Flatpak, prefix each command as follows:
 ```bash
 flatpak run --command=qgis_process org.qgis.qgis plugins list
 flatpak run --command=qgis_process org.qgis.qgis help "NIST FDS:Export FDS case"
+flatpak run --command=qgis_process org.qgis.qgis help "NIST FDS:Import FDS results"
 ```
 
 ## Generate a command from QGIS
 
-The safest way to create a command is to configure `Export FDS case` in the QGIS Processing dialog and choose `Advanced > Copy as qgis_process Command`. QGIS then supplies the project context, layer references, units, ellipsoid, and quoting required by the selected values.
+The safest way to create a command is to configure the required qgis2fds algorithm in the QGIS Processing dialog and choose `Advanced > Copy as qgis_process Command`. QGIS then supplies the project context, layer references, units, ellipsoid, and quoting required by the selected values.
 
 Save the project first if the command will rely on relative paths. Pass the
 case inputs explicitly on the command line, as described below.
@@ -96,7 +99,26 @@ flatpak run --command=qgis_process org.qgis.qgis \
 
 Continue it with the remaining arguments from the complete example.
 
-## Pass case values explicitly
+## Import FDS results
+
+After FDS has created `<chid>.smv` and its referenced result files, the supported results can be persisted as UGRID mesh files with:
+
+```bash
+cd /path/to/golden_gate
+
+qgis_process run "NIST FDS:Import FDS results" \
+    --project_path=golden_gate.qgz \
+    --chid=golden_gate \
+    --fds_path=./FDS
+```
+
+The importer requires a QGIS project context. Save the project before using a relative `fds_path`. The command reads every supported dataset and complete time frame; there are no quantity or time filter arguments.
+
+The `mesh_layers` result contains the in-memory layer IDs and `output_directory` identifies the new persistent `<chid>_qgis_results` directory. A standalone `qgis_process` invocation exits after processing and does not save layer links into the `.qgz` project. The generated UGRID NetCDF files remain on disk and can be opened in QGIS later. Run the importer in QGIS Desktop and save the project manually when you want the layer links added and retained in one operation.
+
+For the required files and supported datasets, see the [import algorithm](Import_algorithm).
+
+## Pass export case values explicitly
 
 The QGIS Processing dialog uses qgis2fds values stored in the open project as
 GUI defaults. Do not rely on those stored values to fill omitted
@@ -126,7 +148,7 @@ The `distance_units`, `area_units`, `ellipsoid`, and `project_path` arguments co
 
 ## Results and errors
 
-During execution, qgis2fds writes its diagnostic messages to the terminal. On success, `qgis_process` reports the `fds_file` output path. A non-zero exit status indicates failure and should stop the calling script.
+During execution, qgis2fds writes its diagnostic messages to the terminal. On a successful export, `qgis_process` reports the `fds_file` output path. On a successful import, it reports `mesh_layers` and `output_directory`. A non-zero exit status indicates failure and should stop the calling script.
 
 `qgis_process` exports the FDS input files but does not run FDS. Run the generated `<chid>.fds` separately if simulation is part of the automation.
 

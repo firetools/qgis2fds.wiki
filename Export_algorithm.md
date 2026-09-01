@@ -1,6 +1,6 @@
 > :information_source: Updated to qgis2fds 2.0.x
 
-This wiki page describes the qgis2fds algorithms in detail.
+This page describes the `NIST FDS > Export FDS case` algorithm in detail. For calculated-result import, see [Import algorithm](Import_algorithm).
 
 ## Export QGIS data to FDS
 
@@ -172,7 +172,3 @@ The nearest terrain row or column is repeated into the west, east, south, and no
 The text serializer writes a complete FDS input file `<chid>.fds` in `fds_path`.
 
 The FDS input and BINGEOM companion are written through temporary files and atomically replaced on success, reducing the chance of leaving a partially written case after an error.
-
-## Import FDS results to QGIS
-
-FIXME

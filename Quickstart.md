@@ -2,7 +2,7 @@
 
 This page explains, step by step, how to create a QGIS project called `golden_gate`, and export a working [NIST Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/) input for a wildfire simulation. Starting from an empty project, you will add remote [LANDFIRE](https://landfire.gov/) elevation and fuel-model data, draw the simulation extent and a simple fire polygon, define the surface and wind data, and run the qgis2fds exporter.
 
-The result is similar to the [Golden Gate reference case](https://github.com/firetools/qgis2fds/tree/ng/assets/cases/golden_gate_remote), but this guide teaches you how to create the case yourself.
+The result is similar to the [Golden Gate reference case](https://github.com/firetools/qgis2fds/tree/master/assets/cases/golden_gate_remote), but this guide teaches you how to create the case yourself.
 
 > [LANDFIRE](https://landfire.gov/) (Landscape Fire and Resource Management Planning Tools) is a shared program of the wildland-fire management programs of the US Department of Agriculture and the US Department of the Interior. It provides landscape-scale geospatial products for planning, management, and operations in the United States.
 
@@ -130,7 +130,7 @@ If QGIS opens a `Select Transformation` window, accept the default recommended t
 
 ![Selecting a coordinate transformation](p/quickstart/QGIS-select-transformations.png)
 
-To make the DEM easier to read, download [`DEM layer style.qml`](https://raw.githubusercontent.com/firetools/qgis2fds/ng/assets/styles/DEM%20layer%20style.qml) from the qgis2fds `assets/styles` directory and save it directly in the `golden_gate` folder. Open `Layer Properties > Symbology`, choose `Style > Load Style`, and select the downloaded file. The style displays the numeric elevation raster as shaded terrain.
+To make the DEM easier to read, download [`DEM layer style.qml`](https://raw.githubusercontent.com/firetools/qgis2fds/master/assets/styles/DEM%20layer%20style.qml) from the qgis2fds `assets/styles` directory and save it directly in the `golden_gate` folder. Open `Layer Properties > Symbology`, choose `Style > Load Style`, and select the downloaded file. The style displays the numeric elevation raster as shaded terrain.
 
 You may set `Blending mode` to `Multiply` if you want other layers to remain visible below the hill shading.
 
@@ -145,7 +145,7 @@ In the `Browser` panel, expand `WCS > LANDFIRE CONUS Data`. Add `LF2025_FBFM13_C
 
 The raster values identify the 13 Anderson fuel models and several non-fuel land-cover classes. The colors shown by QGIS do not affect the numeric values exported to FDS, but a categorized style makes the map much easier to understand.
 
-Download [`Landfire F13 layer style.qml`](https://raw.githubusercontent.com/firetools/qgis2fds/ng/assets/styles/Landfire%20F13%20layer%20style.qml) and save it directly in the `golden_gate` folder. In `Layer Properties > Symbology`, choose `Style > Load Style` and select that file.
+Download [`Landfire F13 layer style.qml`](https://raw.githubusercontent.com/firetools/qgis2fds/master/assets/styles/Landfire%20F13%20layer%20style.qml) and save it directly in the `golden_gate` folder. In `Layer Properties > Symbology`, choose `Style > Load Style` and select that file.
 
 You may set `Blending mode` to `Multiply` if you want other layers to remain visible below the fuel colors.
 
@@ -229,7 +229,7 @@ Save the QGIS project.
 
 The `LF2025_FBFM13_CONUS` raster stores an integer class for each source pixel. qgis2fds needs a surface catalog that maps every integer class to an FDS `SURF` namelist.
 
-Download [`Landfire F13 landuse type.csv`](https://raw.githubusercontent.com/firetools/qgis2fds/ng/assets/landuse_types/Landfire%20F13%20landuse%20type.csv) and save it in the `golden_gate/sheets` directory with that exact filename.
+Download [`Landfire F13 landuse type.csv`](https://raw.githubusercontent.com/firetools/qgis2fds/master/assets/landuse_types/Landfire%20F13%20landuse%20type.csv) and save it in the `golden_gate/sheets` directory with that exact filename.
 
 The file is a [comma-separated values file](https://en.wikipedia.org/wiki/Comma-separated_values) with a header and two columns:
 
@@ -321,7 +321,7 @@ used for metric processing.
 
 GEOM is recommended for new cases. qgis2fds writes it with `IS_TERRAIN=T` and `EXTEND_TERRAIN=T`. The alternative OBST export creates explicit terrain cells, including the edge cells needed to cover padded mesh boundaries.
 
-For a field-by-field reference, see [Input parameters](Input-parameters). For implementation details and diagrams, see [Algorithms](Algorithms).
+For a field-by-field reference, see [Input parameters](Input-parameters). For implementation details and diagrams, see the [export algorithm](Export_algorithm).
 
 ### Run the exporter
 
@@ -410,7 +410,28 @@ Remember what this example represents: `LEVEL_SET_MODE=1` advances an empirical 
 
 For troubleshooting, see [Recover from errors](Recover-from-errors).
 
-## Step 8: Save the world
+## Step 8: Import the calculated results into QGIS
+
+Return to QGIS after FDS has created `golden_gate.smv` and its result files. In the `Processing Toolbox`, expand `NIST FDS` and double-click `Import FDS results`.
+
+Use:
+
+| Parameter | Value |
+| :-- | :-- |
+| `FDS case identifier (CHID)` | `golden_gate` |
+| `FDS case folder` | `./FDS` |
+
+Click `Run`. qgis2fds reads the geographic origin and north bearing from `golden_gate.fds`, discovers result files through `golden_gate.smv`, and adds every supported dataset as a separate temporal mesh layer.
+
+The standard exported case can produce `SLCF AGL` layers for `LEVEL SET VALUE`, `TEMPERATURE`, the scalar `U-VELOCITY`, `V-VELOCITY`, and `W-VELOCITY` components, and the derived horizontal `UV-VELOCITY` vector. It can also produce wildfire `BNDF` layers for `FIRE ARRIVAL TIME`, `FIRE RESIDENCE TIME`, and `LS SPREAD RATE`. The exact layers depend on the files FDS actually produced.
+
+Use the QGIS Temporal Controller to move through the time frames and the mesh-layer Symbology properties to style each result.
+
+The persistent UGRID files are written to `golden_gate/FDS/golden_gate_qgis_results`. A later import creates a new numbered directory instead of overwriting it. Save `golden_gate.qgz` manually to retain the imported layer links.
+
+See the [import algorithm](Import_algorithm) for the complete file requirements, georeferencing method, output structure, and limitations.
+
+## Step 9: Save the world
 
 This is the most important step.
 

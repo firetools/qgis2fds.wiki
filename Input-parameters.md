@@ -1,12 +1,12 @@
 > :information_source: Updated to qgis2fds 2.0.x
 
-This page documents every public input of the `NIST FDS > Export FDS case` Processing algorithm.
+This page documents every public input of the `NIST FDS` Processing algorithms. `Export FDS case` exposes the complete case-building interface. `Import FDS results` deliberately reuses only `chid` and `fds_path`.
 
-The labels, parameter keys, order, defaults, optional flags, and Advanced flags below are taken directly from [`source/parameters.py`](https://github.com/firetools/qgis2fds/blob/ng/source/parameters.py). The keys are part of the compatibility contract with saved QGIS projects, Processing models, and `qgis_process` commands.
+The labels, parameter keys, order, defaults, optional flags, and Advanced flags below are taken directly from [`source/parameters.py`](https://github.com/firetools/qgis2fds/blob/master/source/parameters.py). The keys are part of the compatibility contract with saved QGIS projects, Processing models, and `qgis_process` commands.
 
-For a complete example, see [Quickstart](Quickstart). For the operations performed with these inputs, see [Algorithms](Algorithms).
+For a complete export example, see [Quickstart](Quickstart). For implementation details, see the [export](Export_algorithm) and [import](Import_algorithm) algorithm pages.
 
-## Parameter reference
+## Export parameter reference
 
 QGIS initially collapses parameters marked **Advanced**. Expand the Advanced section of the Processing dialog to see them.
 
@@ -32,11 +32,29 @@ QGIS initially collapses parameters marked **Advanced**. Expand the Advanced sec
 
 ¹ `landuse_type_filepath` is optional in the Processing definition, but it is required when `landuse_layer` or `fire_layer` is selected. A fire layer requires at least two catalog rows.
 
+## Import parameter reference
+
+`Import FDS results` has exactly two inputs, with the same labels, keys, types, defaults, validation, relative-path rules, and stored project values used by the exporter:
+
+| Exact QGIS label | Processing key | Type | Required | Default |
+| :-- | :-- | :-- | :--: | :-- |
+| `FDS case identifier (CHID)` | `chid` | String | Yes | `terrain` |
+| `FDS case folder` | `fds_path` | Folder | Yes | `./FDS` |
+
+The importer exposes no quantity, height, mesh, or time filters. It imports every supported dataset and every complete time frame advertised by `<chid>.smv`.
+
+Its Processing outputs are:
+
+| Output key | Exact QGIS description | Value |
+| :-- | :-- | :-- |
+| `mesh_layers` | `Imported temporal mesh layers` | IDs of the mesh layers added to the current project |
+| `output_directory` | `Persistent imported mesh data` | New directory containing the generated UGRID NetCDF files |
+
 ## Basic parameters
 
 ### `FDS case identifier (CHID)` — `chid`
 
-Sets the FDS case identifier and the output filename prefix. For example, `golden_gate` generates:
+Sets the FDS case identifier and filename prefix. For example, the exporter generates:
 
 ```text
 golden_gate.fds
@@ -54,9 +72,11 @@ After surrounding whitespace is removed, `chid` may contain only:
 
 The value is written to the FDS `HEAD` namelist as `CHID`.
 
+The importer uses the same value to locate `golden_gate.fds`, `golden_gate.smv`, and their referenced result files.
+
 ### `FDS case folder` — `fds_path`
 
-Sets the directory containing the generated FDS case. qgis2fds creates the directory when necessary.
+Sets the directory containing the FDS case. The exporter creates the directory when necessary. The importer requires it to contain the selected case's `.fds`, `.smv`, and referenced result files.
 
 An absolute path is used directly. A relative path such as the default `./FDS` is resolved from the directory containing the saved QGIS project. Saving a project as:
 
@@ -233,7 +253,7 @@ This is an upper limit, not an exact requested count. qgis2fds examines X/Y layo
 
 Sets the X, Y, and Z size of the cubic FDS mesh cells. The default is `10.0` m and the minimum value exposed by QGIS is `0.01` m.
 
-qgis2fds rounds the horizontal `IJK` values upward so the mesh array contains the full terrain grid and a positive symmetric margin. It calculates the vertical `IJK` from the DEM elevation range and vertical clearance rules described in [Algorithms](Algorithms#vertical-mesh-layout).
+qgis2fds rounds the horizontal `IJK` values upward so the mesh array contains the full terrain grid and a positive symmetric margin. It calculates the vertical `IJK` from the DEM elevation range and vertical clearance rules described in the [export algorithm](Export_algorithm#vertical-mesh-layout).
 
 `cell_size` controls the fluid-domain discretization and computational cost. It is independent of the terrain `pixel_size`. The terrain-to-mesh resolution ratio is included in the assumptions.
 
@@ -271,7 +291,7 @@ The project is marked as modified but is not saved automatically. Save it manual
 
 ## Stored project values
 
-After reading the inputs, qgis2fds stores them under the `qgis2fds` group in the current QGIS project. They become defaults the next time the Processing algorithm opens in QGIS Desktop.
+After reading the inputs, qgis2fds stores them under the `qgis2fds` group in the current QGIS project. The shared `chid` and `fds_path` values therefore pass directly from export to import and become defaults the next time either Processing algorithm opens in QGIS Desktop.
 
 - Raster and vector selections are stored as QGIS layer IDs.
 - Relative file and folder paths are preserved when possible.

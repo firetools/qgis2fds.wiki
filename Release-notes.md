@@ -4,19 +4,19 @@ It also specifies the *required* software version for:
  * the [QGIS application](https://www.blender.org/) hosting the qgis2fds plugin, other versions may not work;
  * the target [FDS](https://pages.nist.gov/fds-smv/) solver, other versions may fail to read the exported cases.
 
-## Now: [qgis2fds dev](https://github.com/firetools/qgis2fds/archive/refs/heads/master.zip)
+## Now: [qgis2fds dev](https://github.com/firetools/qgis2fds/archive/refs/heads/dev.zip)
 
 This is a placeholder for the **current** development version.
 This version is *not recommended* for production use, as it is may be unstable.
 
 | Tool | Required version |
 | :--- | ---: |
-| QGIS | [4.20](https://www.qgis.org/) |
+| QGIS | [4.2](https://www.qgis.org/) |
 | FDS  | [dev](https://github.com/firemodels/fds) |
 
 ### What's new
 
-No new features.
+* Added `Import FDS results`, which georeferences supported AGL slices and wildfire boundary outputs and persists each dataset as a separate temporal QGIS mesh layer.
 
 ***
 

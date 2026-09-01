@@ -12,7 +12,8 @@
 
 * [FAQ](FAQ)
 * [Input parameters](Input-parameters)
-* [Export algorithm](Algorithms)
+* [Export algorithm](Export_algorithm)
+* [Import algorithm](Import_algorithm)
 * [Recover from errors](Recover-from-errors)
 * [Save remote layers](Save-remote-layers)
 * [Use other data sources](Use-other-datasources)

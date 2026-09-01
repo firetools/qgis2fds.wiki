@@ -40,7 +40,7 @@ This is a link to another wiki page: the [Install wiki page](Install)
 
 This is a link to an external page: [QGIS User Guide](https://docs.qgis.org/4.2/en/docs/user_manual/).
 
-This is a link to a project directory: [`landuse_types` directory](https://github.com/firetools/qgis2fds/tree/ng/assets/landuse_types).
+This is a link to a project directory: [`landuse_types` directory](https://github.com/firetools/qgis2fds/tree/master/assets/landuse_types).
 
 ## How to add tables
 

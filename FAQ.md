@@ -1,6 +1,6 @@
 > :information_source: Updated to qgis2fds 2.0.x
 
-This page answers common questions about qgis2fds 2.0.x. See [Quickstart](Quickstart) for a complete first case, [Input parameters](Input-parameters) for the Processing inputs, and [Algorithms](Algorithms) for implementation details.
+This page answers common questions about qgis2fds 2.0.x. See [Quickstart](Quickstart) for a complete first case, [Input parameters](Input-parameters) for the Processing inputs, and the [export](Export_algorithm) and [import](Import_algorithm) algorithm pages for implementation details.
 
 ## What does qgis2fds export?
 
@@ -15,6 +15,27 @@ The `NIST FDS > Export FDS case` Processing algorithm combines:
 It writes a complete FDS input file, terrain geometry, and—when QGIS can render it—a Smokeview terrain texture. The exporter also adds wildfire diagnostic outputs to the FDS input.
 
 qgis2fds generates the case files only. It does not start FDS or Smokeview.
+
+## What FDS results can qgis2fds import?
+
+`NIST FDS > Import FDS results` imports:
+
+- every calculated `SLCF` quantity declared with `AGL_SLICE`, at every available AGL height;
+- `FIRE ARRIVAL TIME`, `FIRE RESIDENCE TIME`, and `LS SPREAD RATE` boundary output.
+
+Each quantity becomes a separate temporal QGIS mesh layer. `U-VELOCITY`, `V-VELOCITY`, and `W-VELOCITY` remain separate scalar layers; U and V retain their components along the local FDS X and Y axes. Matching U and V slices additionally produce one rotated UTM east/north `UV-VELOCITY` vector layer. For wildfire boundary output, qgis2fds prefers complete GEOM results over duplicate structured boundary results.
+
+The importer needs `<chid>.fds`, `<chid>.smv`, and the result and topology files referenced by the Smokeview manifest. It does not import ordinary planar slices or cell-centred `BNDC` output. See the [import algorithm](Import_algorithm) for the full workflow.
+
+## Does importing change the FDS case or QGIS project?
+
+The FDS input and calculated result files are read-only inputs. Every run creates a unique `<chid>_qgis_results` directory and writes one persistent UGRID NetCDF file per imported dataset.
+
+The mesh layers are added to the current project, but qgis2fds does not save the project automatically. Save it manually to retain the links. If the import fails late, no partial set of layers is added to the project, although files already written in that run's unique output directory can remain on disk.
+
+## Why does an imported mesh also contain `Bed Elevation`?
+
+`Bed Elevation` is a static dataset group created by the QGIS/MDAL UGRID provider for the mesh frame. It is not the only calculated result in the file. qgis2fds activates the imported scalar or vector group automatically; you can switch groups in `Layer Properties > Symbology` and use the Temporal Controller to select result times.
 
 ## Which FDS level-set mode does qgis2fds use?
 
@@ -73,7 +94,7 @@ The transformed bounding box itself is not rounded. The aligned terrain grid cov
 
 For GEOM terrain, `EXTEND_TERRAIN=T` extends the edge terrain over the mesh margin. For OBST terrain, qgis2fds writes explicit edge strips and corner cells. The FDS horizontal domain is therefore fully covered in either representation.
 
-See the [spatial grid and mesh diagram](Algorithms#stage-2-build-the-metric-terrain-grid) for a visual explanation.
+See the [spatial grid and mesh diagram](Export_algorithm#stage-2-build-the-metric-terrain-grid) for a visual explanation.
 
 ## What is the difference between the three resolution parameters?
 
@@ -162,10 +183,12 @@ An OBST export writes the terrain inside `<chid>.fds` and does not create a new 
 
 The FDS file includes the case header, time range, geographic origin, calculated `NORTH_BEARING`, fixed `LEVEL_SET_MODE=1`, meshes, surfaces, wind, wildfire diagnostic outputs, terrain, optional user text, and `TAIL`.
 
-## Where can I find diagnostic information after an export?
+## Where can I find diagnostic information?
 
 The Processing feedback contains searchable messages prefixed with `[qgis2fds]`. They identify the six export stages and report parameters, layer names, CRSs, terrain dimensions, mesh dimensions, sampled ranges, output paths, file sizes, and the stage and exception type when a failure occurs.
 
 The assumptions shown in Processing feedback are also written as comments at the beginning of the generated FDS file. They include the QGIS file and date, local CRS, domain origin and OpenStreetMap link, true-north bearing, selected layers and support files, terrain and mesh dimensions, resolution ratio, ignition-cell count, and fire perimeter/interior codes.
 
 When requesting support, include the complete Processing log and the assumptions header from the generated FDS input. See [Recover from errors](Recover-from-errors) for additional guidance.
+
+The importer uses the same `[qgis2fds]` prefix and reports five stages, the calculated UTM CRS and rotation, manifest contents, imported mesh sizes, dataset counts, output directory, and incomplete trailing frames. Include its complete log, `<chid>.fds`, and the relevant section of `<chid>.smv` when reporting an import problem.

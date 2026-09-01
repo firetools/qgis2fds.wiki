@@ -2,7 +2,7 @@
 
 This page shows how to use a local elevation dataset from a provider other than LANDFIRE. The example builds a terrain-only FDS case for the [CERN particle physics laboratory](https://home.cern/) in Meyrin, Geneva, Switzerland, using elevation data from the [Geneva geographic information system (SITG)](https://sitg.ge.ch/).
 
-A maintained [CERN Meyrin reference case](https://github.com/firetools/qgis2fds/tree/ng/assets/cases/cern_meyrin) is available in the qgis2fds repository. The steps below explain how to create a similar case yourself.
+A maintained [CERN Meyrin reference case](https://github.com/firetools/qgis2fds/tree/master/assets/cases/cern_meyrin) is available in the qgis2fds repository. The steps below explain how to create a similar case yourself.
 
 This example has no landuse catalog, fuel layer, or ignition layer. qgis2fds therefore assigns its built-in `INERT` surface to the terrain. It demonstrates terrain acquisition and export, not a complete wildfire simulation.
 
