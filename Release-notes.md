@@ -12,11 +12,44 @@ This version is *not recommended* for production use, as it is may be unstable.
 | Tool | Required version |
 | :--- | ---: |
 | QGIS | [4.2](https://www.qgis.org/) |
-| FDS  | [dev](https://github.com/firemodels/fds) |
+| FDS  | [6.11.x](https://github.com/firemodels/fds) |
 
 ### What's new
 
-* Added `Import FDS results`, which georeferences supported AGL slices and wildfire boundary outputs and persists each dataset as a separate temporal QGIS mesh layer.
+* None
+
+***
+
+## 2026-09-01: [qgis2fds 2.0.0](https://github.com/firetools/qgis2fds/releases/tag/v2.0.0)
+
+A new **major** stable release is out, that introduces a complete round-trip workflow between QGIS and FDS: build georeferenced wildfire cases in QGIS, run them with FDS, and import the calculated results back into QGIS.that introduces a complete round-trip workflow between QGIS and FDS: build georeferenced wildfire cases in QGIS, run them with FDS, and import the calculated results back into QGIS.
+
+| Tool | Required version |
+| :--- | ---: |
+| QGIS | [4.2](https://www.qgis.org/) |
+| FDS  | [6.11.x](https://github.com/firemodels/fds) |
+
+### What's new
+
+- Added `Import FDS results`, a new processing algorithm that:
+  - imports every calculated `SLCF` result declared with `AGL`;
+  - imports `FIRE ARRIVAL TIME`, `FIRE RESIDENCE TIME`, and `LS SPREAD RATE` boundary results;
+  - supports structured `BNDF` and `GEOM` boundary output;
+  - creates persistent, georeferenced UGRID NetCDF files;
+  - adds each quantity as a separate temporal QGIS mesh layer;
+  - preserves scalar velocity components and creates a UV-VELOCITY vector layer.
+- Completely rewritten `Export FDS case` processing algorithm that:
+  - creates an aligned metric terrain grid in the appropriate local UTM CRS;
+  - calculates the geographic origin and true-north bearing;
+  - exports compact binary `GEOM` terrain by default;
+  - retains explicit `OBST` terrain as an alternative;
+  - generates balanced, equal-sized FDS meshes;
+  - supports DEM-only, landuse, ignition-polygon, wind-schedule, and additional-text workflows;
+  - writes wildfire diagnostic slices, boundary quantities, and wind devices.
+- Added automatic handling of remote DEM and landuse rasters. qgis2fds downloads and validates an extent-limited native-resolution GeoTIFF, adds it to the project, and uses the local copy for export.
+- Improved texture generation. The exporter renders the visible QGIS layer stack and continues without a texture if rendering fails, exceeds safety limits, or takes longer than 60 seconds.
+- Improved validation and diagnostics throughout export and import, including staged progress messages, CRS and mesh information, generated-file sizes, assumptions recorded in the FDS input, and clearer failure context.
+- Added comprehensive unit, quantitative, and integration tests covering terrain sampling, `GEOM` and `OBST` output, FDS result parsing, georeferencing, plugin packaging, and reference cases.
 
 ***
 
