@@ -22,7 +22,7 @@ This version is *not recommended* for production use, as it is may be unstable.
 
 ## 2026-09-01: [qgis2fds 2.0.0](https://github.com/firetools/qgis2fds/releases/tag/v2.0.0)
 
-A new **major** stable release is out, that introduces a complete round-trip workflow between QGIS and FDS: build georeferenced wildfire cases in QGIS, run them with FDS, and import the calculated results back into QGIS.that introduces a complete round-trip workflow between QGIS and FDS: build georeferenced wildfire cases in QGIS, run them with FDS, and import the calculated results back into QGIS.
+A new **major** stable release is out, that introduces a complete round-trip workflow between QGIS and FDS: build georeferenced wildfire cases in QGIS, run them with FDS, and import the calculated results back into QGIS.
 
 | Tool | Required version |
 | :--- | ---: |
