@@ -308,7 +308,7 @@ Enter these values:
 | `nmesh` | `Maximum number of FDS meshes` | `4` | Maximum number of horizontal FDS meshes |
 | `cell_size` | `FDS mesh cell size (m)` | `10` | FDS mesh-cell size in metres |
 | `t_begin` | `FDS TIME T_BEGIN (s)` | `0` | Simulation start time in seconds |
-| `t_end` | `FDS TIME T_END (s)` | `30` | Simulation end time in seconds |
+| `t_end` | `FDS TIME T_END (s)` | `3600` | Simulation end time in seconds |
 | `wind_filepath` | `Wind file (*.csv)` | `./sheets/wind.csv` | Wind schedule created in Step 5 |
 | `text_filepath` | `Free text appended to the FDS case` | leave empty | Optional verbatim FDS text to append |
 | `export_obst` | `Export terrain as FDS OBST namelists` | unchecked | Export the recommended GEOM terrain |
@@ -432,6 +432,20 @@ Use the QGIS Temporal Controller to move through the time frames and the mesh-la
 The persistent UGRID files are written to `golden_gate/FDS/golden_gate_qgis_results`. A later import creates a new numbered directory instead of overwriting it. Save `golden_gate.qgz` manually to retain the imported layer links.
 
 See the [import algorithm](Import_algorithm) for the complete file requirements, georeferencing method, output structure, and limitations.
+
+Here are some examples of the imported results.
+
+The following is an animation of the calculated `LEVEL SET VALUE`:
+
+![LEVEL SET VALUE result](p/import/results-level-set-value.gif)
+
+Here is an animation of the calculated `FIRE ARRIVAL TIME`:
+
+![FIRE ARRIVAL TIME result](p/import/results-fire-arrival-time.gif)
+
+After some processing in QGIS, the following image shows fire-arrival contour lines at 180-second intervals:
+
+![FIRE ARRIVAL TIME contours result](p/import/results-fire-arrival-time-contours.png)
 
 ## Step 9: Save the world
 
