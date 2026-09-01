@@ -51,6 +51,8 @@ A new **major** stable release is out, that introduces a complete round-trip wor
 - Improved validation and diagnostics throughout export and import, including staged progress messages, CRS and mesh information, generated-file sizes, assumptions recorded in the FDS input, and clearer failure context.
 - Added comprehensive unit, quantitative, and integration tests covering terrain sampling, `GEOM` and `OBST` output, FDS result parsing, georeferencing, plugin packaging, and reference cases.
 
+This release was developed with the *assistance* of artificial intelligence tools.
+
 ***
 
 ## 2023-06-08: [qgis2fds 1.0.2](https://github.com/firetools/qgis2fds/releases/tag/v1.0.2)
