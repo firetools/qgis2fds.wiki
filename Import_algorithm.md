@@ -93,16 +93,13 @@ The resulting local UTM CRS is embedded in every output NetCDF file. Horizontal 
 
 The import pipeline is:
 
-```text
-<chid>.fds ── geographic origin and north bearing ─┐
-<chid>.smv ── meshes, quantities, filenames ───────┤
-.sf files ─── AGL values and frame times ──────────┤
-.bf files ─── boundary values and frame times ─────┤
-.gcf + .be files ── GEOM topology, values, times ───┘
-                                                    │
-                                                    └─> one temporal UGRID file
-                                                        and QGIS layer per dataset
-```
+- <chid>.fds: geographic origin and north bearing
+- <chid>.smv: meshes, quantities, filenames
+- .sf files: AGL values and frame times
+- .bf files: boundary values and frame times
+- .gcf + .be files: GEOM topology, values, times
+
+become one temporal UGRID file and QGIS layer per dataset.
 
 AGL entries from all FDS meshes are assembled into one quadrilateral frame for each AGL height. Each quantity at that height is written as a separate layer. Values are attached to mesh vertices.
 
